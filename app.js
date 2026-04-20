@@ -33,7 +33,7 @@ function bindEvents() {
     runEvaluation();
   });
 
-  document.getElementById("findBtn").addEventListener("click", runEvaluation);
+  document.getElementById("findBtn").addEventListener("click", (e) => { e.preventDefault(); runEvaluation(); });
 }
 
 function renderLanguageOptions() {
@@ -98,7 +98,7 @@ function runEvaluation() {
 }
 
 function getUserInput() {
-  const getVal = (key) => document.getElementById(`field-${key}`).value;
+  const getVal = (key) => document.getElementById(`field-${key}`)?.value ?? "";
   return {
     state: getVal("state"),
     level: getVal("level"),
