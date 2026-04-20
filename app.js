@@ -1,4 +1,4 @@
-﻿import { schemes } from "../data/schemes.js";
+import { schemes } from "./schemes.js";
 import { languageOptions, uiText } from "./i18n.js";
 
 const state = {
