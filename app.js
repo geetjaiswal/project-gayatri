@@ -2,7 +2,8 @@ import { schemes } from "./schemes.js";
 import { languageOptions, uiText } from "./i18n.js";
 
 const state = {
-  lang: "en"
+  lang: "en",
+  ranked: []
 };
 
 const formFields = [
@@ -33,14 +34,23 @@ function bindEvents() {
     runEvaluation();
   });
 
-  document.getElementById("findBtn").addEventListener("click", (e) => { e.preventDefault(); runEvaluation(); });
+  document.getElementById("findBtn").addEventListener("click", (event) => {
+    event.preventDefault();
+    runEvaluation();
+  });
+
+  document.getElementById("guideSchemeSelect").addEventListener("change", () => {
+    renderSteps(state.ranked);
+  });
+
+  document.getElementById("backToTop").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 function renderLanguageOptions() {
   const select = document.getElementById("language");
-  select.innerHTML = languageOptions
-    .map((item) => `<option value="${item.code}">${item.label}</option>`)
-    .join("");
+  select.innerHTML = languageOptions.map((item) => `<option value="${item.code}">${item.label}</option>`).join("");
 }
 
 function renderQuizForm() {
@@ -71,16 +81,21 @@ function renderQuizForm() {
 function applyLanguage() {
   const t = getText();
   renderQuizForm();
-  setText("languageHeading", t.languageHeading);
   setText("languageLabel", t.languageLabel);
   setText("quizHeading", t.quizHeading);
+  setText("quizAssist", t.quizAssist);
   setText("resultsHeading", t.resultsHeading);
   setText("estimatorHeading", t.estimatorHeading);
   setText("stepsHeading", t.stepsHeading);
+  setText("guideSchemeLabel", t.guideSchemeLabel);
   setText("findBtn", t.findBtn);
 
   for (const key of Object.keys(t.fields)) {
     setText(`label-${key}`, t.fields[key]);
+  }
+
+  if (!state.ranked.length) {
+    setText("resultSummary", t.startQuizSummary);
   }
 }
 
@@ -90,11 +105,21 @@ function setText(id, value) {
 }
 
 function runEvaluation() {
+  const button = document.getElementById("findBtn");
+  const t = getText();
+  button.disabled = true;
+  button.textContent = t.loading;
+
   const user = getUserInput();
   const ranked = rankSchemes(user);
+  state.ranked = ranked;
   renderResults(ranked);
   renderEstimator(ranked, user);
+  renderGuideSelector(ranked);
   renderSteps(ranked);
+
+  button.disabled = false;
+  button.textContent = t.findBtn;
 }
 
 function getUserInput() {
@@ -174,20 +199,27 @@ function rankSchemes(user) {
 function renderResults(ranked) {
   const t = getText();
   const root = document.getElementById("results");
+  const summary = document.getElementById("resultSummary");
+
   if (!ranked.length) {
+    summary.textContent = t.noMatchesSummary;
     root.innerHTML = `<p class="muted">${t.noMatches}</p>`;
     return;
   }
+
+  summary.textContent = t.resultCount.replace("{count}", String(ranked.length));
   root.innerHTML = ranked
     .map(
-      ({ scheme, score, confidence, reasons }) => `
+      ({ scheme, score, confidence }) => `
       <article class="result-card">
-        <strong>${scheme.name}</strong>
-        <p class="muted">${t.matchScore}: ${score} | ${t.confidence}: ${translateConfidence(confidence, t)}</p>
-        <p>${t.funding}: INR ${scheme.amountMin.toLocaleString()} - ${scheme.amountMax.toLocaleString()} ${t.perYear}</p>
-        <p>${t.deadline}: ${scheme.deadline}</p>
-        <p>${t.source}: <a href="${scheme.source}" target="_blank" rel="noreferrer">${scheme.source}</a></p>
-        <p class="muted">${reasons.join(", ")}</p>
+        <div class="result-head">
+          <strong>${scheme.name}</strong>
+          <span class="badge">${t.confidence}: ${translateConfidence(confidence, t)}</span>
+        </div>
+        <p class="funding-amount">${t.funding}: INR ${scheme.amountMin.toLocaleString()} - ${scheme.amountMax.toLocaleString()} ${t.perYear}</p>
+        <p>${getDeadlineBadge(scheme.deadline, t)}</p>
+        <p class="muted">${t.source}: <a href="${scheme.source}" target="_blank" rel="noreferrer">${scheme.source}</a></p>
+        <p class="trust-note">${t.trustSource}</p>
       </article>
     `
     )
@@ -197,6 +229,11 @@ function renderResults(ranked) {
 function renderEstimator(ranked, user) {
   const t = getText();
   const root = document.getElementById("estimator");
+  if (!ranked.length) {
+    root.innerHTML = `<p class="muted">${t.enterDetailsForEstimator}</p>`;
+    return;
+  }
+
   const baseTuition = user.level === "ug" ? 90000 : 25000;
   const baseLiving = user.level === "ug" ? 65000 : 15000;
   const yearlyBase = baseTuition + baseLiving;
@@ -227,21 +264,38 @@ function renderEstimator(ranked, user) {
 function renderSteps(ranked) {
   const t = getText();
   const root = document.getElementById("steps");
+  const selectedSchemeId = document.getElementById("guideSchemeSelect").value;
+
   if (!ranked.length) {
     root.innerHTML = `<p class="muted">${t.noMatches}</p>`;
     return;
   }
 
-  const top = ranked[0].scheme;
-  const docs = top.docs.map((doc) => `<li>${doc}</li>`).join("");
-  const steps = top.steps.map((step) => `<li>${step}</li>`).join("");
+  const selected = ranked.find((item) => item.scheme.id === selectedSchemeId) || ranked[0];
+  const docs = selected.scheme.docs.map((doc) => `<li>${doc}</li>`).join("");
+  const steps = selected.scheme.steps.map((step) => `<li>${step}</li>`).join("");
   root.innerHTML = `
-    <h3>${t.selectedScheme}: ${top.name}</h3>
+    <h3>${t.selectedScheme}: ${selected.scheme.name}</h3>
     <p><strong>${t.requiredDocuments}</strong></p>
     <ul>${docs}</ul>
     <p><strong>${t.applicationSteps}</strong></p>
     <ol>${steps}</ol>
   `;
+}
+
+function renderGuideSelector(ranked) {
+  const select = document.getElementById("guideSchemeSelect");
+  const t = getText();
+  if (!ranked.length) {
+    select.innerHTML = `<option value="">${t.noGuidesAvailable}</option>`;
+    select.disabled = true;
+    return;
+  }
+
+  select.disabled = false;
+  select.innerHTML = ranked
+    .map(({ scheme }) => `<option value="${scheme.id}">${scheme.name}</option>`)
+    .join("");
 }
 
 function getText() {
@@ -260,7 +314,38 @@ function getOptionLabel(fieldKey, optionValue, t) {
 function translateConfidence(confidence, t) {
   if (confidence === "High") return t.confidenceValues.high;
   if (confidence === "Medium") return t.confidenceValues.medium;
-  if (confidence === "Low") return t.confidenceValues.low;
+  if (confidence === "Low") return t.confidenceValues.possibleMatch;
   return t.confidenceValues.notEligible;
+}
+
+function getDeadlineBadge(deadline, t) {
+  const daysLeft = getDaysUntilDeadline(deadline);
+  if (daysLeft === null) {
+    return `${t.deadline}: ${deadline}`;
+  }
+  if (daysLeft < 30) {
+    return `<span class="badge badge-danger">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+  }
+  if (daysLeft < 90) {
+    return `<span class="badge badge-warning">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+  }
+  return `<span class="badge badge-safe">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+}
+
+function getDaysUntilDeadline(deadline) {
+  const [dayRaw, monthRaw] = deadline.split(" ");
+  const day = Number(dayRaw);
+  const months = {
+    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+  };
+  const month = months[monthRaw];
+  if (!day || month === undefined) return null;
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  let target = new Date(currentYear, month, day);
+  if (target < now) target = new Date(currentYear + 1, month, day);
+  return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
 }
 
