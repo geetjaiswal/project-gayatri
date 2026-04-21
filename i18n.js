@@ -28,6 +28,8 @@ export const uiText = {
     daysLeft: "days left",
     source: "Source",
     trustSource: "Verified from official source link.",
+    shareResults: "Share these results",
+    linkCopied: "Link copied to clipboard!",
     requiredDocuments: "Required Documents",
     applicationSteps: "Application Steps",
     confidenceValues: {
@@ -84,6 +86,8 @@ export const uiText = {
     daysLeft: "दिन शेष",
     source: "स्रोत",
     trustSource: "आधिकारिक स्रोत लिंक से सत्यापित।",
+    shareResults: "ये परिणाम शेयर करें",
+    linkCopied: "लिंक कॉपी हो गया!",
     requiredDocuments: "आवश्यक दस्तावेज़",
     applicationSteps: "आवेदन के चरण",
     confidenceValues: {
@@ -230,4 +234,3 @@ export const languageOptions = [
   { code: "kn", label: "Kannada (ಕನ್ನಡ)" },
   { code: "gu", label: "Gujarati (ગુજરાતી)" }
 ];
-
