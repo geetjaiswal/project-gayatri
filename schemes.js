@@ -463,7 +463,7 @@ export const schemes = [
     deadline: "31 Oct",
     level: ["ug"],
     categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["Other"],
+    states: ["AR","AS","MN","ML","MZ","NL","SK","TR"],
     maxIncome: 450000,
     minMarks: 60,
     gender: "any",
