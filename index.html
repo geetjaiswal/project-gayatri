@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,45 +7,55 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="container">
-      <header class="hero">
-        <h1 id="appTitle">ScholarAid India</h1>
-        <p id="appSubtitle">
-          Find scholarships and government schemes, estimate college cost, and apply with confidence.
-        </p>
-      </header>
-
-      <section class="card">
-        <h2 id="languageHeading">Language</h2>
-        <div class="lang-row">
-          <label for="language" id="languageLabel">Choose your language</label>
-          <select id="language"></select>
+    <a class="skip-link" href="#quizSection">Skip to quiz</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SA</span>
+          <div>
+            <strong id="appTitle">ScholarAid India</strong>
+            <p id="appSubtitle">Trusted scholarship guidance for students and families.</p>
+          </div>
         </div>
-      </section>
+        <div class="lang-inline">
+          <label for="language" id="languageLabel">Choose your language</label>
+          <select id="language" aria-label="Choose language"></select>
+        </div>
+      </div>
+    </header>
 
-      <section class="card">
+    <main class="container">
+      <section id="quizSection" class="card">
         <h2 id="quizHeading">Eligibility Quiz</h2>
-        <form id="quizForm" class="grid"></form>
-        <button id="findBtn" class="btn-primary">Find Funding Options</button>
+        <p class="muted" id="quizAssist">Answer a few questions to see scholarships you can apply for.</p>
+        <form id="quizForm" class="grid" aria-describedby="quizAssist"></form>
+        <button id="findBtn" class="btn-primary" aria-label="Find funding options">Find Funding Options</button>
       </section>
 
       <section class="card">
         <h2 id="resultsHeading">Personalized Funding Options</h2>
-        <div id="results"></div>
+        <p id="resultSummary" class="summary-pill" aria-live="polite"></p>
+        <div id="results" role="region" aria-live="polite" aria-label="Funding results"></div>
       </section>
 
       <section class="card">
         <h2 id="estimatorHeading">Estimated College Cost After Aid</h2>
-        <div id="estimator" class="grid"></div>
+        <div id="estimator" class="grid" role="status" aria-live="polite"></div>
       </section>
 
       <section class="card">
         <h2 id="stepsHeading">Step-by-step Application Guide</h2>
+        <div class="guide-select-row">
+          <label for="guideSchemeSelect" id="guideSchemeLabel">Select a scheme to view instructions</label>
+          <select id="guideSchemeSelect" aria-label="Select scheme for application guide"></select>
+        </div>
         <div id="steps"></div>
       </section>
+      <button id="backToTop" class="back-to-top" aria-label="Back to top">Back to top</button>
     </main>
 
     <script type="module" src="./app.js"></script>
   </body>
 </html>
+
 
