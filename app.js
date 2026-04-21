@@ -22,9 +22,70 @@ bootstrap();
 function bootstrap() {
   renderLanguageOptions();
   renderQuizForm();
+  loadFromUrl();   // restore state from URL before binding/rendering
   bindEvents();
   applyLanguage();
   runEvaluation();
+}
+
+// ── URL sharing ───────────────────────────────────────────────────────────────
+
+function loadFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+
+  const lang = params.get("lang");
+  if (lang && uiText[lang]) {
+    state.lang = lang;
+    document.getElementById("language").value = lang;
+  }
+
+  for (const field of formFields) {
+    const val = params.get(field.key);
+    if (val !== null) {
+      const el = document.getElementById(`field-${field.key}`);
+      if (el) el.value = val;
+    }
+  }
+}
+
+function saveToUrl() {
+  const params = new URLSearchParams();
+  params.set("lang", state.lang);
+  for (const field of formFields) {
+    const el = document.getElementById(`field-${field.key}`);
+    if (el) params.set(field.key, el.value);
+  }
+  const newUrl = `${window.location.pathname}?${params.toString()}`;
+  window.history.replaceState(null, "", newUrl);
+}
+
+function renderShareButton() {
+  const t = getText();
+  let bar = document.getElementById("shareBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "shareBar";
+    bar.className = "share-bar";
+    const resultsSection = document.getElementById("results")
+      ? document.getElementById("results").parentElement
+      : null;
+    if (resultsSection) resultsSection.appendChild(bar);
+  }
+
+  bar.innerHTML = `
+    <button id="copyLinkBtn" class="btn-share" aria-label="${t.shareResults}">
+      \u{1F517} ${t.shareResults}
+    </button>
+    <span id="shareCopied" class="share-copied" aria-live="polite"></span>
+  `;
+
+  document.getElementById("copyLinkBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const copied = document.getElementById("shareCopied");
+      copied.textContent = t.linkCopied;
+      setTimeout(() => { copied.textContent = ""; }, 2500);
+    });
+  });
 }
 
 function bindEvents() {
@@ -80,7 +141,23 @@ function renderQuizForm() {
 
 function applyLanguage() {
   const t = getText();
+
+  // Capture current field values before re-rendering the form
+  const savedValues = {};
+  for (const field of formFields) {
+    const el = document.getElementById(`field-${field.key}`);
+    if (el) savedValues[field.key] = el.value;
+  }
+
   renderQuizForm();
+
+  // Restore saved values after re-render
+  for (const field of formFields) {
+    const el = document.getElementById(`field-${field.key}`);
+    if (el && savedValues[field.key] !== undefined) {
+      el.value = savedValues[field.key];
+    }
+  }
   setText("languageLabel", t.languageLabel);
   setText("quizHeading", t.quizHeading);
   setText("quizAssist", t.quizAssist);
@@ -117,6 +194,8 @@ function runEvaluation() {
   renderEstimator(ranked, user);
   renderGuideSelector(ranked);
   renderSteps(ranked);
+  saveToUrl();
+  renderShareButton();
 
   button.disabled = false;
   button.textContent = t.findBtn;
@@ -272,10 +351,11 @@ function renderSteps(ranked) {
   }
 
   const selected = ranked.find((item) => item.scheme.id === selectedSchemeId) || ranked[0];
-  const docs = selected.scheme.docs.map((doc) => `<li>${doc}</li>`).join("");
-  const steps = selected.scheme.steps.map((step) => `<li>${step}</li>`).join("");
+  const localized = getSchemeLocale(selected.scheme);
+  const docs = localized.docs.map((doc) => `<li>${doc}</li>`).join("");
+  const steps = localized.steps.map((step) => `<li>${step}</li>`).join("");
   root.innerHTML = `
-    <h3>${t.selectedScheme}: ${selected.scheme.name}</h3>
+    <h3>${t.selectedScheme}: ${localized.name}</h3>
     <p><strong>${t.requiredDocuments}</strong></p>
     <ul>${docs}</ul>
     <p><strong>${t.applicationSteps}</strong></p>
@@ -333,13 +413,38 @@ function getDeadlineBadge(deadline, t) {
 }
 
 function getDaysUntilDeadline(deadline) {
-  const [dayRaw, monthRaw] = deadline.split(" ");
-  const day = Number(dayRaw);
+  // Supports: "31 Oct", "31 October", "Oct 31", "October 31"
   const months = {
-    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+    jan: 0, january: 0,
+    feb: 1, february: 1,
+    mar: 2, march: 2,
+    apr: 3, april: 3,
+    may: 4,
+    jun: 5, june: 5,
+    jul: 6, july: 6,
+    aug: 7, august: 7,
+    sep: 8, september: 8,
+    oct: 9, october: 9,
+    nov: 10, november: 10,
+    dec: 11, december: 11
   };
-  const month = months[monthRaw];
+
+  const parts = deadline.trim().split(/\s+/);
+  if (parts.length !== 2) return null;
+
+  let day, month;
+
+  // Try "31 Oct" format (number first)
+  if (!isNaN(parts[0])) {
+    day = Number(parts[0]);
+    month = months[parts[1].toLowerCase()];
+  }
+  // Try "Oct 31" format (month name first)
+  else if (!isNaN(parts[1])) {
+    day = Number(parts[1]);
+    month = months[parts[0].toLowerCase()];
+  }
+
   if (!day || month === undefined) return null;
 
   const now = new Date();
@@ -350,3 +455,17 @@ function getDaysUntilDeadline(deadline) {
 }
 
 
+// Returns localized name, docs, and steps for a scheme.
+// Falls back gracefully to English if no translation exists for current language.
+function getSchemeLocale(scheme) {
+  const lang = state.lang;
+  if (lang === "en" || !scheme.translations || !scheme.translations[lang]) {
+    return { name: scheme.name, docs: scheme.docs, steps: scheme.steps };
+  }
+  const tr = scheme.translations[lang];
+  return {
+    name: tr.name || scheme.name,
+    docs: tr.docs || scheme.docs,
+    steps: tr.steps || scheme.steps
+  };
+}
