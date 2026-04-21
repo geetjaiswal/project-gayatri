@@ -8,7 +8,7 @@ export const uiText = {
     estimatorHeading: "Estimated College Cost After Aid",
     stepsHeading: "Step-by-step Application Guide",
     guideSchemeLabel: "Select a scheme to view instructions",
-    findBtn: "Find Funding Options",
+    findBtn: "Find My Scholarships",
     loading: "Checking eligibility...",
     startQuizSummary: "Complete the quiz to get your personalized shortlist.",
     resultCount: "{count} matching schemes found for you",
@@ -28,6 +28,7 @@ export const uiText = {
     daysLeft: "days left",
     source: "Source",
     trustSource: "Verified from official source link.",
+    quizFooterNote: "Your data stays on your device. Nothing is stored or shared.",
     shareResults: "Share these results",
     linkCopied: "Link copied to clipboard!",
     requiredDocuments: "Required Documents",
@@ -47,15 +48,20 @@ export const uiText = {
       state: { Other: "Other" }
     },
     fields: {
-      state: "State",
-      level: "Education level",
-      income: "Annual household income (INR)",
-      category: "Social category",
+      name: "Your Name",
+      state: "State / Union Territory",
+      level: "Education Level",
+      board: "Education Board",
+      marks10: "Class 10 Percentage",
+      marks12: "Class 12 Percentage",
+      income: "Annual Household Income",
+      category: "Social Category",
       gender: "Gender",
-      marks: "Recent marks (%)",
-      minority: "Minority community",
-      disability: "Disability certificate"
-    }
+      minority: "Minority Community",
+      disability: "Do you have a disability certificate?"
+    },
+    heroHeading: "Find scholarships you actually qualify for",
+    heroSub: "Answer 8 quick questions. We match you with central & state schemes instantly."
   },
   hi: {
     languageHeading: "भाषा",
@@ -86,6 +92,7 @@ export const uiText = {
     daysLeft: "दिन शेष",
     source: "स्रोत",
     trustSource: "आधिकारिक स्रोत लिंक से सत्यापित।",
+    quizFooterNote: "आपका डेटा आपके डिवाइस पर रहता है। कुछ भी स्टोर या शेयर नहीं किया जाता।",
     shareResults: "ये परिणाम शेयर करें",
     linkCopied: "लिंक कॉपी हो गया!",
     requiredDocuments: "आवश्यक दस्तावेज़",
@@ -105,15 +112,20 @@ export const uiText = {
       state: { Other: "अन्य" }
     },
     fields: {
-      state: "राज्य",
+      name: "आपका नाम",
+      state: "राज्य / केंद्र शासित प्रदेश",
       level: "शिक्षा स्तर",
-      income: "वार्षिक पारिवारिक आय (रु.)",
+      board: "शिक्षा बोर्ड",
+      marks10: "10वीं का प्रतिशत",
+      marks12: "12वीं का प्रतिशत",
+      income: "वार्षिक पारिवारिक आय",
       category: "सामाजिक वर्ग",
       gender: "लिंग",
-      marks: "हालिया अंक (%)",
       minority: "अल्पसंख्यक समुदाय",
-      disability: "दिव्यांग प्रमाणपत्र"
-    }
+      disability: "क्या आपके पास दिव्यांग प्रमाणपत्र है?"
+    },
+    heroHeading: "वे छात्रवृत्तियाँ खोजें जिनके लिए आप वास्तव में योग्य हैं",
+    heroSub: "8 सरल प्रश्नों के उत्तर दें। हम आपको केंद्रीय और राज्य योजनाओं से तुरंत मिलाते हैं।"
   },
   bn: {
     ...baseIndic("ভাষা", "আপনার ভাষা নির্বাচন করুন"),
