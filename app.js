@@ -1,233 +1,352 @@
-export const uiText = {
-  en: {
-    languageHeading: "Language",
-    languageLabel: "Choose your language",
-    quizHeading: "Eligibility Quiz",
-    quizAssist: "Answer a few questions to see scholarships you can apply for.",
-    resultsHeading: "Personalized Funding Options",
-    estimatorHeading: "Estimated College Cost After Aid",
-    stepsHeading: "Step-by-step Application Guide",
-    guideSchemeLabel: "Select a scheme to view instructions",
-    findBtn: "Find Funding Options",
-    loading: "Checking eligibility...",
-    startQuizSummary: "Complete the quiz to get your personalized shortlist.",
-    resultCount: "{count} matching schemes found for you",
-    noMatchesSummary: "No strong matches right now. Update details and try again.",
-    noMatches: "No strong matches found yet. Try updating marks, state, or course level details.",
-    estimateAnnual: "Estimated Annual Net Cost",
-    estimateCourse: "Estimated Total Course Net Cost",
-    enterDetailsForEstimator: "Complete quiz details to view your personalized estimate.",
-    likelyAid: "Likely annual aid range",
-    selectedScheme: "Instructions for top recommended scheme",
-    noGuidesAvailable: "No guide available",
-    matchScore: "Match score",
-    confidence: "Confidence",
-    funding: "Funding",
-    perYear: "per year",
-    deadline: "Deadline",
-    daysLeft: "days left",
-    source: "Source",
-    trustSource: "Verified from official source link.",
-    requiredDocuments: "Required Documents",
-    applicationSteps: "Application Steps",
-    confidenceValues: {
-      high: "High",
-      medium: "Medium",
-      low: "Low",
-      possibleMatch: "Possible match",
-      notEligible: "Not eligible"
-    },
-    optionLabels: {
-      level: { school: "School", ug: "Undergraduate" },
-      category: { GEN: "General", OBC: "OBC", SC: "SC", ST: "ST", EWS: "EWS" },
-      gender: { male: "Male", female: "Female", other: "Other" },
-      yesNo: { yes: "Yes", no: "No" },
-      state: { Other: "Other" }
-    },
-    fields: {
-      state: "State",
-      level: "Education level",
-      income: "Annual household income (INR)",
-      category: "Social category",
-      gender: "Gender",
-      marks: "Recent marks (%)",
-      minority: "Minority community",
-      disability: "Disability certificate"
-    }
-  },
-  hi: {
-    languageHeading: "भाषा",
-    languageLabel: "अपनी भाषा चुनें",
-    quizHeading: "पात्रता प्रश्न",
-    quizAssist: "कुछ प्रश्नों के जवाब देकर अपनी उपयुक्त छात्रवृत्तियां देखें।",
-    resultsHeading: "आपके लिए फंडिंग विकल्प",
-    estimatorHeading: "सहायता के बाद कॉलेज लागत का अनुमान",
-    stepsHeading: "आवेदन के चरण",
-    guideSchemeLabel: "निर्देश देखने के लिए योजना चुनें",
-    findBtn: "फंडिंग विकल्प देखें",
-    loading: "पात्रता जांची जा रही है...",
-    startQuizSummary: "अपनी व्यक्तिगत सूची देखने के लिए प्रश्न पूरा करें।",
-    resultCount: "आपके लिए {count} उपयुक्त योजनाएं मिलीं",
-    noMatchesSummary: "अभी कोई मजबूत मिलान नहीं। विवरण अपडेट करके फिर कोशिश करें।",
-    noMatches: "अभी मजबूत विकल्प नहीं मिले। अंक, राज्य या कोर्स स्तर अपडेट करें।",
-    estimateAnnual: "अनुमानित वार्षिक शुद्ध लागत",
-    estimateCourse: "पूरे कोर्स की अनुमानित शुद्ध लागत",
-    enterDetailsForEstimator: "अपना व्यक्तिगत अनुमान देखने के लिए प्रश्न पूरा करें।",
-    likelyAid: "संभावित वार्षिक सहायता सीमा",
-    selectedScheme: "शीर्ष अनुशंसित योजना के निर्देश",
-    noGuidesAvailable: "कोई गाइड उपलब्ध नहीं",
-    matchScore: "मिलान स्कोर",
-    confidence: "विश्वास स्तर",
-    funding: "फंडिंग",
-    perYear: "प्रति वर्ष",
-    deadline: "अंतिम तिथि",
-    daysLeft: "दिन शेष",
-    source: "स्रोत",
-    trustSource: "आधिकारिक स्रोत लिंक से सत्यापित।",
-    requiredDocuments: "आवश्यक दस्तावेज़",
-    applicationSteps: "आवेदन के चरण",
-    confidenceValues: {
-      high: "उच्च",
-      medium: "मध्यम",
-      low: "कम",
-      possibleMatch: "संभावित मिलान",
-      notEligible: "अपात्र"
-    },
-    optionLabels: {
-      level: { school: "स्कूल", ug: "स्नातक" },
-      category: { GEN: "सामान्य", OBC: "ओबीसी", SC: "एससी", ST: "एसटी", EWS: "ईडब्ल्यूएस" },
-      gender: { male: "पुरुष", female: "महिला", other: "अन्य" },
-      yesNo: { yes: "हाँ", no: "नहीं" },
-      state: { Other: "अन्य" }
-    },
-    fields: {
-      state: "राज्य",
-      level: "शिक्षा स्तर",
-      income: "वार्षिक पारिवारिक आय (रु.)",
-      category: "सामाजिक वर्ग",
-      gender: "लिंग",
-      marks: "हालिया अंक (%)",
-      minority: "अल्पसंख्यक समुदाय",
-      disability: "दिव्यांग प्रमाणपत्र"
-    }
-  },
-  bn: {
-    ...baseIndic("ভাষা", "আপনার ভাষা নির্বাচন করুন"),
-    quizHeading: "যোগ্যতা কুইজ",
-    resultsHeading: "আপনার জন্য ব্যক্তিগত ফান্ডিং অপশন",
-    estimatorHeading: "সহায়তার পর কলেজ খরচের হিসাব",
-    stepsHeading: "ধাপে ধাপে আবেদন নির্দেশিকা",
-    findBtn: "ফান্ডিং অপশন দেখুন"
-  },
-  mr: {
-    ...baseIndic("भाषा", "तुमची भाषा निवडा"),
-    quizHeading: "पात्रता प्रश्नमंजुषा",
-    resultsHeading: "तुमच्यासाठी वैयक्तिक निधी पर्याय",
-    estimatorHeading: "सहाय्यानंतर महाविद्यालयीन खर्चाचा अंदाज",
-    stepsHeading: "टप्प्याटप्प्याने अर्ज मार्गदर्शक",
-    findBtn: "निधी पर्याय शोधा"
-  },
-  ta: {
-    ...baseIndic("மொழி", "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்"),
-    quizHeading: "தகுதி வினாடிவினா",
-    resultsHeading: "உங்களுக்கு தனிப்பயன் நிதி விருப்பங்கள்",
-    estimatorHeading: "உதவித்தொகைக்கு பின் கல்லூரி செலவு மதிப்பீடு",
-    stepsHeading: "படிப்படியாக விண்ணப்ப வழிகாட்டி",
-    findBtn: "நிதி விருப்பங்களை காண்க"
-  },
-  te: {
-    ...baseIndic("భాష", "మీ భాషను ఎంచుకోండి"),
-    quizHeading: "అర్హత క్విజ్",
-    resultsHeading: "మీకు వ్యక్తిగత నిధుల ఎంపికలు",
-    estimatorHeading: "సహాయం తర్వాత కాలేజీ ఖర్చు అంచనా",
-    stepsHeading: "దశలవారీ దరఖాస్తు మార్గదర్శిని",
-    findBtn: "నిధుల ఎంపికలను కనుగొనండి"
-  },
-  kn: {
-    ...baseIndic("ಭಾಷೆ", "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"),
-    quizHeading: "ಅರ್ಹತಾ ಕ್ವಿಜ್",
-    resultsHeading: "ನಿಮಗಾಗಿ ವೈಯಕ್ತಿಕ ಆರ್ಥಿಕ ಆಯ್ಕೆಗಳು",
-    estimatorHeading: "ಸಹಾಯದ ನಂತರ ಕಾಲೇಜು ವೆಚ್ಚದ ಅಂದಾಜು",
-    stepsHeading: "ಹಂತ ಹಂತದ ಅರ್ಜಿ ಮಾರ್ಗದರ್ಶಿ",
-    findBtn: "ಆರ್ಥಿಕ ಆಯ್ಕೆಗಳನ್ನು ಹುಡುಕಿ"
-  },
-  gu: {
-    ...baseIndic("ભાષા", "તમારી ભાષા પસંદ કરો"),
-    quizHeading: "પાત્રતા ક્વિઝ",
-    resultsHeading: "તમારા માટે વ્યક્તિગત ફંડિંગ વિકલ્પો",
-    estimatorHeading: "મદદ પછી કોલેજ ખર્ચનો અંદાજ",
-    stepsHeading: "પગલું-દર-પગલું અરજી માર્ગદર્શિકા",
-    findBtn: "ફંડિંગ વિકલ્પો શોધો"
-  }
+import { schemes } from "./schemes.js";
+import { languageOptions, uiText } from "./i18n.js";
+
+const state = {
+  lang: "en",
+  ranked: []
 };
 
-function baseIndic(languageHeading, languageLabel) {
+const formFields = [
+  { key: "state", type: "select", options: ["UP", "MH", "DL", "TN", "KA", "GJ", "WB", "Other"] },
+  { key: "level", type: "select", options: ["school", "ug"] },
+  { key: "income", type: "number", min: 0, max: 3000000, defaultValue: 180000 },
+  { key: "category", type: "select", options: ["GEN", "OBC", "SC", "ST", "EWS"] },
+  { key: "gender", type: "select", options: ["male", "female", "other"] },
+  { key: "marks", type: "number", min: 0, max: 100, defaultValue: 68 },
+  { key: "minority", type: "select", options: ["no", "yes"] },
+  { key: "disability", type: "select", options: ["no", "yes"] }
+];
+
+bootstrap();
+
+function bootstrap() {
+  renderLanguageOptions();
+  renderQuizForm();
+  bindEvents();
+  applyLanguage();
+  runEvaluation();
+}
+
+function bindEvents() {
+  document.getElementById("language").addEventListener("change", (event) => {
+    state.lang = event.target.value;
+    applyLanguage();
+    runEvaluation();
+  });
+
+  document.getElementById("findBtn").addEventListener("click", (event) => {
+    event.preventDefault();
+    runEvaluation();
+  });
+
+  document.getElementById("guideSchemeSelect").addEventListener("change", () => {
+    renderSteps(state.ranked);
+  });
+
+  document.getElementById("backToTop").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function renderLanguageOptions() {
+  const select = document.getElementById("language");
+  select.innerHTML = languageOptions.map((item) => `<option value="${item.code}">${item.label}</option>`).join("");
+}
+
+function renderQuizForm() {
+  const root = document.getElementById("quizForm");
+  const t = getText();
+  root.innerHTML = formFields
+    .map((field) => {
+      if (field.type === "select") {
+        return `
+          <div class="field">
+            <label id="label-${field.key}">${field.key}</label>
+            <select id="field-${field.key}">
+              ${field.options.map((opt) => `<option value="${opt}">${getOptionLabel(field.key, opt, t)}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      }
+      return `
+        <div class="field">
+          <label id="label-${field.key}">${field.key}</label>
+          <input id="field-${field.key}" type="number" min="${field.min}" max="${field.max}" value="${field.defaultValue}" />
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function applyLanguage() {
+  const t = getText();
+  renderQuizForm();
+  setText("languageLabel", t.languageLabel);
+  setText("quizHeading", t.quizHeading);
+  setText("quizAssist", t.quizAssist);
+  setText("resultsHeading", t.resultsHeading);
+  setText("estimatorHeading", t.estimatorHeading);
+  setText("stepsHeading", t.stepsHeading);
+  setText("guideSchemeLabel", t.guideSchemeLabel);
+  setText("findBtn", t.findBtn);
+
+  for (const key of Object.keys(t.fields)) {
+    setText(`label-${key}`, t.fields[key]);
+  }
+
+  if (!state.ranked.length) {
+    setText("resultSummary", t.startQuizSummary);
+  }
+}
+
+function setText(id, value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value;
+}
+
+function runEvaluation() {
+  const button = document.getElementById("findBtn");
+  const t = getText();
+  button.disabled = true;
+  button.textContent = t.loading;
+
+  const user = getUserInput();
+  const ranked = rankSchemes(user);
+  state.ranked = ranked;
+  renderResults(ranked);
+  renderEstimator(ranked, user);
+  renderGuideSelector(ranked);
+  renderSteps(ranked);
+
+  button.disabled = false;
+  button.textContent = t.findBtn;
+}
+
+function getUserInput() {
+  const getVal = (key) => document.getElementById(`field-${key}`)?.value ?? "";
   return {
-    languageHeading,
-    languageLabel,
-    quizHeading: "Eligibility Quiz",
-    quizAssist: "Answer a few questions to see scholarships you can apply for.",
-    resultsHeading: "Personalized Funding Options",
-    estimatorHeading: "Estimated College Cost After Aid",
-    stepsHeading: "Step-by-step Application Guide",
-    guideSchemeLabel: "Select a scheme to view instructions",
-    findBtn: "Find Funding Options",
-    loading: "Checking eligibility...",
-    startQuizSummary: "Complete the quiz to get your personalized shortlist.",
-    resultCount: "{count} matching schemes found for you",
-    noMatchesSummary: "No strong matches right now. Update details and try again.",
-    noMatches: "No strong matches found yet. Update your details and retry.",
-    estimateAnnual: "Estimated Annual Net Cost",
-    estimateCourse: "Estimated Total Course Net Cost",
-    enterDetailsForEstimator: "Complete quiz details to view your personalized estimate.",
-    likelyAid: "Likely annual aid range",
-    selectedScheme: "Instructions for top recommended scheme",
-    noGuidesAvailable: "No guide available",
-    matchScore: "Match score",
-    confidence: "Confidence",
-    funding: "Funding",
-    perYear: "per year",
-    deadline: "Deadline",
-    daysLeft: "days left",
-    source: "Source",
-    trustSource: "Verified from official source link.",
-    requiredDocuments: "Required Documents",
-    applicationSteps: "Application Steps",
-    confidenceValues: {
-      high: "High",
-      medium: "Medium",
-      low: "Low",
-      possibleMatch: "Possible match",
-      notEligible: "Not eligible"
-    },
-    optionLabels: {
-      level: { school: "School", ug: "Undergraduate" },
-      category: { GEN: "General", OBC: "OBC", SC: "SC", ST: "ST", EWS: "EWS" },
-      gender: { male: "Male", female: "Female", other: "Other" },
-      yesNo: { yes: "Yes", no: "No" },
-      state: { Other: "Other" }
-    },
-    fields: {
-      state: "State",
-      level: "Education level",
-      income: "Annual household income (INR)",
-      category: "Social category",
-      gender: "Gender",
-      marks: "Recent marks (%)",
-      minority: "Minority community",
-      disability: "Disability certificate"
-    }
+    state: getVal("state"),
+    level: getVal("level"),
+    income: Number(getVal("income")),
+    category: getVal("category"),
+    gender: getVal("gender"),
+    marks: Number(getVal("marks")),
+    minority: getVal("minority") === "yes",
+    disability: getVal("disability") === "yes"
   };
 }
 
-export const languageOptions = [
-  { code: "en", label: "English" },
-  { code: "hi", label: "Hindi (हिंदी)" },
-  { code: "bn", label: "Bengali (বাংলা)" },
-  { code: "mr", label: "Marathi (मराठी)" },
-  { code: "ta", label: "Tamil (தமிழ்)" },
-  { code: "te", label: "Telugu (తెలుగు)" },
-  { code: "kn", label: "Kannada (ಕನ್ನಡ)" },
-  { code: "gu", label: "Gujarati (ગુજરાતી)" }
-];
+function rankSchemes(user) {
+  return schemes
+    .map((scheme) => {
+      const reasons = [];
+      let score = 0;
+      let eligible = true;
+
+      if (!(scheme.states.includes("all") || scheme.states.includes(user.state))) {
+        eligible = false;
+      } else {
+        score += 15;
+        reasons.push("State match");
+      }
+      if (scheme.level.includes(user.level)) {
+        score += 20;
+        reasons.push("Education level match");
+      } else {
+        eligible = false;
+      }
+      if (user.income <= scheme.maxIncome) {
+        score += 20;
+        reasons.push("Income within limit");
+      } else {
+        eligible = false;
+      }
+      if (scheme.categories.includes(user.category)) {
+        score += 15;
+        reasons.push("Category match");
+      }
+      if (user.marks >= scheme.minMarks) {
+        score += 15;
+        reasons.push("Marks criteria met");
+      } else {
+        eligible = false;
+      }
+      if (scheme.gender === "any" || scheme.gender === user.gender) {
+        score += 10;
+      } else {
+        eligible = false;
+      }
+      if (scheme.minorityOnly && !user.minority) {
+        eligible = false;
+      } else if (scheme.minorityOnly && user.minority) {
+        score += 5;
+        reasons.push("Minority criteria met");
+      }
+      if (scheme.requiresDisability && !user.disability) {
+        eligible = false;
+      } else if (scheme.requiresDisability && user.disability) {
+        score += 10;
+        reasons.push("Disability criteria met");
+      }
+
+      const confidence = eligible ? (score >= 85 ? "High" : "Medium") : score >= 55 ? "Low" : "Not eligible";
+      return { scheme, score, confidence, reasons, eligible };
+    })
+    .filter((item) => item.score >= 45)
+    .sort((a, b) => b.score - a.score);
+}
+
+function renderResults(ranked) {
+  const t = getText();
+  const root = document.getElementById("results");
+  const summary = document.getElementById("resultSummary");
+
+  if (!ranked.length) {
+    summary.textContent = t.noMatchesSummary;
+    root.innerHTML = `<p class="muted">${t.noMatches}</p>`;
+    return;
+  }
+
+  summary.textContent = t.resultCount.replace("{count}", String(ranked.length));
+  root.innerHTML = ranked
+    .map(
+      ({ scheme, score, confidence }) => `
+      <article class="result-card">
+        <div class="result-head">
+          <strong>${scheme.name}</strong>
+          <span class="badge">${t.confidence}: ${translateConfidence(confidence, t)}</span>
+        </div>
+        <p class="funding-amount">${t.funding}: INR ${scheme.amountMin.toLocaleString()} - ${scheme.amountMax.toLocaleString()} ${t.perYear}</p>
+        <p>${getDeadlineBadge(scheme.deadline, t)}</p>
+        <p class="muted">${t.source}: <a href="${scheme.source}" target="_blank" rel="noreferrer">${scheme.source}</a></p>
+        <p class="trust-note">${t.trustSource}</p>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderEstimator(ranked, user) {
+  const t = getText();
+  const root = document.getElementById("estimator");
+  if (!ranked.length) {
+    root.innerHTML = `<p class="muted">${t.enterDetailsForEstimator}</p>`;
+    return;
+  }
+
+  const baseTuition = user.level === "ug" ? 90000 : 25000;
+  const baseLiving = user.level === "ug" ? 65000 : 15000;
+  const yearlyBase = baseTuition + baseLiving;
+
+  const topThree = ranked.slice(0, 3);
+  const aidMin = topThree.reduce((sum, item) => sum + item.scheme.amountMin, 0);
+  const aidMax = topThree.reduce((sum, item) => sum + item.scheme.amountMax, 0);
+  const annualNetMin = Math.max(0, yearlyBase - aidMax);
+  const annualNetMax = Math.max(0, yearlyBase - aidMin);
+  const courseYears = user.level === "ug" ? 4 : 2;
+
+  root.innerHTML = `
+    <div class="field">
+      <label>${t.likelyAid}</label>
+      <p>INR ${aidMin.toLocaleString()} - ${aidMax.toLocaleString()}</p>
+    </div>
+    <div class="field">
+      <label>${t.estimateAnnual}</label>
+      <p>INR ${annualNetMin.toLocaleString()} - ${annualNetMax.toLocaleString()}</p>
+    </div>
+    <div class="field">
+      <label>${t.estimateCourse}</label>
+      <p>INR ${(annualNetMin * courseYears).toLocaleString()} - ${(annualNetMax * courseYears).toLocaleString()}</p>
+    </div>
+  `;
+}
+
+function renderSteps(ranked) {
+  const t = getText();
+  const root = document.getElementById("steps");
+  const selectedSchemeId = document.getElementById("guideSchemeSelect").value;
+
+  if (!ranked.length) {
+    root.innerHTML = `<p class="muted">${t.noMatches}</p>`;
+    return;
+  }
+
+  const selected = ranked.find((item) => item.scheme.id === selectedSchemeId) || ranked[0];
+  const docs = selected.scheme.docs.map((doc) => `<li>${doc}</li>`).join("");
+  const steps = selected.scheme.steps.map((step) => `<li>${step}</li>`).join("");
+  root.innerHTML = `
+    <h3>${t.selectedScheme}: ${selected.scheme.name}</h3>
+    <p><strong>${t.requiredDocuments}</strong></p>
+    <ul>${docs}</ul>
+    <p><strong>${t.applicationSteps}</strong></p>
+    <ol>${steps}</ol>
+  `;
+}
+
+function renderGuideSelector(ranked) {
+  const select = document.getElementById("guideSchemeSelect");
+  const t = getText();
+  if (!ranked.length) {
+    select.innerHTML = `<option value="">${t.noGuidesAvailable}</option>`;
+    select.disabled = true;
+    return;
+  }
+
+  select.disabled = false;
+  select.innerHTML = ranked
+    .map(({ scheme }) => `<option value="${scheme.id}">${scheme.name}</option>`)
+    .join("");
+}
+
+function getText() {
+  return uiText[state.lang] || uiText.en;
+}
+
+function getOptionLabel(fieldKey, optionValue, t) {
+  if (fieldKey === "level") return t.optionLabels.level[optionValue] || optionValue;
+  if (fieldKey === "category") return t.optionLabels.category[optionValue] || optionValue;
+  if (fieldKey === "gender") return t.optionLabels.gender[optionValue] || optionValue;
+  if (fieldKey === "minority" || fieldKey === "disability") return t.optionLabels.yesNo[optionValue] || optionValue;
+  if (fieldKey === "state" && optionValue === "Other") return t.optionLabels.state.Other;
+  return optionValue;
+}
+
+function translateConfidence(confidence, t) {
+  if (confidence === "High") return t.confidenceValues.high;
+  if (confidence === "Medium") return t.confidenceValues.medium;
+  if (confidence === "Low") return t.confidenceValues.possibleMatch;
+  return t.confidenceValues.notEligible;
+}
+
+function getDeadlineBadge(deadline, t) {
+  const daysLeft = getDaysUntilDeadline(deadline);
+  if (daysLeft === null) {
+    return `${t.deadline}: ${deadline}`;
+  }
+  if (daysLeft < 30) {
+    return `<span class="badge badge-danger">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+  }
+  if (daysLeft < 90) {
+    return `<span class="badge badge-warning">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+  }
+  return `<span class="badge badge-safe">${t.deadline}: ${deadline} (${daysLeft} ${t.daysLeft})</span>`;
+}
+
+function getDaysUntilDeadline(deadline) {
+  const [dayRaw, monthRaw] = deadline.split(" ");
+  const day = Number(dayRaw);
+  const months = {
+    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+  };
+  const month = months[monthRaw];
+  if (!day || month === undefined) return null;
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  let target = new Date(currentYear, month, day);
+  if (target < now) target = new Date(currentYear + 1, month, day);
+  return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+}
+
 
