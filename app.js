@@ -932,6 +932,15 @@ function openNspModal(schemeId) {
   const result = appState.ranked.find(r => r.scheme.id === schemeId);
   if (!result) return;
 
+  // If user has saved docs in My Folder, show the doc picker first
+  if (window.ScholarAidFolder?.hasAnyDoc()) {
+    window.ScholarAidFolder.openDocPicker(
+      result.scheme.name,
+      result.scheme.source
+    );
+    return;
+  }
+
   const modal    = document.getElementById("nspModal");
   const nameEl   = document.getElementById("nspModalSchemeName");
   const inlineEl = document.getElementById("nspSchemeInline");
