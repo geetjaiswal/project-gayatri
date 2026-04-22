@@ -1,6 +1,6 @@
 export const schemes = [
 
-  // ─── CENTRAL / NATIONAL SCHEMES ───────────────────────────────────────────
+  // ─── CENTRAL / NATIONAL SCHEMES ─────────────────────────────────────────
 
   {
     id: "nsp-pms-sc",
@@ -21,27 +21,22 @@ export const schemes = [
       "Create account on National Scholarship Portal (scholarships.gov.in).",
       "Complete One Time Registration and eKYC with Aadhaar.",
       "Fill scholarship application and upload all documents.",
-      "Submit before deadline and track verification status on the portal."
+      "Submit before deadline and track verification status on the portal.",
     ],
     translations: {
       hi: {
         name: "एससी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "पिछली मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) पर खाता बनाएं।",
-        "वन टाइम रजिस्ट्रेशन और आधार से ई-केवाईसी पूरा करें।",
-        "छात्रवृत्ति आवेदन भरें और सभी दस्तावेज़ अपलोड करें।",
-        "समय सीमा से पहले जमा करें और पोर्टल पर सत्यापन स्थिति ट्रैक करें।"
+          "वन टाइम रजिस्ट्रेशन और आधार से ई-केवाईसी पूरा करें।",
+          "छात्रवृत्ति आवेदन भरें और सभी दस्तावेज़ अपलोड करें।",
+          "समय सीमा से पहले जमा करें और पोर्टल पर सत्यापन स्थिति ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "nsp-pms-st",
     name: "NSP Pre-Matric Scholarship for ST Students",
@@ -62,28 +57,23 @@ export const schemes = [
       "Complete OTR and eKYC verification.",
       "Select Pre-Matric ST scheme and fill the application form.",
       "Upload tribe certificate, income proof and marksheet.",
-      "Submit and note down your application reference number."
+      "Submit and note down your application reference number.",
     ],
     translations: {
       hi: {
         name: "एसटी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जनजाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "पिछली मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u0928\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-        "ओटीआर और ई-केवाईसी सत्यापन पूरा करें।",
-        "प्री-मैट्रिक एसटी योजना चुनें और आवेदन फॉर्म भरें।",
-        "जनजाति प्रमाण पत्र, आय प्रमाण और मार्कशीट अपलोड करें।",
-        "जमा करें और अपना आवेदन संदर्भ नंबर नोट करें।"
+          "ओटीआर और ई-केवाईसी सत्यापन पूरा करें।",
+          "प्री-मैट्रिक एसटी योजना चुनें और आवेदन फॉर्म भरें।",
+          "जनजाति प्रमाण पत्र, आय प्रमाण और मार्कशीट अपलोड करें।",
+          "जमा करें और अपना आवेदन संदर्भ नंबर नोट करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "nsp-post-matric-sc",
     name: "NSP Post-Matric Scholarship for SC Students",
@@ -103,28 +93,22 @@ export const schemes = [
       "Register or log in on National Scholarship Portal.",
       "Select Post-Matric SC scholarship and complete the form.",
       "Upload caste, income and college admission documents.",
-      "Submit and ensure your institute completes verification on their end."
+      "Submit and ensure your institute completes verification on their end.",
     ],
     translations: {
       hi: {
         name: "एससी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।",
-        "पोस्ट-मैट्रिक एससी छात्रवृत्ति चुनें और फॉर्म पूरा करें।",
-        "जाति, आय और कॉलेज प्रवेश दस्तावेज़ अपलोड करें।",
-        "जमा करें और सुनिश्चित करें कि आपका संस्थान अपनी ओर से सत्यापन पूरा करे।"
+          "पोस्ट-मैट्रिक एससी छात्रवृत्ति चुनें और फॉर्म पूरा करें।",
+          "जाति, आय और कॉलेज प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करें और सुनिश्चित करें कि आपका संस्थान अपनी ओर से सत्यापन पूरा करे।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "nsp-post-matric-obc",
     name: "NSP Post-Matric Scholarship for OBC Students",
@@ -144,27 +128,22 @@ export const schemes = [
       "Register on NSP with student details.",
       "Select Post-Matric OBC scholarship and fill form.",
       "Upload caste, income and admission documents.",
-      "Submit and complete institute verification."
+      "Submit and complete institute verification.",
     ],
     translations: {
       hi: {
         name: "ओबीसी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "ओबीसी प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
         steps: [
           "छात्र विवरण के साथ एनएसपी पर पंजीकरण करें।",
-        "पोस्ट-मैट्रिक ओबीसी छात्रवृत्ति चुनें और फॉर्म भरें।",
-        "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-        "जमा करें और संस्थान सत्यापन पूरा करें।"
+          "पोस्ट-मैट्रिक ओबीसी छात्रवृत्ति चुनें और फॉर्म भरें।",
+          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करें और संस्थान सत्यापन पूरा करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "nsp-post-matric-st",
     name: "NSP Post-Matric Scholarship for ST Students",
@@ -184,28 +163,22 @@ export const schemes = [
       "Register on National Scholarship Portal.",
       "Select Post-Matric ST scheme and fill the application.",
       "Upload all required documents including tribe certificate.",
-      "Submit and track institute verification status."
+      "Submit and track institute verification status.",
     ],
     translations: {
       hi: {
         name: "एसटी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जनजाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u0928\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-        "पोस्ट-मैट्रिक एसटी योजना चुनें और आवेदन भरें।",
-        "जनजाति प्रमाण पत्र सहित सभी आवश्यक दस्तावेज़ अपलोड करें।",
-        "जमा करें और संस्थान सत्यापन स्थिति ट्रैक करें।"
+          "पोस्ट-मैट्रिक एसटी योजना चुनें और आवेदन भरें।",
+          "जनजाति प्रमाण पत्र सहित सभी आवश्यक दस्तावेज़ अपलोड करें।",
+          "जमा करें और संस्थान सत्यापन स्थिति ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "aiyas-minority",
     name: "Pre-Matric Minority Scholarship (Ministry of Minority Affairs)",
@@ -226,28 +199,23 @@ export const schemes = [
       "Register on NSP and select the Minority Affairs scholarship.",
       "Fill in personal, academic and bank details carefully.",
       "Upload income and education records.",
-      "Submit and preserve the acknowledgment receipt for follow-up."
+      "Submit and preserve the acknowledgment receipt for follow-up.",
     ],
     translations: {
       hi: {
         name: "प्री-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)",
-        docs: [
-          "आधार",
-        "अल्पसंख्यक समुदाय स्व-घोषणा पत्र",
-        "आय प्रमाण पत्र",
-        "मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u0938\u094d\u0935-\u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी)।",
-        "एनएसपी पर पंजीकरण करें और अल्पसंख्यक मामलों की छात्रवृत्ति चुनें।",
-        "व्यक्तिगत, शैक्षणिक और बैंक विवरण ध्यान से भरें।",
-        "आय और शिक्षा संबंधी दस्तावेज़ अपलोड करें।",
-        "जमा करें और फॉलो-अप के लिए पावती रसीद सुरक्षित रखें।"
+          "एनएसपी पर पंजीकरण करें और अल्पसंख्यक मामलों की छात्रवृत्ति चुनें।",
+          "व्यक्तिगत, शैक्षणिक और बैंक विवरण ध्यान से भरें।",
+          "आय और शिक्षा संबंधी दस्तावेज़ अपलोड करें।",
+          "जमा करें और फॉलो-अप के लिए पावती रसीद सुरक्षित रखें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "post-matric-minority",
     name: "Post-Matric Minority Scholarship (Ministry of Minority Affairs)",
@@ -267,28 +235,22 @@ export const schemes = [
       "Confirm minority community eligibility.",
       "Register on NSP and choose Post-Matric Minority scheme.",
       "Upload income, admission and community declaration documents.",
-      "Submit form and track status on NSP dashboard."
+      "Submit form and track status on NSP dashboard.",
     ],
     translations: {
       hi: {
         name: "पोस्ट-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)",
-        docs: [
-          "आधार",
-        "अल्पसंख्यक समुदाय घोषणा पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश पत्र",
-        "शुल्क रसीद",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "अल्पसंख्यक समुदाय की पात्रता की पुष्टि करें।",
-        "एनएसपी पर पंजीकरण करें और पोस्ट-मैट्रिक अल्पसंख्यक योजना चुनें।",
-        "आय, प्रवेश और समुदाय घोषणा दस्तावेज़ अपलोड करें।",
-        "फॉर्म जमा करें और एनएसपी डैशबोर्ड पर स्थिति ट्रैक करें।"
+          "एनएसपी पर पंजीकरण करें और पोस्ट-मैट्रिक अल्पसंख्यक योजना चुनें।",
+          "आय, प्रवेश और समुदाय घोषणा दस्तावेज़ अपलोड करें।",
+          "फॉर्म जमा करें और एनएसपी डैशबोर्ड पर स्थिति ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "merit-cum-means-minority",
     name: "Merit-cum-Means Scholarship for Minority Students",
@@ -308,28 +270,22 @@ export const schemes = [
       "Verify you belong to a notified minority community.",
       "Apply on NSP under Merit-cum-Means Minority Scholarship.",
       "Ensure marks are above 50% in qualifying exam.",
-      "Upload all required documents and submit before deadline."
+      "Upload all required documents and submit before deadline.",
     ],
     translations: {
       hi: {
         name: "अल्पसंख्यक छात्रों के लिए मेरिट-कम-मीन्स छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "अल्पसंख्यक घोषणा पत्र",
-        "आय प्रमाण पत्र",
-        "10+2 मार्कशीट",
-        "प्रवेश पत्र",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं।",
-        "मेरिट-कम-मीन्स अल्पसंख्यक छात्रवृत्ति के तहत एनएसपी पर आवेदन करें।",
-        "योग्यता परीक्षा में 50% से अधिक अंक सुनिश्चित करें।",
-        "सभी आवश्यक दस्तावेज़ अपलोड करें और समय सीमा से पहले जमा करें।"
+          "मेरिट-कम-मीन्स अल्पसंख्यक छात्रवृत्ति के तहत एनएसपी पर आवेदन करें।",
+          "योग्यता परीक्षा में 50% से अधिक अंक सुनिश्चित करें।",
+          "सभी आवश्यक दस्तावेज़ अपलोड करें और समय सीमा से पहले जमा करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "pragati-girls-aicte",
     name: "AICTE Pragati Scholarship for Girls",
@@ -349,27 +305,22 @@ export const schemes = [
       "Confirm your college is AICTE-approved (check aicte-india.org).",
       "Apply via NSP under the AICTE Pragati scheme.",
       "Upload admission letter, income certificate and marksheet.",
-      "Track approval through your institute and NSP portal."
+      "Track approval through your institute and NSP portal.",
     ],
     translations: {
       hi: {
         name: "एआईसीटीई प्रगति छात्रवृत्ति (लड़कियों के लिए)",
-        docs: [
-          "आधार",
-        "एआईसीटीई संस्थान प्रवेश पत्र",
-        "आय प्रमाण पत्र",
-        "बैंक विवरण",
-        "10+2 मार्कशीट"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u090f\u0906\u0908\u0938\u0940\u091f\u0940\u0908 \u0938\u0902\u0938\u094d\u0925\u093e\u0928 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u0935\u093f\u0935\u0930\u0923", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
         steps: [
           "पुष्टि करें कि आपका कॉलेज एआईसीटीई-अनुमोदित है (aicte-india.org देखें)।",
-        "एआईसीटीई प्रगति योजना के तहत एनएसपी पर आवेदन करें।",
-        "प्रवेश पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।",
-        "अपने संस्थान और एनएसपी पोर्टल के माध्यम से अनुमोदन ट्रैक करें।"
+          "एआईसीटीई प्रगति योजना के तहत एनएसपी पर आवेदन करें।",
+          "प्रवेश पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।",
+          "अपने संस्थान और एनएसपी पोर्टल के माध्यम से अनुमोदन ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "saksham-aicte",
     name: "AICTE Saksham Scholarship for Differently Abled Students",
@@ -391,28 +342,23 @@ export const schemes = [
       "Ensure disability certificate shows 40% or more disability.",
       "Apply on NSP under AICTE Saksham scheme.",
       "Upload disability certificate, income proof and admission documents.",
-      "Track your application on NSP after submission."
+      "Track your application on NSP after submission.",
     ],
     translations: {
       hi: {
         name: "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांग छात्रों के लिए)",
-        docs: [
-          "दिव्यांग प्रमाण पत्र (40%+ विकलांगता)",
-        "आधार",
-        "एआईसीटीई संस्थान प्रवेश पत्र",
-        "आय प्रमाण पत्र",
-        "10+2 मार्कशीट"
-        ],
+        docs: ["\u0926\u093f\u0935\u094d\u092f\u093e\u0902\u0917 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (40%+ \u0935\u093f\u0915\u0932\u093e\u0902\u0917\u0924\u093e)", "\u0906\u0927\u093e\u0930", "\u090f\u0906\u0908\u0938\u0940\u091f\u0940\u0908 \u0938\u0902\u0938\u094d\u0925\u093e\u0928 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
         steps: [
           "पुष्टि करें कि आपका संस्थान एआईसीटीई-अनुमोदित है।",
-        "सुनिश्चित करें कि दिव्यांग प्रमाण पत्र में 40% या अधिक विकलांगता दर्ज हो।",
-        "एआईसीटीई सक्षम योजना के तहत एनएसपी पर आवेदन करें।",
-        "दिव्यांग प्रमाण पत्र, आय प्रमाण और प्रवेश दस्तावेज़ अपलोड करें।",
-        "जमा करने के बाद एनएसपी पर आवेदन ट्रैक करें।"
+          "सुनिश्चित करें कि दिव्यांग प्रमाण पत्र में 40% या अधिक विकलांगता दर्ज हो।",
+          "एआईसीटीई सक्षम योजना के तहत एनएसपी पर आवेदन करें।",
+          "दिव्यांग प्रमाण पत्र, आय प्रमाण और प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करने के बाद एनएसपी पर आवेदन ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "swd-disability",
     name: "Scholarship for Students with Disabilities (DEPwD)",
@@ -433,27 +379,22 @@ export const schemes = [
       "Keep valid disability certificate issued by a government authority ready.",
       "Register on the DEPwD scholarship portal.",
       "Fill the scholarship form and upload disability, income and education proof.",
-      "Submit and monitor sanction status on the portal."
+      "Submit and monitor sanction status on the portal.",
     ],
     translations: {
       hi: {
         name: "दिव्यांग छात्रों के लिए छात्रवृत्ति (DEPwD)",
-        docs: [
-          "दिव्यांग प्रमाण पत्र",
-        "आधार",
-        "आय प्रमाण पत्र",
-        "शैक्षणिक रिकॉर्ड",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0926\u093f\u0935\u094d\u092f\u093e\u0902\u0917 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u0927\u093e\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0936\u0948\u0915\u094d\u0937\u0923\u093f\u0915 \u0930\u093f\u0915\u0949\u0930\u094d\u0921", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "सरकारी प्राधिकरण द्वारा जारी वैध दिव्यांग प्रमाण पत्र तैयार रखें।",
-        "DEPwD छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-        "छात्रवृत्ति फॉर्म भरें और दिव्यांगता, आय और शिक्षा प्रमाण अपलोड करें।",
-        "जमा करें और पोर्टल पर स्वीकृति स्थिति की निगरानी करें।"
+          "DEPwD छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
+          "छात्रवृत्ति फॉर्म भरें और दिव्यांगता, आय और शिक्षा प्रमाण अपलोड करें।",
+          "जमा करें और पोर्टल पर स्वीकृति स्थिति की निगरानी करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "ishan-uday-northeast",
     name: "Ishan Uday Special Scholarship for North East Students",
@@ -463,7 +404,7 @@ export const schemes = [
     deadline: "31 Oct",
     level: ["ug"],
     categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["AR","AS","MN","ML","MZ","NL","SK","TR"],
+    states: ["AR", "AS", "MN", "ML", "MZ", "NL", "SK", "TR"],
     maxIncome: 450000,
     minMarks: 60,
     gender: "any",
@@ -473,28 +414,22 @@ export const schemes = [
       "Confirm you are domiciled in a North Eastern state.",
       "Apply on NSP under Ishan Uday scheme.",
       "Upload domicile, income and academic documents.",
-      "Submit and ensure institute verification is completed."
+      "Submit and ensure institute verification is completed.",
     ],
     translations: {
       hi: {
         name: "उत्तर पूर्व छात्रों के लिए ईशान उदय विशेष छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "अधिवास प्रमाण पत्र (उत्तर पूर्व राज्य)",
-        "आय प्रमाण पत्र",
-        "प्रवेश पत्र",
-        "10+2 मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u0909\u0924\u094d\u0924\u0930 \u092a\u0942\u0930\u094d\u0935 \u0930\u093e\u091c\u094d\u092f)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "पुष्टि करें कि आप किसी उत्तर पूर्वी राज्य के अधिवासी हैं।",
-        "ईशान उदय योजना के तहत एनएसपी पर आवेदन करें।",
-        "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
-        "जमा करें और संस्थान सत्यापन पूरा होना सुनिश्चित करें।"
+          "ईशान उदय योजना के तहत एनएसपी पर आवेदन करें।",
+          "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
+          "जमा करें और संस्थान सत्यापन पूरा होना सुनिश्चित करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "ews-central",
     name: "Central Sector Scheme for EWS Students",
@@ -514,28 +449,22 @@ export const schemes = [
       "Obtain a valid EWS certificate from your Tahsildar or SDM office.",
       "Register on NSP and apply under Central Sector EWS scheme.",
       "Upload EWS certificate, income proof and academic documents.",
-      "Submit before deadline and track verification on NSP."
+      "Submit before deadline and track verification on NSP.",
     ],
     translations: {
       hi: {
         name: "ईडब्ल्यूएस छात्रों के लिए केंद्रीय क्षेत्र योजना",
-        docs: [
-          "आधार",
-        "ईडब्ल्यूएस प्रमाण पत्र (तहसीलदार द्वारा जारी)",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "12वीं मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0908\u0921\u092c\u094d\u0932\u094d\u092f\u0942\u090f\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u0924\u0939\u0938\u0940\u0932\u0926\u093e\u0930 \u0926\u094d\u0935\u093e\u0930\u093e \u091c\u093e\u0930\u0940)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "अपने तहसीलदार या एसडीएम कार्यालय से वैध ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।",
-        "एनएसपी पर पंजीकरण करें और केंद्रीय क्षेत्र ईडब्ल्यूएस योजना के तहत आवेदन करें।",
-        "ईडब्ल्यूएस प्रमाण पत्र, आय प्रमाण और शैक्षणिक दस्तावेज़ अपलोड करें।",
-        "समय सीमा से पहले जमा करें और एनएसपी पर सत्यापन ट्रैक करें।"
+          "एनएसपी पर पंजीकरण करें और केंद्रीय क्षेत्र ईडब्ल्यूएस योजना के तहत आवेदन करें।",
+          "ईडब्ल्यूएस प्रमाण पत्र, आय प्रमाण और शैक्षणिक दस्तावेज़ अपलोड करें।",
+          "समय सीमा से पहले जमा करें और एनएसपी पर सत्यापन ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "inspire-scholarship-dst",
     name: "INSPIRE Scholarship for Higher Education (DST)",
@@ -556,28 +485,23 @@ export const schemes = [
       "Confirm you are enrolled in a natural/basic science UG program.",
       "Register on online-inspire.gov.in and fill application.",
       "Upload marksheet, admission letter and bank details.",
-      "Submit and await DST verification and approval."
+      "Submit and await DST verification and approval.",
     ],
     translations: {
       hi: {
         name: "उच्च शिक्षा के लिए इंस्पायर छात्रवृत्ति (डीएसटी)",
-        docs: [
-          "आधार",
-        "12वीं मार्कशीट (बोर्ड में शीर्ष 1%)",
-        "प्रवेश पत्र (विज्ञान पाठ्यक्रम)",
-        "बैंक पासबुक",
-        "कॉलेज बोनाफाइड प्रमाण पत्र"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (\u092c\u094b\u0930\u094d\u0921 \u092e\u0947\u0902 \u0936\u0940\u0930\u094d\u0937 1%)", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930 (\u0935\u093f\u091c\u094d\u091e\u093e\u0928 \u092a\u093e\u0920\u094d\u092f\u0915\u094d\u0930\u092e)", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915", "\u0915\u0949\u0932\u0947\u091c \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
         steps: [
           "पुष्टि करें कि आपने राज्य बोर्ड में शीर्ष 1% स्कोर किया या 12वीं में 90%+ अंक प्राप्त किए।",
-        "पुष्टि करें कि आप प्राकृतिक/मूल विज्ञान के स्नातक कार्यक्रम में नामांकित हैं।",
-        "online-inspire.gov.in पर पंजीकरण करें और आवेदन भरें।",
-        "मार्कशीट, प्रवेश पत्र और बैंक विवरण अपलोड करें।",
-        "जमा करें और डीएसटी सत्यापन और अनुमोदन की प्रतीक्षा करें।"
+          "पुष्टि करें कि आप प्राकृतिक/मूल विज्ञान के स्नातक कार्यक्रम में नामांकित हैं।",
+          "online-inspire.gov.in पर पंजीकरण करें और आवेदन भरें।",
+          "मार्कशीट, प्रवेश पत्र और बैंक विवरण अपलोड करें।",
+          "जमा करें और डीएसटी सत्यापन और अनुमोदन की प्रतीक्षा करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "bgms-minority-girls",
     name: "Begum Hazrat Mahal National Scholarship for Minority Girls",
@@ -597,30 +521,233 @@ export const schemes = [
       "Confirm you are a girl student from a notified minority community.",
       "Apply through the Maulana Azad Education Foundation portal or NSP.",
       "Upload minority certificate, income proof and academic records.",
-      "Submit before deadline and keep acknowledgment for follow-up."
+      "Submit before deadline and keep acknowledgment for follow-up.",
     ],
     translations: {
       hi: {
         name: "अल्पसंख्यक लड़कियों के लिए बेगम हजरत महल राष्ट्रीय छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "अल्पसंख्यक समुदाय प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "पिछली कक्षा की मार्कशीट",
-        "बैंक पासबुक",
-        "स्कूल बोनाफाइड प्रमाण पत्र"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u0915\u0915\u094d\u0937\u093e \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
         steps: [
           "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय की छात्रा हैं।",
-        "मौलाना आज़ाद एजुकेशन फाउंडेशन पोर्टल या एनएसपी के माध्यम से आवेदन करें।",
-        "अल्पसंख्यक प्रमाण पत्र, आय प्रमाण और शैक्षणिक रिकॉर्ड अपलोड करें।",
-        "समय सीमा से पहले जमा करें और फॉलो-अप के लिए पावती सुरक्षित रखें।"
+          "मौलाना आज़ाद एजुकेशन फाउंडेशन पोर्टल या एनएसपी के माध्यम से आवेदन करें।",
+          "अल्पसंख्यक प्रमाण पत्र, आय प्रमाण और शैक्षणिक रिकॉर्ड अपलोड करें।",
+          "समय सीमा से पहले जमा करें और फॉलो-अप के लिए पावती सुरक्षित रखें।",
         ]
       }
-    },
+    }
   },
 
-  // ─── STATE SCHEMES ─────────────────────────────────────────────────────────
+  {
+    id: "nmms-class8",
+    name: "National Means-cum-Merit Scholarship (NMMS)",
+    source: "https://scholarships.gov.in/",
+    amountMin: 12000,
+    amountMax: 12000,
+    deadline: "31 Oct",
+    level: ["school"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 150000,
+    minMarks: 55,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Income Certificate", "Class 7 Marksheet (55%+)", "School Bonafide Certificate", "Bank Passbook"],
+    steps: [
+      "Appear for the NMMS state-level exam conducted by your State Education Board.",
+      "If selected, register on NSP with your NMMS roll number and selection letter.",
+      "Upload income certificate and academic documents.",
+      "Submit before deadline and track renewal annually while continuing in school.",
+    ],
+    translations: {
+      hi: {
+        name: "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति (एनएमएमएस)",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "7\u0935\u0940\u0902 \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (55%+)", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "राज्य शिक्षा बोर्ड द्वारा आयोजित एनएमएमएस राज्य स्तरीय परीक्षा में भाग लें।",
+          "चयनित होने पर एनएमएमएस रोल नंबर और चयन पत्र के साथ एनएसपी पर पंजीकरण करें।",
+          "आय प्रमाण पत्र और शैक्षणिक दस्तावेज़ अपलोड करें।",
+          "समय सीमा से पहले जमा करें और स्कूल जारी रहने तक प्रतिवर्ष नवीनीकरण ट्रैक करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "pm-yasasvi-obc",
+    name: "PM YASASVI Scholarship for OBC/EBC/DNT Students",
+    source: "https://scholarships.gov.in/",
+    amountMin: 75000,
+    amountMax: 125000,
+    deadline: "31 Oct",
+    level: ["school"],
+    categories: ["OBC", "EWS"],
+    states: ["all"],
+    maxIncome: 250000,
+    minMarks: 60,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "OBC/EBC/DNT Certificate", "Income Certificate", "Class 8 or 10 Marksheet", "Admission Proof in Class 9 or 11", "Bank Passbook"],
+    steps: [
+      "Appear for the PM YASASVI entrance test (YET) conducted by NTA.",
+      "Register on NSP after result declaration using your YET score.",
+      "Select PM YASASVI scheme and upload all required documents.",
+      "Submit and track verification through your school and NSP.",
+    ],
+    translations: {
+      hi: {
+        name: "ओबीसी/ईबीसी/डीएनटी छात्रों के लिए पीएम यशस्वी छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940/\u0908\u092c\u0940\u0938\u0940/\u0921\u0940\u090f\u0928\u091f\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "8\u0935\u0940\u0902 \u092f\u093e 10\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "9\u0935\u0940\u0902 \u092f\u093e 11\u0935\u0940\u0902 \u092e\u0947\u0902 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "एनटीए द्वारा आयोजित पीएम यशस्वी प्रवेश परीक्षा (YET) में भाग लें।",
+          "परिणाम घोषणा के बाद अपने YET स्कोर का उपयोग करके एनएसपी पर पंजीकरण करें।",
+          "पीएम यशस्वी योजना चुनें और सभी आवश्यक दस्तावेज़ अपलोड करें।",
+          "जमा करें और अपने स्कूल और एनएसपी के माध्यम से सत्यापन ट्रैक करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "central-sector-merit",
+    name: "Central Sector Scheme of Scholarships for College Students",
+    source: "https://scholarships.gov.in/",
+    amountMin: 10000,
+    amountMax: 20000,
+    deadline: "31 Oct",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 450000,
+    minMarks: 80,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Class 12 Marksheet (top 20% in board)", "College Admission Letter", "Income Certificate", "Bank Passbook"],
+    steps: [
+      "Confirm you scored in the top 20 percentile of students in Class 12 from your board.",
+      "Register on NSP and select Central Sector Scholarship for College students.",
+      "Upload Class 12 marksheet, admission letter and income documents.",
+      "Submit and track through NSP — scholarship renews annually on passing.",
+    ],
+    translations: {
+      hi: {
+        name: "कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति योजना",
+        docs: ["\u0906\u0927\u093e\u0930", "12\u0935\u0940\u0902 \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (\u092c\u094b\u0930\u094d\u0921 \u092e\u0947\u0902 \u0936\u0940\u0930\u094d\u0937 20%)", "\u0915\u0949\u0932\u0947\u091c \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "पुष्टि करें कि आपने बोर्ड में 12वीं कक्षा के शीर्ष 20 प्रतिशत में स्कोर किया।",
+          "एनएसपी पर पंजीकरण करें और कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति चुनें।",
+          "12वीं मार्कशीट, प्रवेश पत्र और आय दस्तावेज़ अपलोड करें।",
+          "जमा करें और एनएसपी के माध्यम से ट्रैक करें — उत्तीर्ण होने पर प्रतिवर्ष नवीनीकरण होता है।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "nsp-premat-gen-poor",
+    name: "NSP Pre-Matric Scholarship for Students of EWS/Low Income Families",
+    source: "https://scholarships.gov.in/",
+    amountMin: 5000,
+    amountMax: 10000,
+    deadline: "31 Oct",
+    level: ["school"],
+    categories: ["GEN", "EWS"],
+    states: ["all"],
+    maxIncome: 100000,
+    minMarks: 50,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "EWS Certificate or Income Certificate (below \u20b91L)", "Previous Class Marksheet", "School Bonafide", "Bank Passbook"],
+    steps: [
+      "Obtain an income certificate or EWS certificate from your local government office.",
+      "Register on NSP and select the pre-matric scholarship for your category.",
+      "Upload income proof, marksheet and school bonafide certificate.",
+      "Submit and note your application ID for follow-up.",
+    ],
+    translations: {
+      hi: {
+        name: "ईडब्ल्यूएस/कम आय परिवारों के छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0908\u0921\u092c\u094d\u0932\u094d\u092f\u0942\u090f\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u092f\u093e \u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u20b91L \u0938\u0947 \u0915\u092e)", "\u092a\u093f\u091b\u0932\u0940 \u0915\u0915\u094d\u0937\u093e \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "अपने स्थानीय सरकारी कार्यालय से आय प्रमाण पत्र या ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।",
+          "एनएसपी पर पंजीकरण करें और अपनी श्रेणी के लिए प्री-मैट्रिक छात्रवृत्ति चुनें।",
+          "आय प्रमाण, मार्कशीट और स्कूल बोनाफाइड प्रमाण पत्र अपलोड करें।",
+          "जमा करें और फॉलो-अप के लिए अपना आवेदन आईडी नोट करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "dr-ambedkar-sc-st",
+    name: "Dr. Ambedkar Post-Matric Scholarship for SC/ST (Class 11–12)",
+    source: "https://scholarships.gov.in/",
+    amountMin: 10000,
+    amountMax: 20000,
+    deadline: "30 Nov",
+    level: ["school"],
+    categories: ["SC", "ST"],
+    states: ["all"],
+    maxIncome: 250000,
+    minMarks: 45,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Caste Certificate", "Income Certificate", "Class 10 Marksheet", "School Admission Proof for Class 11/12", "Bank Passbook"],
+    steps: [
+      "Register on NSP and select the Dr. Ambedkar Post-Matric scholarship.",
+      "Upload caste certificate, income certificate and Class 10 marksheet.",
+      "Fill in school and admission details for Class 11 or 12.",
+      "Submit before deadline and get institute verification done.",
+    ],
+    translations: {
+      hi: {
+        name: "डॉ. अंबेडकर एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति (कक्षा 11–12)",
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "11\u0935\u0940\u0902/12\u0935\u0940\u0902 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0915\u0942\u0932 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "एनएसपी पर पंजीकरण करें और डॉ. अंबेडकर पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
+          "जाति प्रमाण पत्र, आय प्रमाण पत्र और 10वीं मार्कशीट अपलोड करें।",
+          "कक्षा 11 या 12 के लिए स्कूल और प्रवेश विवरण भरें।",
+          "समय सीमा से पहले जमा करें और संस्थान सत्यापन करवाएं।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "girls-sc-cbse",
+    name: "CBSE Single Girl Child Scholarship",
+    source: "https://cbse.gov.in/",
+    amountMin: 6000,
+    amountMax: 6000,
+    deadline: "31 Dec",
+    level: ["school"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 9999999,
+    minMarks: 60,
+    gender: "female",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Class 10 CBSE Marksheet (60%+)", "Single Girl Child Affidavit from parents", "School Bonafide Certificate"],
+    steps: [
+      "Confirm you are the only child in your family and studying in a CBSE school.",
+      "Get a notarised single-girl-child affidavit from your parents.",
+      "Apply on the CBSE official website under scholarships section.",
+      "Upload marksheet and affidavit and submit before deadline.",
+    ],
+    translations: {
+      hi: {
+        name: "सीबीएसई एकल बालिका छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "10\u0935\u0940\u0902 \u0938\u0940\u092c\u0940\u090f\u0938\u0908 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (60%+)", "\u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u0938\u0947 \u090f\u0915\u0932 \u092c\u093e\u0932\u093f\u0915\u093e \u0936\u092a\u0925 \u092a\u0924\u094d\u0930", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
+        steps: [
+          "पुष्टि करें कि आप परिवार की एकमात्र संतान हैं और सीबीएसई स्कूल में पढ़ रही हैं।",
+          "माता-पिता से नोटरीकृत एकल-बालिका शपथ पत्र प्राप्त करें।",
+          "छात्रवृत्ति अनुभाग के तहत सीबीएसई आधिकारिक वेबसाइट पर आवेदन करें।",
+          "मार्कशीट और शपथ पत्र अपलोड करें और समय सीमा से पहले जमा करें।",
+        ]
+      }
+    }
+  },
+
+  // ─── STATE SCHEMES ────────────────────────────────────────────────────────
 
   {
     id: "up-scholarship",
@@ -641,28 +768,22 @@ export const schemes = [
       "Create profile on UP Scholarship Portal (scholarship.up.gov.in).",
       "Fill profile, institute details and academic details carefully.",
       "Upload all required documents and verify bank details.",
-      "Submit and track status through the portal dashboard."
+      "Submit and track status through the portal dashboard.",
     ],
     translations: {
       hi: {
         name: "उत्तर प्रदेश राज्य छात्रवृत्ति (प्री और पोस्ट मैट्रिक)",
-        docs: [
-          "आधार",
-        "यूपी अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "शुल्क विवरण",
-        "मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u092f\u0942\u092a\u0940 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0935\u093f\u0935\u0930\u0923", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "यूपी छात्रवृत्ति पोर्टल (scholarship.up.gov.in) पर प्रोफ़ाइल बनाएं।",
-        "प्रोफ़ाइल, संस्थान विवरण और शैक्षणिक विवरण ध्यानपूर्वक भरें।",
-        "सभी आवश्यक दस्तावेज़ अपलोड करें और बैंक विवरण सत्यापित करें।",
-        "जमा करें और पोर्टल डैशबोर्ड के माध्यम से स्थिति ट्रैक करें।"
+          "प्रोफ़ाइल, संस्थान विवरण और शैक्षणिक विवरण ध्यानपूर्वक भरें।",
+          "सभी आवश्यक दस्तावेज़ अपलोड करें और बैंक विवरण सत्यापित करें।",
+          "जमा करें और पोर्टल डैशबोर्ड के माध्यम से स्थिति ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "mh-ebc-scholarship",
     name: "Maharashtra EBC/NBC Scholarship",
@@ -682,27 +803,22 @@ export const schemes = [
       "Register on MahaEschol portal (mahaeschol.maharashtra.gov.in).",
       "Select EBC/NBC scheme and fill application form.",
       "Upload income certificate showing income below ₹1 lakh.",
-      "Submit and track through the state portal."
+      "Submit and track through the state portal.",
     ],
     translations: {
       hi: {
         name: "महाराष्ट्र ईबीसी/एनबीसी छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "महाराष्ट्र अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र (1 लाख से कम)",
-        "प्रवेश प्रमाण",
-        "मार्कशीट"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (1 \u0932\u093e\u0916 \u0938\u0947 \u0915\u092e)", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
         steps: [
           "महाईस्कोल पोर्टल (mahaeschol.maharashtra.gov.in) पर पंजीकरण करें।",
-        "ईबीसी/एनबीसी योजना चुनें और आवेदन फॉर्म भरें।",
-        "₹1 लाख से कम आय दर्शाने वाला आय प्रमाण पत्र अपलोड करें।",
-        "जमा करें और राज्य पोर्टल के माध्यम से ट्रैक करें।"
+          "ईबीसी/एनबीसी योजना चुनें और आवेदन फॉर्म भरें।",
+          "₹1 लाख से कम आय दर्शाने वाला आय प्रमाण पत्र अपलोड करें।",
+          "जमा करें और राज्य पोर्टल के माध्यम से ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "mh-obc-scholarship",
     name: "Maharashtra Post-Matric Scholarship for OBC/SBC/VJNT Students",
@@ -722,28 +838,22 @@ export const schemes = [
       "Register on MahaEschol portal.",
       "Select the OBC/SBC/VJNT Post-Matric scheme.",
       "Upload caste certificate and caste validity certificate.",
-      "Fill in admission and fee details and submit."
+      "Fill in admission and fee details and submit.",
     ],
     translations: {
       hi: {
         name: "महाराष्ट्र ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "जाति वैधता प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश पत्र",
-        "शुल्क रसीद"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u0935\u0948\u0927\u0924\u093e \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
         steps: [
           "महाईस्कोल पोर्टल पर पंजीकरण करें।",
-        "ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक योजना चुनें।",
-        "जाति प्रमाण पत्र और जाति वैधता प्रमाण पत्र अपलोड करें।",
-        "प्रवेश और शुल्क विवरण भरें और जमा करें।"
+          "ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक योजना चुनें।",
+          "जाति प्रमाण पत्र और जाति वैधता प्रमाण पत्र अपलोड करें।",
+          "प्रवेश और शुल्क विवरण भरें और जमा करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "mh-sc-scholarship",
     name: "Maharashtra Post-Matric Scholarship for SC/ST Students",
@@ -763,28 +873,22 @@ export const schemes = [
       "Register on MahaEschol portal.",
       "Select SC/ST post-matric scholarship.",
       "Upload caste, income and admission documents.",
-      "Submit and track through MahaEschol dashboard."
+      "Submit and track through MahaEschol dashboard.",
     ],
     translations: {
       hi: {
         name: "महाराष्ट्र एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश पत्र",
-        "शुल्क रसीद",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "महाईस्कोल पोर्टल पर पंजीकरण करें।",
-        "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-        "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-        "जमा करें और महाईस्कोल डैशबोर्ड के माध्यम से ट्रैक करें।"
+          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
+          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करें और महाईस्कोल डैशबोर्ड के माध्यम से ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "dl-sc-obc-scholarship",
     name: "Delhi SC/ST/OBC Post-Matric Scholarship",
@@ -804,28 +908,22 @@ export const schemes = [
       "Apply through NSP or Delhi government scholarship portal.",
       "Select the SC/ST/OBC post-matric category.",
       "Upload domicile, caste and income documents.",
-      "Submit and follow up with your institution for verification."
+      "Submit and follow up with your institution for verification.",
     ],
     translations: {
       hi: {
         name: "दिल्ली एससी/एसटी/ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "दिल्ली अधिवास प्रमाण पत्र",
-        "जाति प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0926\u093f\u0932\u094d\u0932\u0940 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
         steps: [
           "एनएसपी या दिल्ली सरकार छात्रवृत्ति पोर्टल पर आवेदन करें।",
-        "एससी/एसटी/ओबीसी पोस्ट-मैट्रिक श्रेणी चुनें।",
-        "अधिवास, जाति और आय दस्तावेज़ अपलोड करें।",
-        "जमा करें और सत्यापन के लिए अपने संस्थान से संपर्क करें।"
+          "एससी/एसटी/ओबीसी पोस्ट-मैट्रिक श्रेणी चुनें।",
+          "अधिवास, जाति और आय दस्तावेज़ अपलोड करें।",
+          "जमा करें और सत्यापन के लिए अपने संस्थान से संपर्क करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "tn-sc-scholarship",
     name: "Tamil Nadu SC/ST Post-Matric Scholarship",
@@ -845,28 +943,22 @@ export const schemes = [
       "Visit the Adi Dravidar Welfare portal or apply through NSP.",
       "Select the post-matric SC/ST scholarship.",
       "Upload community certificate, income and admission documents.",
-      "Submit and monitor approval status through the portal."
+      "Submit and monitor approval status through the portal.",
     ],
     translations: {
       hi: {
         name: "तमिलनाडु एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "समुदाय प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश पत्र",
-        "शुल्क रसीद",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0938\u092e\u0941\u0926\u093e\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "आदि द्रविड़ कल्याण पोर्टल पर जाएं या एनएसपी के माध्यम से आवेदन करें।",
-        "पोस्ट-मैट्रिक एससी/एसटी छात्रवृत्ति चुनें।",
-        "समुदाय प्रमाण पत्र, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-        "जमा करें और पोर्टल के माध्यम से अनुमोदन स्थिति की निगरानी करें।"
+          "पोस्ट-मैट्रिक एससी/एसटी छात्रवृत्ति चुनें।",
+          "समुदाय प्रमाण पत्र, आय और प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करें और पोर्टल के माध्यम से अनुमोदन स्थिति की निगरानी करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "ka-sc-scholarship",
     name: "Karnataka SC/ST Post-Matric Scholarship",
@@ -886,28 +978,22 @@ export const schemes = [
       "Register on the Karnataka Social Welfare portal (sw.kar.nic.in).",
       "Select the post-matric scholarship for SC/ST.",
       "Upload caste, income and domicile documents.",
-      "Submit and verify through your institution."
+      "Submit and verify through your institution.",
     ],
     translations: {
       hi: {
         name: "कर्नाटक एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "कर्नाटक अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
         steps: [
           "कर्नाटक समाज कल्याण पोर्टल (sw.kar.nic.in) पर पंजीकरण करें।",
-        "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-        "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
-        "जमा करें और अपने संस्थान के माध्यम से सत्यापन करें।"
+          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
+          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
+          "जमा करें और अपने संस्थान के माध्यम से सत्यापन करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "gj-sc-scholarship",
     name: "Gujarat SC/ST Post-Matric Scholarship",
@@ -927,28 +1013,22 @@ export const schemes = [
       "Register on eSamajKalyan portal (esamajkalyan.gujarat.gov.in).",
       "Select the SC/ST post-matric scholarship scheme.",
       "Upload caste, income and domicile documents.",
-      "Submit and track status on the portal dashboard."
+      "Submit and track status on the portal dashboard.",
     ],
     translations: {
       hi: {
         name: "गुजरात एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "जाति प्रमाण पत्र",
-        "गुजरात अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0917\u0941\u091c\u0930\u093e\u0924 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "ई-समाजकल्याण पोर्टल (esamajkalyan.gujarat.gov.in) पर पंजीकरण करें।",
-        "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति योजना चुनें।",
-        "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
-        "जमा करें और पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।"
+          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति योजना चुनें।",
+          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
+          "जमा करें और पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "gj-obc-scholarship",
     name: "Gujarat OBC Post-Matric Scholarship",
@@ -968,28 +1048,22 @@ export const schemes = [
       "Register on eSamajKalyan portal.",
       "Select OBC post-matric scholarship.",
       "Upload OBC certificate, income and admission proof.",
-      "Submit application and complete institute verification."
+      "Submit application and complete institute verification.",
     ],
     translations: {
       hi: {
         name: "गुजरात ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-        "ओबीसी प्रमाण पत्र",
-        "गुजरात अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "शुल्क रसीद"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0917\u0941\u091c\u0930\u093e\u0924 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
         steps: [
           "ई-समाजकल्याण पोर्टल पर पंजीकरण करें।",
-        "ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-        "ओबीसी प्रमाण पत्र, आय और प्रवेश प्रमाण अपलोड करें।",
-        "आवेदन जमा करें और संस्थान सत्यापन पूरा करें।"
+          "ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
+          "ओबीसी प्रमाण पत्र, आय और प्रवेश प्रमाण अपलोड करें।",
+          "आवेदन जमा करें और संस्थान सत्यापन पूरा करें।",
         ]
       }
-    },
+    }
   },
+
   {
     id: "wb-svmcm",
     name: "Swami Vivekananda Merit-cum-Means Scholarship (West Bengal)",
@@ -1009,27 +1083,160 @@ export const schemes = [
       "Visit svmcm.wbhed.gov.in and register with your details.",
       "Select the correct course category during application.",
       "Upload domicile, income and academic documents.",
-      "Submit and track status through the WB scholarship portal."
+      "Submit and track status through the WB scholarship portal.",
     ],
     translations: {
       hi: {
         name: "स्वामी विवेकानंद मेरिट-कम-मीन्स छात्रवृत्ति (पश्चिम बंगाल)",
-        docs: [
-          "आधार",
-        "पश्चिम बंगाल अधिवास प्रमाण पत्र",
-        "आय प्रमाण पत्र",
-        "प्रवेश प्रमाण",
-        "12वीं मार्कशीट",
-        "बैंक पासबुक"
-        ],
+        docs: ["\u0906\u0927\u093e\u0930", "\u092a\u0936\u094d\u091a\u093f\u092e \u092c\u0902\u0917\u093e\u0932 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
         steps: [
           "svmcm.wbhed.gov.in पर जाएं और अपने विवरण के साथ पंजीकरण करें।",
-        "आवेदन के दौरान सही पाठ्यक्रम श्रेणी चुनें।",
-        "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
-        "जमा करें और WB छात्रवृत्ति पोर्टल के माध्यम से स्थिति ट्रैक करें।"
+          "आवेदन के दौरान सही पाठ्यक्रम श्रेणी चुनें।",
+          "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
+          "जमा करें और WB छात्रवृत्ति पोर्टल के माध्यम से स्थिति ट्रैक करें।",
         ]
       }
-    },
-  }
+    }
+  },
+
+  {
+    id: "rj-cm-scholarship",
+    name: "Rajasthan Mukhyamantri Ucch Shiksha Scholarship",
+    source: "https://hte.rajasthan.gov.in/",
+    amountMin: 5000,
+    amountMax: 10000,
+    deadline: "31 Oct",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["Other"],
+    maxIncome: 250000,
+    minMarks: 60,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Rajasthan Domicile Certificate", "Class 12 Marksheet (60%+)", "Income Certificate", "Admission Proof", "Bank Passbook"],
+    steps: [
+      "Visit hte.rajasthan.gov.in and register with your Aadhaar.",
+      "Select the Mukhyamantri Ucch Shiksha Scholarship scheme.",
+      "Upload domicile, marksheet and income documents.",
+      "Submit and track through the Rajasthan higher education portal.",
+    ],
+    translations: {
+      hi: {
+        name: "राजस्थान मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0930\u093e\u091c\u0938\u094d\u0925\u093e\u0928 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (60%+)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "hte.rajasthan.gov.in पर जाएं और अपने आधार से पंजीकरण करें।",
+          "मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना चुनें।",
+          "अधिवास, मार्कशीट और आय दस्तावेज़ अपलोड करें।",
+          "जमा करें और राजस्थान उच्च शिक्षा पोर्टल के माध्यम से ट्रैक करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "br-medhasoft",
+    name: "Bihar Medhasoft Post-Matric Scholarship",
+    source: "https://medhasoft.bih.nic.in/",
+    amountMin: 8000,
+    amountMax: 25000,
+    deadline: "30 Nov",
+    level: ["ug"],
+    categories: ["SC", "ST", "OBC", "EWS"],
+    states: ["Other"],
+    maxIncome: 250000,
+    minMarks: 45,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Bihar Domicile Certificate", "Caste Certificate", "Income Certificate", "Admission Proof", "Bank Passbook"],
+    steps: [
+      "Register on medhasoft.bih.nic.in using your Aadhaar.",
+      "Select your caste/category based post-matric scholarship.",
+      "Upload caste, income and domicile documents.",
+      "Submit and follow up with your college for institute verification.",
+    ],
+    translations: {
+      hi: {
+        name: "बिहार मेधासॉफ्ट पोस्ट-मैट्रिक छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u092c\u093f\u0939\u093e\u0930 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "अपने आधार का उपयोग करके medhasoft.bih.nic.in पर पंजीकरण करें।",
+          "अपनी जाति/वर्ग आधारित पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
+          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
+          "जमा करें और संस्थान सत्यापन के लिए अपने कॉलेज से संपर्क करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "ka-vidyasiri",
+    name: "Karnataka Vidyasiri Post-Matric Scholarship",
+    source: "https://ssp.postmatric.karnataka.gov.in/",
+    amountMin: 10000,
+    amountMax: 22000,
+    deadline: "31 Oct",
+    level: ["ug"],
+    categories: ["SC", "ST", "OBC", "EWS"],
+    states: ["KA"],
+    maxIncome: 250000,
+    minMarks: 50,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Karnataka Domicile", "Caste Certificate", "Income Certificate", "Admission Proof", "Fee Receipt"],
+    steps: [
+      "Register on the Karnataka SSP portal (ssp.postmatric.karnataka.gov.in).",
+      "Select Vidyasiri scholarship under your caste category.",
+      "Upload caste, income and admission documents.",
+      "Submit and track status on the SSP portal dashboard.",
+    ],
+    translations: {
+      hi: {
+        name: "कर्नाटक विद्यासिरी पोस्ट-मैट्रिक छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
+        steps: [
+          "कर्नाटक एसएसपी पोर्टल (ssp.postmatric.karnataka.gov.in) पर पंजीकरण करें।",
+          "अपनी जाति श्रेणी के तहत विद्यासिरी छात्रवृत्ति चुनें।",
+          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
+          "जमा करें और एसएसपी पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।",
+        ]
+      }
+    }
+  },
+
+  {
+    id: "tn-first-gen",
+    name: "Tamil Nadu First Generation Graduate Scholarship",
+    source: "https://www.tn.gov.in/",
+    amountMin: 12000,
+    amountMax: 24000,
+    deadline: "31 Oct",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["TN"],
+    maxIncome: 200000,
+    minMarks: 55,
+    gender: "any",
+    minorityOnly: false,
+    docs: ["Aadhaar", "Tamil Nadu Domicile", "Declaration that neither parent is a graduate", "Income Certificate", "Admission Proof", "Bank Passbook"],
+    steps: [
+      "Confirm neither of your parents holds a graduation degree.",
+      "Apply through the Tamil Nadu state scholarship portal or your college.",
+      "Upload domicile, income and first-generation declaration documents.",
+      "Submit and track through the state higher education department.",
+    ],
+    translations: {
+      hi: {
+        name: "तमिलनाडु प्रथम पीढ़ी स्नातक छात्रवृत्ति",
+        docs: ["\u0906\u0927\u093e\u0930", "\u0924\u092e\u093f\u0932\u0928\u093e\u0921\u0941 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0918\u094b\u0937\u0923\u093e \u0915\u093f \u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908 \u092d\u0940 \u0938\u094d\u0928\u093e\u0924\u0915 \u0928\u0939\u0940\u0902 \u0939\u0948", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
+        steps: [
+          "पुष्टि करें कि आपके माता-पिता में से कोई भी स्नातक डिग्री धारक नहीं है।",
+          "तमिलनाडु राज्य छात्रवृत्ति पोर्टल या अपने कॉलेज के माध्यम से आवेदन करें।",
+          "अधिवास, आय और प्रथम पीढ़ी घोषणा दस्तावेज़ अपलोड करें।",
+          "जमा करें और राज्य उच्च शिक्षा विभाग के माध्यम से ट्रैक करें।",
+        ]
+      }
+    }
+  },
 
 ];
