@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>My Folder — ScholarAid India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   MY FOLDER — Design System
+   Aesthetic: Trusted document wallet · Teal + Cream
+   ══════════════════════════════════════════════ */
+
+:root {
+  --teal:       #0D7377;
+  --teal-dark:  #094F52;
+  --teal-lt:    #E6F4F4;
+  --teal-mid:   #B2DBDC;
+  --cream:      #FDF8F0;
+  --cream-dark: #F0E8D8;
+  --amber:      #E07B39;
+  --amber-lt:   #FEF0E6;
+  --green:      #1A7A4A;
+  --green-lt:   #E4F5EC;
+  --red:        #C0392B;
+  --red-lt:     #FDEDEB;
+  --ink:        #1A1A2E;
+  --ink-mid:    #4A5568;
+  --ink-lt:     #8896A5;
+  --border:     #DDD4C4;
+  --card:       #FFFFFF;
+  --shadow-sm:  0 1px 4px rgba(13,115,119,.08), 0 1px 2px rgba(13,115,119,.05);
+  --shadow-md:  0 6px 20px rgba(13,115,119,.12), 0 2px 8px rgba(13,115,119,.08);
+  --shadow-lg:  0 16px 48px rgba(13,115,119,.16);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --font-d: 'Plus Jakarta Sans', sans-serif;
+  --font-b: 'Literata', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-d);
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(13,115,119,.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(224,123,57,.05) 0%, transparent 55%);
+}
+
+/* ── HEADER ── */
+.folder-header {
+  background: var(--teal);
+  padding: 20px 20px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.folder-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 24px;
+  background: var(--cream);
+  border-radius: 22px 22px 0 0;
+}
+.header-inner {
+  max-width: 480px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.header-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: rgba(255,255,255,.75); font-size: 13px; font-weight: 600;
+  text-decoration: none; margin-bottom: 16px;
+  transition: color .15s;
+}
+.header-back:hover { color: #fff; }
+.folder-icon {
+  width: 52px; height: 52px;
+  background: rgba(255,255,255,.15);
+  border-radius: 14px;
+  display: grid; place-items: center;
+  font-size: 26px; margin-bottom: 12px;
+  border: 1.5px solid rgba(255,255,255,.2);
+}
+.header-title {
+  font-size: 26px; font-weight: 800;
+  color: #fff; letter-spacing: -.02em;
+  line-height: 1.2; margin-bottom: 6px;
+}
+.header-sub {
+  font-size: 13px; color: rgba(255,255,255,.7);
+  line-height: 1.5;
+}
+.header-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff; font-size: 12px; font-weight: 600;
+  padding: 5px 12px; border-radius: 999px;
+  margin-top: 12px;
+}
+.badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4EEEA0;
+  box-shadow: 0 0 0 2px rgba(78,238,160,.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .4; }
+}
+
+/* ── MAIN ── */
+.folder-main {
+  max-width: 480px; margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Progress bar */
+.progress-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.progress-label {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label span { font-size: 13px; font-weight: 600; color: var(--ink-mid); }
+.progress-label strong { font-size: 15px; font-weight: 800; color: var(--teal); }
+.progress-track {
+  height: 8px; background: var(--cream-dark);
+  border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), #14AFAB);
+  border-radius: 4px;
+  transition: width .5s cubic-bezier(.34,1.56,.64,1);
+}
+.progress-slots {
+  display: flex; gap: 6px; margin-top: 10px;
+}
+.slot-pip {
+  flex: 1; height: 4px; border-radius: 2px;
+  background: var(--cream-dark);
+  transition: background .3s;
+}
+.slot-pip.filled { background: var(--teal); }
+
+/* ── DOCUMENT SLOTS ── */
+.slots-list {
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.doc-slot {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s, border-color .2s, transform .2s;
+  animation: slideUp .35s ease both;
+}
+.doc-slot:nth-child(1) { animation-delay: .04s; }
+.doc-slot:nth-child(2) { animation-delay: .10s; }
+.doc-slot:nth-child(3) { animation-delay: .16s; }
+
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.doc-slot:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.doc-slot.has-doc { border-color: var(--teal-mid); }
+
+/* Slot header strip */
+.slot-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.doc-slot.has-doc .slot-header { background: var(--teal-lt); border-color: var(--teal-mid); }
+
+.slot-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px; flex-shrink: 0;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background .2s, border-color .2s;
+}
+.doc-slot.has-doc .slot-icon { background: var(--teal); border-color: var(--teal); }
+
+.slot-info { flex: 1; min-width: 0; }
+.slot-name {
+  font-size: 15px; font-weight: 700; color: var(--ink);
+  line-height: 1.2; margin-bottom: 3px;
+}
+.slot-status {
+  font-size: 12px; font-weight: 600;
+  color: var(--ink-lt);
+  display: flex; align-items: center; gap: 5px;
+}
+.slot-status.saved { color: var(--green); }
+.status-tick { font-size: 13px; }
+
+/* Slot body */
+.slot-body { padding: 14px 16px 16px; }
+
+/* Empty state */
+.slot-empty { display: flex; flex-direction: column; gap: 10px; }
+.slot-empty-text {
+  font-size: 13px; color: var(--ink-lt);
+  font-family: var(--font-b); font-style: italic;
+  text-align: center; padding: 4px 0;
+}
+
+/* Upload buttons row */
+.upload-btns {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn-upload {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px;
+  padding: 16px 12px;
+  border-radius: var(--r-md);
+  border: 2px dashed var(--border);
+  background: var(--cream);
+  cursor: pointer;
+  font-family: var(--font-d); font-size: 13px; font-weight: 600;
+  color: var(--ink-mid);
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 80px;
+  position: relative;
+}
+.btn-upload:hover, .btn-upload:focus-visible {
+  border-color: var(--teal);
+  background: var(--teal-lt);
+  color: var(--teal);
+  transform: translateY(-1px);
+}
+.btn-upload:active { transform: scale(.97); }
+.btn-upload-icon { font-size: 26px; line-height: 1; }
+.btn-upload input[type="file"] {
+  position: absolute; inset: 0; opacity: 0;
+  cursor: pointer; width: 100%; height: 100%;
+}
+
+/* Filled state — thumbnail */
+.slot-filled { display: none; flex-direction: column; gap: 12px; }
+.doc-slot.has-doc .slot-empty { display: none; }
+.doc-slot.has-doc .slot-filled { display: flex; }
+
+.thumb-wrap {
+  position: relative; border-radius: var(--r-sm);
+  overflow: hidden; background: var(--cream-dark);
+  border: 1.5px solid var(--teal-mid);
+  aspect-ratio: 16/9;
+  cursor: pointer;
+}
+.thumb-img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+  transition: opacity .2s;
+}
+.thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(13,115,119,.0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.thumb-wrap:hover .thumb-overlay { background: rgba(13,115,119,.35); }
+.thumb-view-label {
+  color: #fff; font-size: 13px; font-weight: 700;
+  opacity: 0; transition: opacity .2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.thumb-wrap:hover .thumb-view-label { opacity: 1; }
+
+.thumb-saved-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--green); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  display: flex; align-items: center; gap: 4px;
+  box-shadow: 0 2px 6px rgba(26,122,74,.4);
+}
+.thumb-meta {
+  font-size: 11px; color: var(--ink-lt);
+  text-align: center;
+}
+
+/* Action row for filled slots */
+.slot-actions {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-slot {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 11px 14px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-d); font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-slot-replace {
+  background: var(--cream-dark); color: var(--ink-mid);
+  border: 1.5px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.btn-slot-replace:hover { background: var(--cream); border-color: var(--teal-mid); color: var(--teal); }
+.btn-slot-replace input[type="file"] {
+  position: absolute; inset: 0; opacity: 0;
+  cursor: pointer; width: 100%; height: 100%;
+}
+.btn-slot-delete {
+  background: var(--red-lt); color: var(--red);
+  border: 1.5px solid #F5C6C2;
+}
+.btn-slot-delete:hover { background: #FBDBD8; }
+
+/* ── TIPS ── */
+.tips-card {
+  margin-top: 24px;
+  background: var(--teal-lt);
+  border: 1.5px solid var(--teal-mid);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+}
+.tips-title {
+  font-size: 13px; font-weight: 700; color: var(--teal-dark);
+  text-transform: uppercase; letter-spacing: .05em;
+  margin-bottom: 10px;
+}
+.tips-list {
+  display: flex; flex-direction: column; gap: 7px;
+  list-style: none;
+}
+.tips-list li {
+  font-size: 13px; color: var(--teal-dark);
+  display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.45;
+}
+.tip-dot { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,15,20,.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn .2s ease;
+}
+.lightbox[hidden] { display: none; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.lightbox-img {
+  max-width: 100%; max-height: 80vh;
+  border-radius: var(--r-md);
+  object-fit: contain;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  animation: zoomIn .2s ease;
+}
+@keyframes zoomIn { from { transform: scale(.92); } to { transform: scale(1); } }
+.lightbox-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.12); border: none;
+  color: #fff; font-size: 22px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .15s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.22); }
+.lightbox-label {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,.75); font-size: 13px; font-weight: 600;
+  background: rgba(0,0,0,.4); padding: 6px 14px; border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── "USE THIS?" DOC PICKER MODAL ── */
+.doc-picker-modal {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(10,15,20,.75);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0;
+  animation: fadeIn .2s ease;
+}
+.doc-picker-modal[hidden] { display: none; }
+
+.doc-picker-sheet {
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  width: 100%; max-width: 480px;
+  padding: 24px 20px 32px;
+  box-shadow: 0 -12px 48px rgba(0,0,0,.2);
+  animation: sheetUp .28s cubic-bezier(.34,1.2,.64,1);
+  max-height: 90vh; overflow-y: auto;
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); opacity: .5; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.sheet-handle {
+  width: 40px; height: 4px;
+  background: var(--border); border-radius: 2px;
+  margin: 0 auto 20px;
+}
+.sheet-title {
+  font-size: 20px; font-weight: 800; color: var(--ink);
+  margin-bottom: 4px; letter-spacing: -.01em;
+}
+.sheet-sub {
+  font-size: 14px; color: var(--ink-mid);
+  font-family: var(--font-b); font-style: italic;
+  margin-bottom: 20px; line-height: 1.5;
+}
+.sheet-scheme-name {
+  display: inline-block;
+  background: var(--amber-lt); color: var(--amber);
+  border: 1px solid #F5CBB0;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px;
+  margin-bottom: 20px;
+  max-width: 100%; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+
+.doc-pick-list {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 20px;
+}
+
+.doc-pick-item {
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all .2s;
+  background: var(--cream);
+  -webkit-tap-highlight-color: transparent;
+}
+.doc-pick-item:hover { border-color: var(--teal); background: var(--teal-lt); }
+.doc-pick-item.no-doc {
+  opacity: .55; cursor: not-allowed;
+  background: var(--cream-dark);
+}
+.doc-pick-item.no-doc:hover { border-color: var(--border); background: var(--cream-dark); }
+.doc-pick-item.selected {
+  border-color: var(--teal); background: var(--teal-lt);
+  box-shadow: 0 0 0 3px rgba(13,115,119,.12);
+}
+
+.pick-thumb {
+  width: 52px; height: 44px;
+  border-radius: 8px; object-fit: cover;
+  border: 1.5px solid var(--teal-mid);
+  flex-shrink: 0;
+}
+.pick-thumb-empty {
+  width: 52px; height: 44px;
+  border-radius: 8px;
+  background: var(--cream-dark);
+  border: 1.5px dashed var(--border);
+  display: grid; place-items: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.pick-info { flex: 1; min-width: 0; }
+.pick-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.pick-status {
+  font-size: 12px; color: var(--ink-lt);
+  display: flex; align-items: center; gap: 4px;
+}
+.pick-status.ok { color: var(--green); }
+.pick-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: grid; place-items: center;
+  font-size: 11px; color: transparent;
+  transition: all .15s; flex-shrink: 0;
+}
+.doc-pick-item.selected .pick-check {
+  background: var(--teal); border-color: var(--teal);
+  color: #fff;
+}
+
+.sheet-note {
+  font-size: 12px; color: var(--ink-lt);
+  text-align: center; margin-bottom: 16px;
+  font-family: var(--font-b); font-style: italic;
+  line-height: 1.5;
+}
+.sheet-actions {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn-sheet {
+  padding: 14px; border-radius: var(--r-sm);
+  font-family: var(--font-d); font-size: 15px; font-weight: 700;
+  cursor: pointer; border: none; transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-sheet-skip {
+  background: var(--cream-dark); color: var(--ink-mid);
+  border: 1.5px solid var(--border);
+}
+.btn-sheet-skip:hover { background: var(--cream); }
+.btn-sheet-go {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(13,115,119,.3);
+}
+.btn-sheet-go:hover { box-shadow: 0 6px 20px rgba(13,115,119,.4); transform: translateY(-1px); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: #fff;
+  font-size: 14px; font-weight: 600;
+  padding: 12px 20px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  z-index: 900; white-space: nowrap;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .upload-btns { grid-template-columns: 1fr; }
+  .sheet-actions { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="folder-header">
+  <div class="header-inner">
+    <a href="#" class="header-back" onclick="window.history.back(); return false;">
+      ← Back
+    </a>
+    <div class="folder-icon">📁</div>
+    <h1 class="header-title">My Folder</h1>
+    <p class="header-sub">Save your documents once — use them for every scholarship application.</p>
+    <div class="header-badge">
+      <span class="badge-dot"></span>
+      Stored safely on your device
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="folder-main">
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Documents uploaded</span>
+      <strong id="progressText">0 / 3</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-slots">
+      <div class="slot-pip" id="pip-aadhaar"></div>
+      <div class="slot-pip" id="pip-caste"></div>
+      <div class="slot-pip" id="pip-income"></div>
+    </div>
+  </div>
+
+  <!-- Document slots -->
+  <div class="slots-list" id="slotsList">
+
+    <!-- Slot 1: Aadhaar -->
+    <div class="doc-slot" id="slot-aadhaar" data-key="aadhaar">
+      <div class="slot-header">
+        <div class="slot-icon" id="icon-aadhaar">🪪</div>
+        <div class="slot-info">
+          <div class="slot-name">Aadhaar Card</div>
+          <div class="slot-status" id="status-aadhaar">Not uploaded yet</div>
+        </div>
+      </div>
+      <div class="slot-body">
+        <!-- Empty state -->
+        <div class="slot-empty">
+          <p class="slot-empty-text">Take a clear photo of your Aadhaar — both sides visible</p>
+          <div class="upload-btns">
+            <label class="btn-upload">
+              <span class="btn-upload-icon">📷</span>
+              <span>Take Photo</span>
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('aadhaar', this)"/>
+            </label>
+            <label class="btn-upload">
+              <span class="btn-upload-icon">🖼️</span>
+              <span>Choose File</span>
+              <input type="file" accept="image/*" onchange="handleUpload('aadhaar', this)"/>
+            </label>
+          </div>
+        </div>
+        <!-- Filled state -->
+        <div class="slot-filled">
+          <div class="thumb-wrap" onclick="openLightbox('aadhaar')">
+            <img class="thumb-img" id="thumb-aadhaar" src="" alt="Aadhaar Card"/>
+            <div class="thumb-overlay">
+              <span class="thumb-view-label">👁 View full</span>
+            </div>
+            <div class="thumb-saved-badge">✓ Saved</div>
+          </div>
+          <div class="thumb-meta" id="meta-aadhaar"></div>
+          <div class="slot-actions">
+            <label class="btn-slot btn-slot-replace">
+              🔄 Replace
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('aadhaar', this)"/>
+            </label>
+            <button class="btn-slot btn-slot-delete" onclick="deleteDoc('aadhaar')">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slot 2: Caste Certificate -->
+    <div class="doc-slot" id="slot-caste" data-key="caste">
+      <div class="slot-header">
+        <div class="slot-icon" id="icon-caste">📜</div>
+        <div class="slot-info">
+          <div class="slot-name">Caste Certificate</div>
+          <div class="slot-status" id="status-caste">Not uploaded yet</div>
+        </div>
+      </div>
+      <div class="slot-body">
+        <div class="slot-empty">
+          <p class="slot-empty-text">Upload your government-issued caste or category certificate</p>
+          <div class="upload-btns">
+            <label class="btn-upload">
+              <span class="btn-upload-icon">📷</span>
+              <span>Take Photo</span>
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('caste', this)"/>
+            </label>
+            <label class="btn-upload">
+              <span class="btn-upload-icon">🖼️</span>
+              <span>Choose File</span>
+              <input type="file" accept="image/*" onchange="handleUpload('caste', this)"/>
+            </label>
+          </div>
+        </div>
+        <div class="slot-filled">
+          <div class="thumb-wrap" onclick="openLightbox('caste')">
+            <img class="thumb-img" id="thumb-caste" src="" alt="Caste Certificate"/>
+            <div class="thumb-overlay">
+              <span class="thumb-view-label">👁 View full</span>
+            </div>
+            <div class="thumb-saved-badge">✓ Saved</div>
+          </div>
+          <div class="thumb-meta" id="meta-caste"></div>
+          <div class="slot-actions">
+            <label class="btn-slot btn-slot-replace">
+              🔄 Replace
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('caste', this)"/>
+            </label>
+            <button class="btn-slot btn-slot-delete" onclick="deleteDoc('caste')">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slot 3: Income Proof -->
+    <div class="doc-slot" id="slot-income" data-key="income">
+      <div class="slot-header">
+        <div class="slot-icon" id="icon-income">💰</div>
+        <div class="slot-info">
+          <div class="slot-name">Income Proof</div>
+          <div class="slot-status" id="status-income">Not uploaded yet</div>
+        </div>
+      </div>
+      <div class="slot-body">
+        <div class="slot-empty">
+          <p class="slot-empty-text">Income certificate or salary slip from a government officer</p>
+          <div class="upload-btns">
+            <label class="btn-upload">
+              <span class="btn-upload-icon">📷</span>
+              <span>Take Photo</span>
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('income', this)"/>
+            </label>
+            <label class="btn-upload">
+              <span class="btn-upload-icon">🖼️</span>
+              <span>Choose File</span>
+              <input type="file" accept="image/*" onchange="handleUpload('income', this)"/>
+            </label>
+          </div>
+        </div>
+        <div class="slot-filled">
+          <div class="thumb-wrap" onclick="openLightbox('income')">
+            <img class="thumb-img" id="thumb-income" src="" alt="Income Proof"/>
+            <div class="thumb-overlay">
+              <span class="thumb-view-label">👁 View full</span>
+            </div>
+            <div class="thumb-saved-badge">✓ Saved</div>
+          </div>
+          <div class="thumb-meta" id="meta-income"></div>
+          <div class="slot-actions">
+            <label class="btn-slot btn-slot-replace">
+              🔄 Replace
+              <input type="file" accept="image/*" capture="environment" onchange="handleUpload('income', this)"/>
+            </label>
+            <button class="btn-slot btn-slot-delete" onclick="deleteDoc('income')">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slots-list -->
+
+  <!-- Tips -->
+  <div class="tips-card">
+    <div class="tips-title">📌 Quick tips</div>
+    <ul class="tips-list">
+      <li><span class="tip-dot">☀️</span>Take photos in good light — no shadows on the text</li>
+      <li><span class="tip-dot">📐</span>Keep the document flat and fill the frame</li>
+      <li><span class="tip-dot">🔒</span>Photos stay only on your phone — never uploaded anywhere</li>
+      <li><span class="tip-dot">♻️</span>You can replace any document any time</li>
+    </ul>
+  </div>
+
+  <!-- Demo trigger (only visible for testing) -->
+  <div style="margin-top:28px; text-align:center">
+    <button onclick="openDocPicker('NSP Post-Matric Scholarship for SC Students')"
+      style="background:var(--teal);color:#fff;border:none;padding:14px 24px;border-radius:12px;
+             font-family:var(--font-d);font-size:14px;font-weight:700;cursor:pointer;
+             box-shadow:0 4px 14px rgba(13,115,119,.3)">
+      🎓 Demo: Apply Now (shows doc picker)
+    </button>
+  </div>
+
+</main>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Document preview"/>
+  <div class="lightbox-label" id="lightboxLabel"></div>
+</div>
+
+<!-- ── DOC PICKER MODAL ("Use this?") ── -->
+<div class="doc-picker-modal" id="docPickerModal" hidden>
+  <div class="doc-picker-sheet">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title">Use a saved document?</h2>
+    <p class="sheet-sub">We found documents in your folder. Select one to reference when applying — it'll remind you which photo to upload on the NSP site.</p>
+    <div class="sheet-scheme-name" id="pickerSchemeName"></div>
+
+    <div class="doc-pick-list" id="docPickList"></div>
+
+    <p class="sheet-note">✨ Tip: Your documents are never auto-uploaded — you'll still upload them yourself on the official site.</p>
+
+    <div class="sheet-actions">
+      <button class="btn-sheet btn-sheet-skip" onclick="closeDocPicker()">Skip for now</button>
+      <button class="btn-sheet btn-sheet-go" id="pickerGoBtn" onclick="confirmDocPicker()">Apply Now →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  CONSTANTS
+// ═══════════════════════════════════════════════════
+const SLOTS = {
+  aadhaar: { label: "Aadhaar Card",        icon: "🪪", emoji: "🪪" },
+  caste:   { label: "Caste Certificate",   icon: "📜", emoji: "📜" },
+  income:  { label: "Income Proof",        icon: "💰", emoji: "💰" }
+};
+const STORAGE_PREFIX = "scholaraid_doc_";
+const META_PREFIX    = "scholaraid_meta_";
+
+// ═══════════════════════════════════════════════════
+//  BOOT — load saved docs
+// ═══════════════════════════════════════════════════
+document.addEventListener("DOMContentLoaded", () => {
+  Object.keys(SLOTS).forEach(key => loadDoc(key));
+  updateProgress();
+});
+
+// ═══════════════════════════════════════════════════
+//  UPLOAD HANDLER
+// ═══════════════════════════════════════════════════
+function handleUpload(key, input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  // Validate type
+  if (!file.type.startsWith("image/")) {
+    showToast("⚠️ Please choose an image file");
+    input.value = "";
+    return;
+  }
+
+  // Compress before storing
+  const reader = new FileReader();
+  reader.onload = e => {
+    const raw = e.target.result;
+    compressImage(raw, 1200, 0.82, compressed => {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + key, compressed);
+        const meta = {
+          name: file.name,
+          size: formatSize(file.size),
+          savedAt: new Date().toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })
+        };
+        localStorage.setItem(META_PREFIX + key, JSON.stringify(meta));
+        loadDoc(key);
+        updateProgress();
+        showToast("✅ " + SLOTS[key].label + " saved!");
+      } catch (storageErr) {
+        // localStorage quota exceeded
+        showToast("⚠️ Not enough space. Try a smaller image.");
+      }
+    });
+  };
+  reader.readAsDataURL(file);
+  input.value = ""; // reset so same file can be re-selected
+}
+
+// ── Image compression via canvas
+function compressImage(dataUrl, maxDim, quality, callback) {
+  const img = new Image();
+  img.onload = () => {
+    let { width, height } = img;
+    const ratio = Math.min(maxDim / width, maxDim / height, 1);
+    width  = Math.round(width  * ratio);
+    height = Math.round(height * ratio);
+    const canvas = document.createElement("canvas");
+    canvas.width  = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, width, height);
+    callback(canvas.toDataURL("image/jpeg", quality));
+  };
+  img.src = dataUrl;
+}
+
+// ═══════════════════════════════════════════════════
+//  LOAD / RENDER
+// ═══════════════════════════════════════════════════
+function loadDoc(key) {
+  const data = localStorage.getItem(STORAGE_PREFIX + key);
+  const metaRaw = localStorage.getItem(META_PREFIX + key);
+  const slot = document.getElementById("slot-" + key);
+  const thumb = document.getElementById("thumb-" + key);
+  const status = document.getElementById("status-" + key);
+  const meta = document.getElementById("meta-" + key);
+  const icon = document.getElementById("icon-" + key);
+
+  if (data) {
+    slot.classList.add("has-doc");
+    thumb.src = data;
+    status.textContent = "✓ Saved";
+    status.className = "slot-status saved";
+    icon.textContent = "✅";
+    if (metaRaw) {
+      try {
+        const m = JSON.parse(metaRaw);
+        meta.textContent = "Saved " + m.savedAt + (m.size ? " · " + m.size : "");
+      } catch(_) {}
+    }
+  } else {
+    slot.classList.remove("has-doc");
+    status.textContent = "Not uploaded yet";
+    status.className = "slot-status";
+    icon.textContent = SLOTS[key].emoji;
+    if (thumb) thumb.src = "";
+  }
+}
+
+function updateProgress() {
+  const total = Object.keys(SLOTS).length;
+  const filled = Object.keys(SLOTS).filter(k => localStorage.getItem(STORAGE_PREFIX + k)).length;
+  const pct = Math.round((filled / total) * 100);
+
+  document.getElementById("progressText").textContent = filled + " / " + total;
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  Object.keys(SLOTS).forEach(key => {
+    const pip = document.getElementById("pip-" + key);
+    if (pip) {
+      const hasPip = !!localStorage.getItem(STORAGE_PREFIX + key);
+      pip.classList.toggle("filled", hasPip);
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  DELETE
+// ═══════════════════════════════════════════════════
+function deleteDoc(key) {
+  if (!confirm("Remove this " + SLOTS[key].label + "? You can re-upload anytime.")) return;
+  localStorage.removeItem(STORAGE_PREFIX + key);
+  localStorage.removeItem(META_PREFIX + key);
+  loadDoc(key);
+  updateProgress();
+  showToast("🗑 " + SLOTS[key].label + " removed");
+}
+
+// ═══════════════════════════════════════════════════
+//  LIGHTBOX
+// ═══════════════════════════════════════════════════
+function openLightbox(key) {
+  const data = localStorage.getItem(STORAGE_PREFIX + key);
+  if (!data) return;
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lightboxImg").src = data;
+  document.getElementById("lightboxLabel").textContent = SLOTS[key].label;
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  document.getElementById("lightbox").hidden = true;
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeLightbox(); closeDocPicker(); }
+});
+document.getElementById("lightbox").addEventListener("click", e => {
+  if (e.target.id === "lightbox") closeLightbox();
+});
+
+// ═══════════════════════════════════════════════════
+//  DOC PICKER — "Use this?" modal
+// ═══════════════════════════════════════════════════
+let _pickerSchemeName = "";
+let _pickerUrl        = "https://scholarships.gov.in/";
+let _selectedDocKey   = null;
+
+function openDocPicker(schemeName, applyUrl) {
+  _pickerSchemeName = schemeName || "this scholarship";
+  _pickerUrl        = applyUrl   || "https://scholarships.gov.in/";
+  _selectedDocKey   = null;
+
+  // Populate scheme name badge
+  document.getElementById("pickerSchemeName").textContent = _pickerSchemeName;
+
+  // Build doc list
+  const list = document.getElementById("docPickList");
+  list.innerHTML = Object.entries(SLOTS).map(([key, slot]) => {
+    const data    = localStorage.getItem(STORAGE_PREFIX + key);
+    const metaRaw = localStorage.getItem(META_PREFIX + key);
+    const hasDoc  = !!data;
+    let savedDate = "";
+    if (hasDoc && metaRaw) {
+      try { savedDate = "Saved " + JSON.parse(metaRaw).savedAt; } catch(_) {}
+    }
+    return `
+      <div class="doc-pick-item ${hasDoc ? "" : "no-doc"}"
+           id="pick-${key}"
+           onclick="${hasDoc ? `selectDoc('${key}')` : ""}">
+        ${hasDoc
+          ? `<img class="pick-thumb" src="${data}" alt="${slot.label}"/>`
+          : `<div class="pick-thumb-empty">${slot.emoji}</div>`
+        }
+        <div class="pick-info">
+          <div class="pick-name">${slot.label}</div>
+          <div class="pick-status ${hasDoc ? "ok" : ""}">
+            ${hasDoc ? ("✓ " + savedDate) : "Not uploaded yet — go to My Folder"}
+          </div>
+        </div>
+        <div class="pick-check" id="pickCheck-${key}">✓</div>
+      </div>`;
+  }).join("");
+
+  // Auto-select first available doc
+  const firstAvailable = Object.keys(SLOTS).find(k => localStorage.getItem(STORAGE_PREFIX + k));
+  if (firstAvailable) selectDoc(firstAvailable);
+
+  document.getElementById("docPickerModal").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function selectDoc(key) {
+  // Deselect all
+  Object.keys(SLOTS).forEach(k => {
+    const item  = document.getElementById("pick-" + k);
+    const check = document.getElementById("pickCheck-" + k);
+    if (item)  item.classList.remove("selected");
+    if (check) check.style.background = "";
+  });
+  // Select this one
+  const item  = document.getElementById("pick-" + key);
+  if (item && !item.classList.contains("no-doc")) {
+    item.classList.add("selected");
+    _selectedDocKey = key;
+  }
+}
+
+function closeDocPicker() {
+  document.getElementById("docPickerModal").hidden = true;
+  document.body.style.overflow = "";
+  _selectedDocKey = null;
+}
+
+function confirmDocPicker() {
+  // Show the selected doc in a confirmation toast, then open the apply URL
+  if (_selectedDocKey) {
+    const label = SLOTS[_selectedDocKey].label;
+    showToast("📎 Using your " + label + " — opening portal...");
+    setTimeout(() => { window.open(_pickerUrl, "_blank", "noopener,noreferrer"); }, 800);
+  } else {
+    window.open(_pickerUrl, "_blank", "noopener,noreferrer");
+  }
+  closeDocPicker();
+}
+
+// ═══════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════
+let _toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+// ═══════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════
+function formatSize(bytes) {
+  if (bytes < 1024)       return bytes + " B";
+  if (bytes < 1048576)    return (bytes / 1024).toFixed(0) + " KB";
+  return (bytes / 1048576).toFixed(1) + " MB";
+}
+
+// ═══════════════════════════════════════════════════
+//  PUBLIC API — called from main app.js
+//  Usage: openDocPicker(schemeName, applyUrl)
+// ═══════════════════════════════════════════════════
+window.ScholarAidFolder = {
+  openDocPicker,
+  hasAnyDoc: () => Object.keys(SLOTS).some(k => localStorage.getItem(STORAGE_PREFIX + k)),
+  getDocCount: () => Object.keys(SLOTS).filter(k => localStorage.getItem(STORAGE_PREFIX + k)).length
+};
+</script>
+</body>
+</html>
