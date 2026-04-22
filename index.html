@@ -84,7 +84,7 @@
             <div class="field" id="field-wrap-marks10">
               <label for="field-marks10" id="label-marks10">Class 10 Percentage</label>
               <div class="input-unit-wrap">
-                <input id="field-marks10" type="number" min="0" max="100" placeholder="e.g. 78" />
+                <input id="field-marks10" type="number" min="0" max="100" placeholder="e.g. 78" inputmode="decimal" />
                 <span class="input-unit">%</span>
               </div>
               <p class="field-hint" id="hint-marks10"></p>
@@ -92,7 +92,7 @@
             <div class="field" id="field-wrap-marks12">
               <label for="field-marks12" id="label-marks12">Class 12 Percentage</label>
               <div class="input-unit-wrap">
-                <input id="field-marks12" type="number" min="0" max="100" placeholder="e.g. 82" />
+                <input id="field-marks12" type="number" min="0" max="100" placeholder="e.g. 82" inputmode="decimal" />
                 <span class="input-unit">%</span>
               </div>
               <p class="field-hint" id="hint-marks12"></p>
@@ -139,7 +139,7 @@
               <label for="field-income" id="label-income">Annual Household Income</label>
               <div class="input-unit-wrap">
                 <span class="input-prefix">₹</span>
-                <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" />
+                <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
               </div>
               <p class="field-hint">Enter total yearly family income</p>
             </div>
@@ -199,6 +199,9 @@
               </div>
             </div>
             <button class="btn-edit-quiz" id="editQuizBtn">✏️ Edit answers</button>
+            <a href="./my-folder.html" class="btn-edit-quiz" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:var(--saffron-lt);color:var(--amber);border-color:var(--saffron-mid)">
+              📁 My Folder
+            </a>
           </div>
 
           <div class="sidebar-card filter-card">
@@ -230,37 +233,37 @@
 
           <!-- Recommended -->
           <section class="results-section" id="section-recommended">
-            <h2 class="section-heading" id="heading-recommended">⭐ Recommended for you</h2>
+            <h2 class="section-heading" id="heading-recommended"></h2>
             <div class="cards-grid" id="cards-recommended"></div>
           </section>
 
           <!-- Closing soon -->
           <section class="results-section" id="section-closing">
-            <h2 class="section-heading" id="heading-closing">⏰ Closing soon</h2>
+            <h2 class="section-heading" id="heading-closing"></h2>
             <div class="cards-grid" id="cards-closing"></div>
           </section>
 
           <!-- All results -->
           <section class="results-section" id="section-all">
-            <h2 class="section-heading" id="heading-all">📋 All matching schemes</h2>
+            <h2 class="section-heading" id="heading-all"></h2>
             <div class="cards-grid" id="cards-all"></div>
           </section>
 
           <!-- Saved -->
           <section class="results-section" id="section-saved">
-            <h2 class="section-heading" id="heading-saved">🔖 Saved scholarships</h2>
+            <h2 class="section-heading" id="heading-saved"></h2>
             <div class="cards-grid" id="cards-saved"></div>
           </section>
 
           <!-- Cost estimator -->
           <section class="results-section estimator-section">
-            <h2 class="section-heading" id="heading-estimator">💰 Cost after aid</h2>
+            <h2 class="section-heading" id="heading-estimator"></h2>
             <div id="estimatorPanel" class="estimator-panel"></div>
           </section>
 
           <!-- Guide -->
           <section class="results-section guide-section">
-            <h2 class="section-heading" id="heading-guide">📋 How to apply</h2>
+            <h2 class="section-heading" id="heading-guide"></h2>
             <div class="guide-select-row">
               <label for="guideSchemeSelect" id="guideSchemeLabel">Select a scheme</label>
               <select id="guideSchemeSelect" class="filter-select"></select>
@@ -273,6 +276,77 @@
 
       <button id="backToTop" class="back-to-top" aria-label="Back to top">↑ Top</button>
     </main>
+
+
+    <!-- ══ NSP APPLICATION GUIDE MODAL ══ -->
+    <div id="nspModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="nspModalTitle">
+      <div class="modal-box">
+        <button class="modal-close" id="nspModalClose" aria-label="Close">&times;</button>
+
+        <div class="modal-header">
+          <div class="modal-icon">📋</div>
+          <h2 class="modal-title" id="nspModalTitle">Follow these steps on the NSP Portal</h2>
+          <p class="modal-subtitle" id="nspModalSubtitle">Don't worry — we'll guide you one step at a time 👍</p>
+        </div>
+
+        <div class="modal-scheme-name" id="nspModalSchemeName"></div>
+
+        <ol class="nsp-checklist" id="nspChecklist">
+          <li class="nsp-step" data-step="1">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text" id="nspStep1Text">Open scholarships.gov.in in your browser</span>
+            </label>
+          </li>
+          <li class="nsp-step" data-step="2">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text" id="nspStep2Text">Click the blue 'New Registration' button at the top left</span>
+            </label>
+          </li>
+          <li class="nsp-step" data-step="3">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text" id="nspStep3Text">Enter your Aadhaar number and Date of Birth</span>
+            </label>
+          </li>
+          <li class="nsp-step" data-step="4">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text">
+                <span id="nspStep4label">Search for this scholarship:</span>
+                <strong class="nsp-scheme-inline" id="nspSchemeInline"></strong>
+              </span>
+            </label>
+          </li>
+          <li class="nsp-step" data-step="5">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text" id="nspStep5Text">Fill the form carefully and upload your documents</span>
+            </label>
+          </li>
+          <li class="nsp-step" data-step="6">
+            <label class="nsp-step-label">
+              <input type="checkbox" class="nsp-checkbox" />
+              <span class="nsp-check-icon">☐</span>
+              <span class="nsp-step-text" id="nspStep6Text">Click Submit and write down your Application ID</span>
+            </label>
+          </li>
+        </ol>
+
+        <div class="modal-footer">
+          <a id="nspGoBtn" href="https://scholarships.gov.in/" target="_blank" rel="noreferrer" class="btn-nsp-go">
+            Go to NSP Portal →
+          </a>
+          <p class="modal-comeback" id="nspComeBack">Come back here if you get stuck 🙂</p>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="./app.js"></script>
   </body>
