@@ -86,8 +86,15 @@ document.addEventListener("DOMContentLoaded", () => {
   setupProgressTracker();
   setupFormSubmit();
   setupDashboardEvents();
+  setupModal();
   loadFromUrl();
   applyLanguage();
+  // Auto-run if URL has a saved profile (e.g. from a shared link)
+  if (appState._autoRun) {
+    appState._autoRun = false;
+    // Small delay so DOM is fully ready
+    setTimeout(() => runEvaluation(), 50);
+  }
 });
 
 // ═══════════════════════════════════════════════════
@@ -128,26 +135,27 @@ function updateMarksHints() {
 
   if (!lvl) { h10.textContent = ""; h12.textContent = ""; return; }
 
+  const tH = getText();
   if (["class1","class2","class3","class4","class5",
        "class6","class7","class8"].includes(lvl)) {
-    h10.textContent = "Not required for your class — leave blank if not applicable";
+    h10.textContent = tH.hintsNotRequired || "Not required for your class — leave blank if not applicable";
     h10.className = "field-hint";
-    h12.textContent = "Not required for your class — leave blank if not applicable";
+    h12.textContent = tH.hintsNotRequired || "Not required for your class — leave blank if not applicable";
     h12.className = "field-hint";
   } else if (["class9","class10"].includes(lvl)) {
-    h10.textContent = "✓ Used for eligibility checks";
+    h10.textContent = tH.hintsClass10Primary || "✓ Used for eligibility checks";
     h10.className = "field-hint ok";
-    h12.textContent = "Leave blank if not yet completed";
+    h12.textContent = tH.hintsClass12Leave || "Leave blank if not yet completed";
     h12.className = "field-hint";
   } else if (["class11","class12"].includes(lvl)) {
-    h10.textContent = "✓ Primary marks for eligibility";
+    h10.textContent = tH.hintsClass10Primary2 || "✓ Primary marks for eligibility";
     h10.className = "field-hint ok";
-    h12.textContent = "Leave blank if not yet completed";
+    h12.textContent = tH.hintsClass12Leave || "Leave blank if not yet completed";
     h12.className = "field-hint";
   } else if (lvl === "12thpass") {
-    h10.textContent = "Used as fallback if Class 12 not entered";
+    h10.textContent = tH.hintsClass10Fallback || "Used as fallback if Class 12 not entered";
     h10.className = "field-hint";
-    h12.textContent = "✓ Primary marks for college scholarships";
+    h12.textContent = tH.hintsClass12Primary || "✓ Primary marks for college scholarships";
     h12.className = "field-hint ok";
   }
 }
@@ -296,66 +304,77 @@ function rankSchemes(user) {
     const reasons = [];
     const blocks  = [];
 
+    const tR = getText();
+
     // ── State match (20pts)
     const stateOk = scheme.states.includes("all") ||
                     scheme.states.includes(user.stateCode);
     if (stateOk) {
       score += 20;
-      if (!scheme.states.includes("all")) reasons.push(`Available in ${user.state}`);
-      else reasons.push("Available across India");
+      if (!scheme.states.includes("all"))
+        reasons.push(`${tR.reasonStateMatch || "Available in"} ${user.state}`);
+      else
+        reasons.push(tR.reasonStateAll || "Available across India");
     } else {
       eligible = false;
-      blocks.push(`Only for specific states`);
+      blocks.push(tR.blockStateOnly || "Only for specific states");
     }
 
     // ── Education level (25pts)
     const levelOk = scheme.level.includes(user.schemeLevel);
-    if (levelOk) { score += 25; reasons.push(`Matches your education level`); }
-    else { eligible = false; blocks.push("Education level doesn't match"); }
+    if (levelOk) { score += 25; reasons.push(tR.reasonLevelMatch || "Matches your education level"); }
+    else { eligible = false; blocks.push(tR.blockLevelMismatch || "Education level doesn't match"); }
 
     // ── Income (20pts)
+    const limitL = (scheme.maxIncome/100000).toFixed(0);
     if (user.income > 0 && user.income <= scheme.maxIncome) {
-      score += 20; reasons.push(`Income within ₹${(scheme.maxIncome/100000).toFixed(0)}L limit`);
+      score += 20;
+      reasons.push(`${tR.reasonIncomeOk || "Income within"} ₹${limitL}L ${tR.reasonIncomeLimit || "limit"}`);
     } else if (user.income === 0) {
       score += 10; // partial — income not entered
     } else {
-      eligible = false; blocks.push(`Income exceeds ₹${(scheme.maxIncome/100000).toFixed(0)}L limit`);
+      eligible = false;
+      blocks.push(`${tR.blockIncomeExceeds || "Income exceeds"} ₹${limitL}L ${tR.blockIncomeLimit || "limit"}`);
     }
 
     // ── Category (15pts)
     if (scheme.categories.includes(user.category)) {
-      score += 15; reasons.push(`Your category (${user.category}) is eligible`);
+      score += 15;
+      reasons.push(`${tR.reasonCategoryOk || "Your category"} (${user.category}) ${tR.reasonCategoryEligible || "is eligible"}`);
     }
-    // not a blocker — just doesn't add points
 
     // ── Marks (10pts)
     if (primaryMarks >= scheme.minMarks) {
-      score += 10; reasons.push(`Marks above ${scheme.minMarks}% minimum`);
+      score += 10;
+      reasons.push(`${tR.reasonMarksOk || "Marks above"} ${scheme.minMarks}% ${tR.reasonMarksMin || "minimum"}`);
     } else if (primaryMarks === 0 &&
       ["class1","class2","class3","class4","class5","class6","class7","class8"]
         .includes(user.level)) {
       score += 8; // young students, marks not required
     } else {
-      eligible = false; blocks.push(`Marks below ${scheme.minMarks}% requirement`);
+      eligible = false;
+      blocks.push(`${tR.blockMarksBelow || "Marks below"} ${scheme.minMarks}% ${tR.blockMarksReq || "requirement"}`);
     }
 
     // ── Gender (5pts)
     if (scheme.gender === "any" || scheme.gender === user.gender) {
-      score += 5; if (scheme.gender !== "any") reasons.push("Gender criteria met");
+      score += 5;
+      if (scheme.gender !== "any") reasons.push(tR.reasonGenderOk || "Gender criteria met");
     } else {
-      eligible = false; blocks.push(`This scheme is for ${scheme.gender} students only`);
+      eligible = false;
+      blocks.push(`${tR.blockGenderOnly || "This scheme is for"} ${scheme.gender} ${tR.blockGenderStudents || "students only"}`);
     }
 
     // ── Minority (5pts)
     if (scheme.minorityOnly) {
-      if (user.minority) { score += 5; reasons.push("Minority community criteria met"); }
-      else { eligible = false; blocks.push("For minority community students only"); }
+      if (user.minority) { score += 5; reasons.push(tR.reasonMinorityOk || "Minority community criteria met"); }
+      else { eligible = false; blocks.push(tR.blockMinorityOnly || "For minority community students only"); }
     }
 
     // ── Disability
     if (scheme.requiresDisability) {
-      if (user.disability) { score += 5; reasons.push("Disability certificate criteria met"); }
-      else { eligible = false; blocks.push("Requires disability certificate"); }
+      if (user.disability) { score += 5; reasons.push(tR.reasonDisabilityOk || "Disability certificate criteria met"); }
+      else { eligible = false; blocks.push(tR.blockDisabilityReq || "Requires disability certificate"); }
     }
 
     const pct = Math.round(Math.min(score, 100));
@@ -379,9 +398,13 @@ function renderDashboard() {
 
   // ── Greeting
   const isReturn = !!getUrlParam("name");
+  const tG = getText();
+  const schWord = eligibleCount === 1
+    ? (tG.greetingScholarship || "scholarship")
+    : (tG.greetingScholarships || "scholarships");
   document.getElementById("dashGreeting").innerHTML = isReturn
-    ? `Welcome back 👋 <span class="name-hl">${esc(user.name)}</span>, we found <span class="count-hl">${eligibleCount} scholarships</span> for you`
-    : `Hi 👋 <span class="name-hl">${esc(user.name)}</span> — you qualify for <span class="count-hl">${eligibleCount} scholarship${eligibleCount !== 1 ? "s" : ""}</span>`;
+    ? `${esc(tG.greetingReturn || "Welcome back 👋")} <span class="name-hl">${esc(user.name)}</span>, <span class="count-hl">${eligibleCount} ${esc(schWord)}</span>`
+    : `${esc(tG.greetingNew || "Hi 👋")} <span class="name-hl">${esc(user.name)}</span> — ${esc(tG.greetingQualify || "you qualify for")} <span class="count-hl">${eligibleCount} ${esc(schWord)}</span>`;
 
   // ── Profile pill tags
   const lvlLabel = LEVEL_OPTIONS.find(o => o.value === user.level)?.label || user.level;
@@ -399,27 +422,31 @@ function renderDashboard() {
     const d = getDaysUntil(r.scheme.deadline);
     return d !== null && d <= 30;
   }).length;
-  document.getElementById("resultsSummaryBar").innerHTML = `
+  const tSum = getText();
+  const summaryBarEl = document.getElementById("resultsSummaryBar");
+  if (summaryBarEl) summaryBarEl.innerHTML = `
     <div class="summary-stat fade-up fade-up-1">
       <strong>${eligibleCount}</strong>
-      <span>Eligible schemes</span>
+      <span>${esc(tSum.summaryEligible || "Eligible schemes")}</span>
     </div>
     <div class="summary-stat fade-up fade-up-2">
       <strong>${ranked.length}</strong>
-      <span>Total matches</span>
+      <span>${esc(tSum.summaryTotal || "Total matches")}</span>
     </div>
     <div class="summary-stat fade-up fade-up-3">
       <strong>${closingSoon}</strong>
-      <span>Closing in 30 days</span>
+      <span>${esc(tSum.summaryClosing || "Closing in 30 days")}</span>
     </div>
-    <button class="share-btn-dash" id="shareDashBtn">🔗 Share results</button>
+    <button class="share-btn-dash" id="shareDashBtn">${esc(tSum.shareResultsBtn || "🔗 Share results")}</button>
   `;
   document.getElementById("shareDashBtn")?.addEventListener("click", () => {
+    const tS = getText();
     navigator.clipboard.writeText(window.location.href).then(() => {
-      document.getElementById("shareDashBtn").textContent = "✓ Link copied!";
+      const el = document.getElementById("shareDashBtn");
+      if (el) el.textContent = tS.linkCopiedBtn || "✓ Link copied!";
       setTimeout(() => {
-        const el = document.getElementById("shareDashBtn");
-        if (el) el.textContent = "🔗 Share results";
+        const el2 = document.getElementById("shareDashBtn");
+        if (el2) el2.textContent = tS.shareResultsBtn || "🔗 Share results";
       }, 2000);
     });
   });
@@ -430,14 +457,15 @@ function renderDashboard() {
 }
 
 function renderProfileSummary(user, lvlLabel) {
+  const tP = getText();
   const rows = [
-    { k: "State", v: user.state },
-    { k: "Level", v: lvlLabel },
-    { k: "Category", v: user.category },
-    { k: "Gender", v: capitalise(user.gender) },
-    { k: "Income", v: user.income > 0 ? `₹${user.income.toLocaleString("en-IN")}` : "Not entered" },
-    { k: "Class 10", v: user.marks10 > 0 ? user.marks10 + "%" : "—" },
-    { k: "Class 12", v: user.marks12 > 0 ? user.marks12 + "%" : "—" },
+    { k: tP.profileState    || "State",    v: user.state },
+    { k: tP.profileLevel    || "Level",    v: lvlLabel },
+    { k: tP.profileCategory || "Category", v: user.category },
+    { k: tP.profileGender   || "Gender",   v: capitalise(user.gender) },
+    { k: tP.profileIncome   || "Income",   v: user.income > 0 ? `₹${user.income.toLocaleString("en-IN")}` : (tP.profileNotEntered || "Not entered") },
+    { k: tP.profileMarks10  || "Class 10", v: user.marks10 > 0 ? user.marks10 + "%" : "—" },
+    { k: tP.profileMarks12  || "Class 12", v: user.marks12 > 0 ? user.marks12 + "%" : "—" },
   ];
   document.getElementById("profileSummary").innerHTML =
     rows.map(r => `
@@ -475,14 +503,15 @@ function renderAllSections() {
   if (sort === "deadline") pool.sort((a,b) => (getDaysUntil(a.scheme.deadline)||999) - (getDaysUntil(b.scheme.deadline)||999));
 
   // Sections
+  const t = getText();
   const recommended = pool.filter(r => r.eligible && r.score >= 70).slice(0,5);
   const closing      = pool.filter(r => { const d = getDaysUntil(r.scheme.deadline); return d !== null && d <= 45; }).slice(0,5);
   const savedList    = pool.filter(r => saved.has(r.scheme.id));
 
-  renderSection("recommended", recommended, "No highly-matched schemes found yet.");
-  renderSection("closing",     closing,     "No schemes closing soon.");
-  renderSection("all",         pool,        "No schemes match your current filters.");
-  renderSection("saved",       savedList,   "You haven't saved any schemes yet.");
+  renderSection("recommended", recommended, t.noRecommended || "No highly-matched schemes found yet.");
+  renderSection("closing",     closing,     t.noClosing     || "No schemes closing soon.");
+  renderSection("all",         pool,        t.noAll         || "No schemes match your current filters.");
+  renderSection("saved",       savedList,   t.noSaved       || "You haven't saved any schemes yet.");
 
   // Update guide selector
   const guideSelect = document.getElementById("guideSchemeSelect");
@@ -507,7 +536,8 @@ function renderSection(key, items, emptyMsg) {
     btn.addEventListener("click", e => {
       const action = btn.dataset.action;
       const id     = btn.dataset.id;
-      if (action === "save")   toggleSave(id);
+      if (action === "save")  toggleSave(id);
+      if (action === "apply") openNspModal(id);
       if (action === "guide") {
         document.getElementById("guideSchemeSelect").value = id;
         renderGuide(appState.ranked);
@@ -566,7 +596,7 @@ function buildCard(result, index) {
     <div class="card-tags">${tags.join("")}</div>
 
     <div class="card-why">
-      <strong>Why you qualify</strong>
+      <strong>${esc(getText().whyQualify || "Why you qualify")}</strong>
       <div class="why-list">
         ${whyHtml}
         ${blocksHtml}
@@ -575,12 +605,12 @@ function buildCard(result, index) {
 
     <div class="card-actions">
       ${deadlineHtml}
-      <button class="btn-card btn-card-outline" data-action="guide" data-id="${scheme.id}">How to apply</button>
-      <a href="${esc(scheme.source)}" target="_blank" rel="noreferrer" class="btn-card btn-card-primary">Apply Now ↗</a>
+      <button class="btn-card btn-card-outline" data-action="guide" data-id="${scheme.id}">${esc(getText().howToApply || "How to apply")}</button>
+      <button class="btn-card btn-card-primary" data-action="apply" data-id="${scheme.id}">${esc(getText().applyNow || "Apply Now ↗")}</button>
       <button class="btn-card btn-card-save ${isSaved ? "saved" : ""}"
               data-action="save" data-id="${scheme.id}"
               aria-label="${isSaved ? "Unsave" : "Save"} ${esc(scheme.name)}">
-        ${isSaved ? "🔖 Saved" : "🔖 Save"}
+        ${isSaved ? esc(getText().savedScheme || "🔖 Saved") : esc(getText().saveScheme || "🔖 Save")}
       </button>
     </div>
   </article>`;
@@ -615,17 +645,18 @@ function renderEstimator(user, ranked) {
   const netMax  = Math.max(0, base - aidMin);
   const years   = isUG ? 4 : 2;
 
+  const tE = getText();
   root.innerHTML = `
     <div class="est-item fade-up fade-up-1">
-      <div class="est-label">Likely Annual Aid</div>
+      <div class="est-label">${esc(tE.estAidLabel || "Likely Annual Aid")}</div>
       <div class="est-value highlight">₹${fmt(aidMin)}–${fmt(aidMax)}</div>
     </div>
     <div class="est-item fade-up fade-up-2">
-      <div class="est-label">Est. Annual Net Cost</div>
+      <div class="est-label">${esc(tE.estAnnualLabel || "Est. Annual Net Cost")}</div>
       <div class="est-value">₹${fmt(netMin)}–${fmt(netMax)}</div>
     </div>
     <div class="est-item fade-up fade-up-3">
-      <div class="est-label">Est. Total (${years} yrs)</div>
+      <div class="est-label">${esc(tE.estTotalLabel || "Est. Total")} (${years} ${esc(tE.estYrs || "yrs")})</div>
       <div class="est-value">₹${fmt(netMin*years)}–${fmt(netMax*years)}</div>
     </div>
   `;
@@ -643,15 +674,16 @@ function renderGuide(ranked) {
   const scheme = result.scheme;
   const localized = getSchemeLocale(scheme);
 
+  const tGd = getText();
   root.innerHTML = `
     <h3>${esc(localized.name)}</h3>
-    <p>📄 Required Documents</p>
+    <p>${esc(tGd.guideDocsLabel || "📄 Required Documents")}</p>
     <ul>${localized.docs.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
-    <p>📝 Application Steps</p>
+    <p>${esc(tGd.guideStepsLabel || "📝 Application Steps")}</p>
     <ol>${localized.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p style="margin-top:14px">
       <a href="${esc(scheme.source)}" target="_blank" rel="noreferrer"
-         class="btn-card btn-card-primary">Apply on official portal ↗</a>
+         class="btn-card btn-card-primary">${esc(tGd.guideApplyBtn || "Apply on official portal ↗")}</a>
     </p>
   `;
 }
@@ -705,21 +737,86 @@ function applyLanguage() {
   const t = getText();
   const el = id => document.getElementById(id);
   const set = (id, val) => { if (el(id)) el(id).textContent = val; };
+  const f = t.fields || {};
 
-  set("label-name",       t.fields?.name     || "Your Name");
-  set("label-state",      t.fields?.state    || "State / Union Territory");
-  set("label-level",      t.fields?.level    || "Education Level");
-  set("label-board",      t.fields?.board    || "Education Board");
-  set("label-marks10",    t.fields?.marks10  || "Class 10 Percentage");
-  set("label-marks12",    t.fields?.marks12  || "Class 12 Percentage");
-  set("label-category",   t.fields?.category || "Social Category");
-  set("label-gender",     t.fields?.gender   || "Gender");
-  set("label-minority",   t.fields?.minority || "Minority Community");
-  set("label-income",     t.fields?.income   || "Annual Household Income");
-  set("label-disability", t.fields?.disability || "Do you have a disability certificate?");
-  set("heroHeading",      t.heroHeading  || "Find scholarships you actually qualify for");
-  set("heroSub",          t.heroSub      || "Answer 8 quick questions. We match you with central & state schemes instantly.");
+  // ── Quiz labels
+  set("label-name",       f.name       || "Your Name");
+  set("label-state",      f.state      || "State / Union Territory");
+  set("label-level",      f.level      || "Education Level");
+  set("label-board",      f.board      || "Education Board");
+  set("label-marks10",    f.marks10    || "Class 10 Percentage");
+  set("label-marks12",    f.marks12    || "Class 12 Percentage");
+  set("label-category",   f.category   || "Social Category");
+  set("label-gender",     f.gender     || "Gender");
+  set("label-minority",   f.minority   || "Minority Community");
+  set("label-income",     f.income     || "Annual Household Income");
+  set("label-disability", f.disability || "Do you have a disability certificate?");
+
+  // ── Hero
+  set("heroHeading", t.heroHeading || "Find scholarships you actually qualify for");
+  set("heroSub",     t.heroSub     || "Answer 8 quick questions. We match you with central & state schemes instantly.");
   if (el("findBtnText")) el("findBtnText").textContent = t.findBtn || "Find My Scholarships →";
+
+  // ── Dashboard sidebar
+  set("profileHeading",    t.profileHeading    || "Your Profile");
+  set("filterHeading",     t.filterHeading     || "Filter Results");
+  set("filterByLabel",     t.filterByLabel     || "Show");
+  set("sortByLabel",       t.sortByLabel       || "Sort by");
+  set("completenessLabel", t.completenessLabel || "Profile complete");
+  if (el("editQuizBtn")) el("editQuizBtn").textContent = t.editProfile || "✏️ Edit answers";
+
+  // ── Dashboard section headings
+  set("heading-recommended", t.headingRecommended || "⭐ Recommended for you");
+  set("heading-closing",     t.headingClosing     || "⏰ Closing soon");
+  set("heading-all",         t.headingAll         || "📋 All matching schemes");
+  set("heading-saved",       t.headingSaved       || "🔖 Saved scholarships");
+  set("heading-estimator",   t.headingEstimator   || "💰 Cost after aid");
+  set("heading-guide",       t.headingGuide       || "📋 How to apply");
+  set("guideSchemeLabel",    t.guideSelectLabel   || "Select a scheme");
+
+  // ── NSP Modal static text
+  set("nspModalTitle",    t.nspModalTitle    || "Follow these steps on the NSP Portal");
+  set("nspModalSubtitle", t.nspModalSubtitle || "Don't worry — we'll guide you one step at a time 👍");
+  set("nspStep1Text",     t.nspStep1         || "Open scholarships.gov.in in your browser");
+  set("nspStep2Text",     t.nspStep2         || "Click the blue 'New Registration' button at the top left");
+  set("nspStep3Text",     t.nspStep3         || "Enter your Aadhaar number and Date of Birth");
+  set("nspStep4label",    t.nspStep4label    || "Search for this scholarship:");
+  set("nspStep5Text",     t.nspStep5         || "Fill the form carefully and upload your documents");
+  set("nspStep6Text",     t.nspStep6         || "Click Submit and write down your Application ID");
+  if (el("nspGoBtn"))    el("nspGoBtn").textContent    = t.nspGoBtn    || "Go to NSP Portal →";
+  set("nspComeBack",      t.nspComeBack      || "Come back here if you get stuck 🙂");
+
+  // ── Rebuild filter/sort dropdowns with translated options
+  const fSel = document.getElementById("filterSelect");
+  const sSel = document.getElementById("sortSelect");
+  if (fSel) {
+    const fv = fSel.value;
+    fSel.innerHTML = `
+      <option value="all">${esc(t.filterAll     || "All schemes")}</option>
+      <option value="eligible">${esc(t.filterEligible || "Eligible only")}</option>
+      <option value="closing">${esc(t.filterClosing  || "Closing soon")}</option>
+      <option value="saved">${esc(t.filterSaved    || "Saved")}</option>
+    `;
+    fSel.value = fv;
+  }
+  if (sSel) {
+    const sv = sSel.value;
+    sSel.innerHTML = `
+      <option value="score">${esc(t.sortScore    || "Best match")}</option>
+      <option value="amount">${esc(t.sortAmount   || "Highest amount")}</option>
+      <option value="deadline">${esc(t.sortDeadline || "Deadline")}</option>
+    `;
+    sSel.value = sv;
+  }
+
+  // Refresh marks hints text for current language
+  updateMarksHints();
+
+  // Re-rank so "Why you qualify" reason strings regenerate in the new language
+  if (appState.user && appState.ranked.length) {
+    appState.ranked = rankSchemes(appState.user);
+    renderAllSections();
+  }
 }
 
 // ═══════════════════════════════════════════════════
@@ -742,6 +839,8 @@ function saveToUrl() {
 function loadFromUrl() {
   const p = new URLSearchParams(window.location.search);
   if (!p.get("level")) return; // no saved state
+  // Flag so bootstrap knows to auto-run after populating form
+  appState._autoRun = true;
 
   const set = (id, val) => {
     const el = document.getElementById(id);
@@ -824,3 +923,71 @@ function esc(str) {
 }
 function fmt(n) { return Math.round(n).toLocaleString("en-IN"); }
 function capitalise(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
+
+// ═══════════════════════════════════════════════════
+//  NSP APPLICATION GUIDE MODAL
+// ═══════════════════════════════════════════════════
+
+function openNspModal(schemeId) {
+  const result = appState.ranked.find(r => r.scheme.id === schemeId);
+  if (!result) return;
+
+  const modal    = document.getElementById("nspModal");
+  const nameEl   = document.getElementById("nspModalSchemeName");
+  const inlineEl = document.getElementById("nspSchemeInline");
+  const goBtnEl  = document.getElementById("nspGoBtn");
+
+  // Set scheme name in banner and inline step
+  const schemeName = result.scheme.name;
+  nameEl.textContent = schemeName;
+  nameEl.classList.add("visible");
+  if (inlineEl) inlineEl.textContent = schemeName;
+
+  // Point Go button to the scheme's actual source URL
+  if (goBtnEl) {
+    goBtnEl.href = result.scheme.source || "https://scholarships.gov.in/";
+    const t = getText();
+    goBtnEl.textContent = t.nspGoBtn || "Go to NSP Portal →";
+  }
+
+  // Reset all checkboxes and icons
+  modal.querySelectorAll(".nsp-checkbox").forEach(cb => { cb.checked = false; });
+  modal.querySelectorAll(".nsp-check-icon").forEach(ic => { ic.textContent = "☐"; });
+
+  // Show modal
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+
+  // Focus close button for accessibility
+  document.getElementById("nspModalClose")?.focus();
+}
+
+function closeNspModal() {
+  const modal = document.getElementById("nspModal");
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+function setupModal() {
+  const modal = document.getElementById("nspModal");
+  if (!modal) return;
+
+  document.getElementById("nspModalClose")?.addEventListener("click", closeNspModal);
+
+  // Click backdrop to close
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeNspModal();
+  });
+
+  // Escape key
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) closeNspModal();
+  });
+
+  // Checkbox tick/untick: ☐ → ✅
+  modal.addEventListener("change", e => {
+    if (!e.target.classList.contains("nsp-checkbox")) return;
+    const icon = e.target.closest(".nsp-step-label")?.querySelector(".nsp-check-icon");
+    if (icon) icon.textContent = e.target.checked ? "✅" : "☐";
+  });
+}
