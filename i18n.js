@@ -98,3 +98,5 @@ const base = {
   sortDeadline: "Nearest deadline first",
   headingRecommended: "Recommended for you",
   headingClosing: "Closing soon",
+   }
+};
