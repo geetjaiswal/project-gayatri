@@ -98,3 +98,7 @@ export const schemes = [
     translations: {
       hi: {
         name: "एससी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
+      }
+    }
+  }
+];
