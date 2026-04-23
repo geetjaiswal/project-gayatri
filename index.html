@@ -1,266 +1,288 @@
-<head>
- 
 
-</style>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarAid India - Find Scholarships You Actually Qualify For</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
 
-  <title>ScholarAid India — Find many Scholarships You Actually Qualify For</title>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#" class="brand" id="brandHomeLink">
+          <span class="brand-mark" aria-hidden="true">SA</span>
+          <span class="brand-name">ScholarAid <span class="brand-india">India</span></span>
+        </a>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <div class="topbar-tools">
+          <label class="sr-only" for="language" id="languageScreenReader">Language</label>
+          <select id="language" class="lang-select" aria-label="Choose language"></select>
+        </div>
+      </div>
+    </header>
 
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <main id="screen-quiz" class="screen active">
+      <section class="hero">
+        <p class="hero-badge" id="heroBadge">Free · Trusted · Multilingual</p>
+        <h1 class="hero-heading" id="heroHeading">Find scholarships you actually qualify for</h1>
+        <p class="hero-sub" id="heroSub">Answer a few quick questions and get a warm, practical shortlist.</p>
+        <div class="hero-stats">
+          <span class="stat"><strong>25+</strong> <span id="statSchemesLabel">Schemes</span></span>
+          <span class="stat-sep" aria-hidden="true">·</span>
+          <span class="stat"><strong>36</strong> <span id="statStatesLabel">States &amp; UTs</span></span>
+          <span class="stat-sep" aria-hidden="true">·</span>
+          <span class="stat"><strong>12</strong> <span id="statLanguagesLabel">Languages</span></span>
+        </div>
+      </section>
 
-  <link rel="stylesheet" href="./styles.css" />
-</head>
+      <section class="quiz-card">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
 
-<body>
+        <form id="quizForm" class="quiz-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="field-name" id="label-name">Your Name</label>
+              <input id="field-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="given-name" />
+            </div>
 
-<div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+            <div class="field">
+              <label for="field-state" id="label-state">State / Union Territory</label>
+              <select id="field-state"></select>
+            </div>
+          </div>
 
-<!-- TOPBAR -->
-<header class="topbar">
-  <div class="topbar-inner">
+          <div class="form-row">
+            <div class="field">
+              <label for="field-level" id="label-level">Education Level</label>
+              <select id="field-level"></select>
+            </div>
 
-    <a href="#" class="brand" id="brandHomeLink">
-      <span class="brand-mark">SA</span>
-      <span class="brand-name">ScholarAid <span class="brand-india">India</span></span>
-    </a>
+            <div class="field">
+              <label for="field-board" id="label-board">Education Board</label>
+              <select id="field-board"></select>
+            </div>
+          </div>
 
-    <div class="topbar-tools">
-      <label for="language" class="sr-only">Language</label>
-      <select id="language" class="lang-select"></select>
+          <div class="form-row">
+            <div class="field">
+              <label for="field-marks10" id="label-marks10">Class 10 Percentage</label>
+              <div class="input-unit-wrap">
+                <input id="field-marks10" type="number" min="0" max="100" inputmode="decimal" placeholder="e.g. 78" />
+                <span class="input-unit">%</span>
+              </div>
+              <p class="field-hint" id="hint-marks10"></p>
+            </div>
+
+            <div class="field">
+              <label for="field-marks12" id="label-marks12">Class 12 Percentage</label>
+              <div class="input-unit-wrap">
+                <input id="field-marks12" type="number" min="0" max="100" inputmode="decimal" placeholder="e.g. 82" />
+                <span class="input-unit">%</span>
+              </div>
+              <p class="field-hint" id="hint-marks12"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <div class="label-row">
+                <label for="field-category" id="label-category">Social Category</label>
+                <button type="button" class="tooltip-trigger" aria-label="What does social category mean?" data-tooltip="This helps match scholarships reserved for General, OBC, SC, ST, or EWS students.">?</button>
+              </div>
+              <select id="field-category"></select>
+            </div>
+
+            <div class="field">
+              <label for="field-gender" id="label-gender">Gender</label>
+              <select id="field-gender"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <div class="label-row">
+                <label for="field-minority" id="label-minority">Minority Community</label>
+                <button type="button" class="tooltip-trigger" aria-label="What does minority community mean?" data-tooltip="Some scholarships are only for notified minority communities such as Muslim, Christian, Sikh, Buddhist, Jain, or Parsi students.">?</button>
+              </div>
+              <select id="field-minority"></select>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="field-income" id="label-income">Annual Household Income</label>
+                <button type="button" class="tooltip-trigger" aria-label="What does annual household income mean?" data-tooltip="Use the full family income for one year before tax, if you know it. An estimate is okay.">?</button>
+              </div>
+              <div class="input-unit-wrap">
+                <span class="input-prefix">Rs</span>
+                <input id="field-income" type="number" min="0" max="10000000" inputmode="numeric" placeholder="e.g. 180000" />
+              </div>
+              <p class="field-hint" id="incomeHint">Enter total yearly family income</p>
+            </div>
+          </div>
+
+          <div class="form-row form-row-single">
+            <div class="field">
+              <div class="label-row">
+                <label for="field-disability-no" id="label-disability">Do you have a disability certificate?</label>
+                <button type="button" class="tooltip-trigger" aria-label="What is a disability certificate?" data-tooltip="Choose yes only if you already have a valid government disability certificate.">?</button>
+              </div>
+              <div class="radio-group">
+                <label class="radio-option" for="field-disability-no">
+                  <input id="field-disability-no" type="radio" name="disability" value="no" checked />
+                  <span id="disabilityNoLabel">No</span>
+                </label>
+                <label class="radio-option" for="field-disability-yes">
+                  <input id="field-disability-yes" type="radio" name="disability" value="yes" />
+                  <span id="disabilityYesLabel">Yes, I have a valid disability certificate</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="submit" id="findBtn" class="btn-find">
+              <span id="findBtnText">Find My Scholarships →</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <p class="quiz-trust" id="quizTrust">Your data stays on your device. Nothing is uploaded automatically.</p>
+    </main>
+
+    <main id="screen-dashboard" class="screen" hidden>
+      <section class="dash-hero">
+        <div class="dash-greeting" id="dashGreeting"></div>
+        <div class="dash-profile-pill" id="dashProfilePill"></div>
+      </section>
+
+      <div class="dash-layout">
+        <aside class="dash-sidebar">
+          <section class="sidebar-card" id="profileSummaryCard">
+            <h2 class="sidebar-heading" id="profileHeading">Your Profile</h2>
+            <div id="profileSummary" class="profile-summary"></div>
+
+            <div class="profile-completeness">
+              <div class="completeness-label">
+                <span id="completenessLabel">Profile complete</span>
+                <strong id="completenessValue">0%</strong>
+              </div>
+              <div class="completeness-track">
+                <div class="completeness-fill" id="completenessFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <button class="btn-edit-quiz" id="editQuizBtn" type="button">Edit answers</button>
+            <a href="./my-folder/" class="btn-edit-quiz folder-link" id="myFolderLink">My Folder</a>
+            <p class="profile-boost" id="profileBoost">🎓 2.4 lakh students applied. You've got this.</p>
+          </section>
+
+          <section class="sidebar-card">
+            <h2 class="sidebar-heading" id="filterHeading">Filter Results</h2>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filterSelect" id="filterByLabel">Show</label>
+              <select id="filterSelect" class="filter-select"></select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="sortSelect" id="sortByLabel">Sort by</label>
+              <select id="sortSelect" class="filter-select"></select>
+            </div>
+          </section>
+        </aside>
+
+        <div class="dash-results">
+          <section class="results-summary-bar" id="resultsSummaryBar"></section>
+
+          <section class="results-section" id="section-recommended">
+            <h2 class="section-heading" id="heading-recommended">Recommended for you</h2>
+            <div class="cards-grid" id="cards-recommended"></div>
+          </section>
+
+          <section class="results-section" id="section-closing">
+            <h2 class="section-heading" id="heading-closing">Closing soon</h2>
+            <div class="cards-grid" id="cards-closing"></div>
+          </section>
+
+          <section class="results-section" id="section-all">
+            <h2 class="section-heading" id="heading-all">All matching schemes</h2>
+            <div class="cards-grid" id="cards-all"></div>
+          </section>
+
+          <section class="results-section" id="section-saved">
+            <h2 class="section-heading" id="heading-saved">Saved scholarships</h2>
+            <div class="cards-grid" id="cards-saved"></div>
+          </section>
+
+          <section class="results-section estimator-section">
+            <h2 class="section-heading" id="heading-estimator">Cost after aid</h2>
+            <div id="estimatorPanel" class="estimator-panel"></div>
+          </section>
+
+          <section class="results-section guide-section">
+            <h2 class="section-heading" id="heading-guide">How to apply</h2>
+            <div class="guide-select-row">
+              <label for="guideSchemeSelect" id="guideSchemeLabel">Select a scheme</label>
+              <select id="guideSchemeSelect" class="filter-select"></select>
+            </div>
+            <div id="guideSteps"></div>
+          </section>
+        </div>
+      </div>
+
+      <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">
+        <span id="backToTopLabel">Top</span>
+      </button>
+    </main>
+
+    <div id="nspGuideModal" class="guide-modal" hidden aria-hidden="true">
+      <div class="guide-backdrop" data-guide-close></div>
+      <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" aria-describedby="guideModalCaption">
+        <button type="button" class="guide-close" id="guideCloseBtn" aria-label="Close guide">×</button>
+
+        <div class="guide-header">
+          <p class="guide-kicker" id="guideKicker">NSP help</p>
+          <h2 class="guide-title" id="guideModalTitle">Let's do this together</h2>
+          <p class="guide-scheme" id="guideSchemeName"></p>
+        </div>
+
+        <div class="guide-slider">
+          <button type="button" class="guide-arrow" id="guidePrevBtn" aria-label="Previous step">‹</button>
+
+          <div class="guide-stage">
+            <div class="guide-shot" id="guideShot">
+              <span id="guideShotLabel">[Screenshot 1]</span>
+            </div>
+            <p class="guide-caption" id="guideModalCaption">Start here. Tap New Registration.</p>
+            <div class="guide-dots" id="guideDots" aria-label="Guide progress"></div>
+          </div>
+
+          <button type="button" class="guide-arrow" id="guideNextBtn" aria-label="Next step">›</button>
+        </div>
+
+        <div class="guide-footer">
+          <a id="guidePortalBtn" class="guide-open-btn" href="https://scholarships.gov.in/" target="_blank" rel="noreferrer" hidden>Open NSP Portal →</a>
+          <p class="guide-help" id="guideHelpText">Come back here if you get stuck.</p>
+        </div>
+      </div>
     </div>
 
-  </div>
-</header>
-
-
-<!-- QUIZ SCREEN -->
-<main id="screen-quiz" class="screen active">
-
-<section class="hero">
-
-  <p class="hero-badge">🇮🇳 Free · Trusted · Multilingual</p>
-
-  <h1 class="hero-heading">
-    Find scholarships <em>you</em> actually qualify for
-  </h1>
-
-  <p class="hero-sub">
-    Answer a few quick questions. We'll match you with scholarships instantly.
-  </p>
-
-  <div class="hero-stats">
-    <span class="stat"><strong>25+</strong> Schemes</span>
-    <span class="stat-sep">·</span>
-    <span class="stat"><strong>36</strong> States & UTs</span>
-    <span class="stat-sep">·</span>
-    <span class="stat"><strong>12</strong> Languages</span>
-  </div>
-
-</section>
-
-
-
-<section class="quiz-card">
-
-<div class="quiz-progress-wrap">
-  <div class="quiz-progress-bar" id="progressBar"></div>
-</div>
-
-<form id="quizForm" class="quiz-form" novalidate>
-
-
-<!-- ROW 1 -->
-<div class="form-row">
-
-  <div class="field">
-    <label for="field-name">Your Name</label>
-    <input id="field-name" type="text" placeholder="e.g. Priya Sharma"/>
-  </div>
-
-  <div class="field">
-    <label for="field-state">State / Union Territory</label>
-    <select id="field-state"></select>
-  </div>
-
-</div>
-
-
-<!-- ROW 2 -->
-<div class="form-row">
-
-  <div class="field">
-    <label for="field-level">Education Level</label>
-    <select id="field-level"></select>
-  </div>
-
-  <div class="field">
-    <label for="field-board">Education Board</label>
-    <select id="field-board">
-
-      <option value="CBSE">CBSE</option>
-      <option value="ICSE">ICSE</option>
-      <option value="State Board" selected>State Board</option>
-      <option value="NIOS">NIOS</option>
-      <option value="Other">Other</option>
-
-    </select>
-  </div>
-
-</div>
-
-
-
-<!-- ROW 3 -->
-<div class="form-row">
-
-  <div class="field">
-    <label for="field-marks10">Class 10 Percentage</label>
-
-    <div class="input-unit-wrap">
-      <input id="field-marks10" type="number" min="0" max="100" placeholder="78"/>
-      <span class="input-unit">%</span>
-    </div>
-
-  </div>
-
-
-  <div class="field">
-    <label for="field-marks12">Class 12 Percentage</label>
-
-    <div class="input-unit-wrap">
-      <input id="field-marks12" type="number" min="0" max="100" placeholder="82"/>
-      <span class="input-unit">%</span>
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<!-- ROW 4 -->
-<div class="form-row">
-
-<div class="field">
-
-<label for="field-category">Social Category</label>
-
-<select id="field-category">
-
-<option value="GEN">General</option>
-<option value="OBC">OBC</option>
-<option value="SC">SC</option>
-<option value="ST">ST</option>
-<option value="EWS">EWS</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label for="field-gender">Gender</label>
-
-<select id="field-gender">
-
-<option value="male">Male</option>
-<option value="female">Female</option>
-<option value="other">Other / Prefer not to say</option>
-
-</select>
-
-</div>
-
-</div>
-
-
-
-<!-- ROW 5 -->
-<div class="form-row">
-
-<div class="field">
-
-<label for="field-minority">Minority Community</label>
-
-<select id="field-minority">
-
-<option value="none">None</option>
-<option value="Muslim">Muslim</option>
-<option value="Christian">Christian</option>
-<option value="Sikh">Sikh</option>
-<option value="Buddhist">Buddhist</option>
-<option value="Jain">Jain</option>
-<option value="Parsi">Parsi</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label for="field-income">Annual Household Income</label>
-
-<div class="input-unit-wrap">
-
-<span class="input-prefix">₹</span>
-
-<input id="field-income" type="number" min="0" placeholder="180000"/>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- ROW 6 -->
-<div class="form-row form-row-single">
-
-<div class="field">
-
-<label>Do you have a disability certificate?</label>
-
-<div class="radio-group">
-
-<label class="radio-option">
-<input type="radio" name="disability" value="no" checked/>
-<span>No</span>
-</label>
-
-<label class="radio-option">
-<input type="radio" name="disability" value="yes"/>
-<span>Yes</span>
-</label>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<button class="btn-primary" type="submit">
-
-<span>Find My Scholarships →</span>
-
-</button>
-
-
-</form>
-
-</section>
-
-
-<p class="quiz-trust">
-🔒 Your data stays on your device. We don't store anything.
-</p>
-
-</main>
+    <footer class="sticky-helpline">
+      <a class="helpline-link" id="helplineLink" href="tel:18001204567">
+        <span class="helpline-label" id="helplineLabel">Need a hand? Call the helpline</span>
+        <strong>1800-120-4567</strong>
+      </a>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
