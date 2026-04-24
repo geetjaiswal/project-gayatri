@@ -1103,3 +1103,52 @@ function loadDocs() {
   });
 }
 window.loadDocs = loadDocs;   // ← ADD THIS
+// ========== NSP VISUAL GUIDE ==========
+
+let currentSlide = 0;
+const totalSlides = 4;
+
+function openNSPGuide() {
+  document.getElementById('nspGuideOverlay').classList.add('active');
+  currentSlide = 0;
+  updateSlide();
+}
+
+function closeNSPGuide() {
+  document.getElementById('nspGuideOverlay').classList.remove('active');
+}
+
+function changeSlide(dir) {
+  currentSlide += dir;
+  if (currentSlide < 0) currentSlide = 0;
+  if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+  updateSlide();
+}
+
+function updateSlide() {
+  document.querySelectorAll('.nsp-guide-slide').forEach((s, i) => {
+    s.classList.toggle('active', i === currentSlide);
+  });
+
+  document.querySelectorAll('.nsp-guide-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+
+  document.getElementById('nspPrev').disabled = currentSlide === 0;
+  document.getElementById('nspNext').disabled = currentSlide === totalSlides - 1;
+
+  const btn = document.getElementById('nspPortalBtn');
+  if (currentSlide === totalSlides - 1) {
+    btn.classList.remove('hidden');
+  } else {
+    btn.classList.add('hidden');
+  }
+}
+
+function openNSPPortal() {
+  window.open('https://scholarships.gov.in/', '_blank');
+}
+
+document.getElementById('nspGuideOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeNSPGuide();
+});
