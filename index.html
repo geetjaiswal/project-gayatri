@@ -416,5 +416,59 @@
     </div>
 
     <script type="module" src="./app.js"></script>
+    <!-- NSP VISUAL GUIDE MODAL -->
+<div class="nsp-guide-overlay" id="nspGuideOverlay">
+  <div class="nsp-guide-modal">
+    <button class="nsp-guide-close" onclick="closeNSPGuide()">✕</button>
+    
+    <div class="nsp-guide-heading">🤝 Let's do this together</div>
+    <div class="nsp-guide-subtext">Follow these steps on the NSP portal</div>
+
+    <div class="nsp-guide-slides" id="nspSlides">
+      
+      <div class="nsp-guide-slide active">
+        <div class="nsp-guide-image">📸 Screenshot 1</div>
+        <div class="nsp-guide-caption">Step 1: Find "New Registration"</div>
+        <div class="nsp-guide-hint">Blue button on top left corner</div>
+      </div>
+
+      <div class="nsp-guide-slide">
+        <div class="nsp-guide-image">📸 Screenshot 2</div>
+        <div class="nsp-guide-caption">Step 2: Enter your Aadhaar</div>
+        <div class="nsp-guide-hint">Type carefully. Double check.</div>
+      </div>
+
+      <div class="nsp-guide-slide">
+        <div class="nsp-guide-image">📸 Screenshot 3</div>
+        <div class="nsp-guide-caption">Step 3: Search your scholarship</div>
+        <div class="nsp-guide-hint">Type: Post-Matric ST/SC/OBC</div>
+      </div>
+
+      <div class="nsp-guide-slide">
+        <div class="nsp-guide-image">📸 Screenshot 4</div>
+        <div class="nsp-guide-caption">Step 4: Upload documents</div>
+        <div class="nsp-guide-hint">Aadhaar, Caste, Income, Fee Receipt</div>
+      </div>
+
+    </div>
+
+    <div class="nsp-guide-nav">
+      <button class="nsp-guide-arrow" id="nspPrev" onclick="changeSlide(-1)">←</button>
+      <div class="nsp-guide-dots" id="nspDots">
+        <span class="nsp-guide-dot active"></span>
+        <span class="nsp-guide-dot"></span>
+        <span class="nsp-guide-dot"></span>
+        <span class="nsp-guide-dot"></span>
+      </div>
+      <button class="nsp-guide-arrow" id="nspNext" onclick="changeSlide(1)">→</button>
+    </div>
+
+    <button class="nsp-guide-btn hidden" id="nspPortalBtn" onclick="openNSPPortal()">
+      Open NSP Portal →
+    </button>
+
+    <div class="nsp-guide-footer-text">Come back here if you get stuck 💛</div>
+  </div>
+</div>
   </body>
 </html>
