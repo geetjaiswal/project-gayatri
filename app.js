@@ -749,8 +749,8 @@ function showScreen(name) {
   });
   const target = document.getElementById(`screen-${name}`);
   if (target) { target.classList.add("active"); target.hidden = false; }
+  if (name === 'folder') loadDocs();  // ← THIS IS THE ONLY NEW LINE
 }
-
 // ═══════════════════════════════════════════════════
 //  i18n
 // ═══════════════════════════════════════════════════
