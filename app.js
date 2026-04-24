@@ -751,6 +751,7 @@ function showScreen(name) {
   if (target) { target.classList.add("active"); target.hidden = false; }
   if (name === 'folder') loadDocs();  // ← THIS IS THE ONLY NEW LINE
 }
+window.showScreen = showScreen;
 // ═══════════════════════════════════════════════════
 //  i18n
 // ═══════════════════════════════════════════════════
@@ -1076,6 +1077,7 @@ function launchConfetti(originEl) {
 
 
 
+
 function saveDoc(type, input) {
   const file = input.files[0];
   if (!file) return;
@@ -1088,6 +1090,7 @@ function saveDoc(type, input) {
   };
   reader.readAsDataURL(file);
 }
+window.saveDoc = saveDoc;   // ← ADD THIS
 
 function loadDocs() {
   ['aadhaar','caste','income'].forEach(function(t) {
@@ -1099,3 +1102,4 @@ function loadDocs() {
     }
   });
 }
+window.loadDocs = loadDocs;   // ← ADD THIS
