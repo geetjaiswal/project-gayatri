@@ -1070,5 +1070,32 @@ function launchConfetti(originEl) {
     dot.style.opacity = "0";
 
     setTimeout(() => dot.remove(), 1100);
+    
   }
+}
+
+
+
+function saveDoc(type, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    localStorage.setItem('doc_' + type, e.target.result);
+    document.getElementById('p' + type).src = e.target.result;
+    document.getElementById('p' + type).hidden = false;
+    document.getElementById('s' + type).textContent = '✓ Saved';
+  };
+  reader.readAsDataURL(file);
+}
+
+function loadDocs() {
+  ['aadhaar','caste','income'].forEach(function(t) {
+    const saved = localStorage.getItem('doc_' + t);
+    if (saved) {
+      document.getElementById('p' + t).src = saved;
+      document.getElementById('p' + t).hidden = false;
+      document.getElementById('s' + t).textContent = '✓ Saved';
+    }
+  });
 }
