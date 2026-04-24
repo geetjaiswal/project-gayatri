@@ -628,8 +628,8 @@ function buildCard(result, index) {
 
     <div class="card-actions">
       ${deadlineHtml}
-      <button class="btn-card btn-card-outline" data-action="guide" data-id="${scheme.id}">${esc(getText().howToApply || "How to apply")}</button>
-      <button class="btn-card btn-card-primary" data-action="apply" data-id="${scheme.id}">${esc(getText().applyNow || "Apply Now ↗")}</button>
+     <button class="btn-card btn-card-outline" data-action="guide" data-id="${scheme.id}" onclick="openNSPGuide()">${esc(getText().howToApply || "How to apply")}</button>
+   <button class="btn-card btn-card-primary" data-action="apply" data-id="${scheme.id}" onclick="openNSPGuide()">${esc(getText().applyNow || "Apply Now ↗")}</button>
       <button class="btn-card btn-card-save ${isSaved ? "saved" : ""}"
               data-action="save" data-id="${scheme.id}"
               aria-label="${isSaved ? "Unsave" : "Save"} ${esc(scheme.name)}">
