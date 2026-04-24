@@ -299,7 +299,44 @@
 
       <button id="backToTop" class="back-to-top" aria-label="Back to top">↑ Top</button>
     </main>
+<!-- ══ SCREEN: MY FOLDER ══ -->
+<main id="screen-folder" class="screen" aria-label="My Document Folder" hidden>
+  <div class="folder-container">
+    <button class="btn-back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+    <h2 class="folder-heading">📁 My Folder</h2>
+    <p class="folder-sub">Your documents are saved on this device only.</p>
 
+    <div class="folder-slots">
+      <!-- Slot 1: Aadhaar -->
+      <div class="folder-slot" id="slot-aadhaar">
+        <div class="slot-label">🆔 Aadhaar Card</div>
+        <input type="file" accept="image/*" capture="environment" id="file-aadhaar" style="display:none" onchange="saveDoc('aadhaar', this)" />
+        <button class="btn-upload" onclick="document.getElementById('file-aadhaar').click()">📸 Take Photo</button>
+        <img id="preview-aadhaar" class="slot-preview" style="display:none" />
+        <span id="status-aadhaar" class="slot-status">Not saved</span>
+      </div>
+
+      <!-- Slot 2: Caste -->
+      <div class="folder-slot" id="slot-caste">
+        <div class="slot-label">🏠 Caste Certificate</div>
+        <input type="file" accept="image/*" capture="environment" id="file-caste" style="display:none" onchange="saveDoc('caste', this)" />
+        <button class="btn-upload" onclick="document.getElementById('file-caste').click()">📸 Take Photo</button>
+        <img id="preview-caste" class="slot-preview" style="display:none" />
+        <span id="status-caste" class="slot-status">Not saved</span>
+      </div>
+
+      <!-- Slot 3: Income -->
+      <div class="folder-slot" id="slot-income">
+        <div class="slot-label">💰 Income Proof</div>
+        <input type="file" accept="image/*" capture="environment" id="file-income-doc" style="display:none" onchange="saveDoc('income', this)" />
+        <button class="btn-upload" onclick="document.getElementById('file-income-doc').click()">📸 Take Photo</button>
+        <img id="preview-income" class="slot-preview" style="display:none" />
+        <span id="status-income" class="slot-status">Not saved</span>
+      </div>
+    </div>
+  </div>
+</main>
+    
 
     <!-- ══ NSP APPLICATION GUIDE MODAL ══ -->
     <div id="nspModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="nspModalTitle">
