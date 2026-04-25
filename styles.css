@@ -1103,3 +1103,6 @@ body {
   cursor: pointer;
   margin-left: 6px;
 }
+html, body {
+  overflow-y: auto !important;
+}
