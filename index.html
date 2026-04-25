@@ -554,10 +554,11 @@ function auntySpeak(btn, text) {
     window.speechSynthesis.cancel();
     return;
   }
-  var utterance = new SpeechSynthesisUtterance(text);
+  var utterance = new SpeechSynthesisUtterance("Testing scholarship name");
   utterance.lang = 'en-IN';
   utterance.rate = 0.85;
   window.speechSynthesis.speak(utterance);
+
 }
 </script>
 </body>
