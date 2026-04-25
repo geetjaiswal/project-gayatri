@@ -137,6 +137,11 @@ body {
 /* ── SCREENS ─────────────────────────────────────────── */
 .screen { display: none; }
 .screen.active { display: block; }
+#screen-quiz {
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+}
 
 /* ── HERO ────────────────────────────────────────────── */
 .hero {
