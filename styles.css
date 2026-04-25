@@ -1168,3 +1168,6 @@ html, body {
 #field-level option {
   padding: 8px 12px;
 }
+.quiz-card {
+  padding-bottom: 120px;
+}
