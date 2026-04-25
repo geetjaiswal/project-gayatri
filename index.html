@@ -99,32 +99,57 @@
             </div>
           </div>
 
-          <!-- Row 4: Category + Gender -->
-          <div class="form-row">
-            <div class="field" id="field-wrap-category">
-              <label for="field-category" id="label-category">Social Category
-                <span class="tooltip-wrap" tabindex="0" aria-label="Social category explanation">
-                  <span class="tooltip-icon">?</span>
-                  <span class="tooltip-box">OBC (Other Backward Class), SC (Scheduled Caste), ST (Scheduled Tribe), EWS (Economically Weaker Section). Choose based on your government-issued certificate.</span>
-                </span>
-              </label>
-              <select id="field-category">
-                <option value="GEN">General</option>
-                <option value="OBC">OBC</option>
-                <option value="SC">SC</option>
-                <option value="ST">ST</option>
-                <option value="EWS">EWS</option>
-              </select>
-            </div>
-            <div class="field" id="field-wrap-gender">
-              <label for="field-gender" id="label-gender">Gender</label>
-              <select id="field-gender">
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other / Prefer not to say</option>
-              </select>
-            </div>
-          </div>
+      <!-- Row 4: Category + Age -->
+<div class="form-row">
+  <div class="field" id="field-wrap-category">
+    <label for="field-category" id="label-category">Social Category
+      <span class="tooltip-wrap" tabindex="0" aria-label="Social category explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">OBC (Other Backward Class), SC (Scheduled Caste), ST (Scheduled Tribe), EWS (Economically Weaker Section). Choose based on your government-issued certificate.</span>
+      </span>
+    </label>
+    <select id="field-category">
+      <option value="GEN">General</option>
+      <option value="OBC">OBC</option>
+      <option value="SC">SC</option>
+      <option value="ST">ST</option>
+      <option value="EWS">EWS</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-age">
+    <label for="field-age" id="label-age">Your Age</label>
+    <input id="field-age" type="number" min="10" max="60" placeholder="e.g. 18" inputmode="numeric" />
+  </div>
+</div>
+
+<!-- Row 5: Gender + Minority -->
+<div class="form-row">
+  <div class="field" id="field-wrap-gender">
+    <label for="field-gender" id="label-gender">Gender</label>
+    <select id="field-gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other / Prefer not to say</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-minority">
+    <label for="field-minority" id="label-minority">Minority Community
+      <span class="tooltip-wrap" tabindex="0" aria-label="Minority community explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Government-notified minorities: Muslim, Christian, Sikh, Buddhist, Jain, Parsi. Some scholarships are reserved specifically for these communities.</span>
+      </span>
+    </label>
+    <select id="field-minority">
+      <option value="none">None</option>
+      <option value="Muslim">Muslim</option>
+      <option value="Christian">Christian</option>
+      <option value="Sikh">Sikh</option>
+      <option value="Buddhist">Buddhist</option>
+      <option value="Jain">Jain</option>
+      <option value="Parsi">Parsi</option>
+    </select>
+  </div>
+</div>
 
           <!-- Row 5: Minority + Income -->
           <div class="form-row">
