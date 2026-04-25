@@ -984,7 +984,7 @@ body {
 .nsp-guide-slides {
   position: relative;
   overflow: hidden;
-  min-height: 280px;
+  min-height: auto;
 }
 
 .nsp-guide-slide {
