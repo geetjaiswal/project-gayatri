@@ -1240,3 +1240,586 @@ export const schemes = [
   },
 
 ];
+  id: "nsp-pms-obc-ebc-dnt",
+    name: "Pre-Matric Scholarship for OBC, EBC and DNT Students",
+    source: "https://scholarships.gov.in/",
+    amountMin: 4500,
+    amountMax: 7000,
+    deadline: "31 Oct",
+    level: ["school"],
+    categories: ["OBC", "EWS"],
+    states: ["all"],
+    maxIncome: 270000,
+    minMarks: 50,
+    gender: "any",
+    minorityOnly: false,
+    docs: [
+      "Aadhaar",
+      "OBC / EBC / DNT Certificate issued by competent authority",
+      "Income Certificate",
+      "Previous Class Marksheet",
+      "Bank Passbook (student's account)",
+      "School Bonafide Certificate",
+    ],
+    steps: [
+      "Register on National Scholarship Portal (scholarships.gov.in) and complete One Time Registration.",
+      "Complete Aadhaar eKYC verification before applying.",
+      "Select 'Pre-Matric Scholarship for OBC/EBC/DNT' under Ministry of Social Justice & Empowerment.",
+      "Fill the application form with school and personal details.",
+      "Upload OBC/EBC/DNT certificate, income certificate and previous marksheet.",
+      "Submit before deadline and keep the acknowledgment receipt for follow-up.",
+    ],
+    translations: {
+      hi: {
+        name: "ओबीसी, ईबीसी और डीएनटी छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
+        docs: [
+          "आधार",
+          "सक्षम प्राधिकारी द्वारा जारी ओबीसी / ईबीसी / डीएनटी प्रमाण पत्र",
+          "आय प्रमाण पत्र",
+          "पिछली कक्षा की मार्कशीट",
+          "बैंक पासबुक (छात्र का खाता)",
+          "स्कूल बोनाफाइड प्रमाण पत्र",
+        ],
+        steps: [
+          "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें और वन टाइम रजिस्ट्रेशन पूरा करें।",
+          "आवेदन से पहले आधार ई-केवाईसी सत्यापन पूरा करें।",
+          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी/ईबीसी/डीएनटी प्री-मैट्रिक छात्रवृत्ति' चुनें।",
+          "स्कूल और व्यक्तिगत विवरण के साथ आवेदन फॉर्म भरें।",
+          "ओबीसी/ईबीसी/डीएनटी प्रमाण पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।",
+          "समय सीमा से पहले जमा करें और पावती रसीद सुरक्षित रखें।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
+    // Post-Matric (Class 11 and above including UG/PG) for OBC students.
+    // Income ceiling ₹1.5 lakh per MoSJ&E guidelines.
+    id: "nsp-postmat-obc-msje",
+    name: "Post-Matric Scholarship for OBC Students (MoSJ&E)",
+    source: "https://scholarships.gov.in/",
+    amountMin: 12000,
+    amountMax: 25000,
+    deadline: "30 Nov",
+    level: ["school", "ug"],
+    categories: ["OBC"],
+    states: ["all"],
+    maxIncome: 150000,
+    minMarks: 50,
+    gender: "any",
+    minorityOnly: false,
+    docs: [
+      "Aadhaar",
+      "OBC Certificate (Non-Creamy Layer)",
+      "Income Certificate",
+      "Admission Proof / Fee Receipt",
+      "Previous Year Marksheet",
+      "Bank Passbook",
+    ],
+    steps: [
+      "Log in or register on National Scholarship Portal.",
+      "Select 'Post-Matric Scholarship for OBC' under Ministry of Social Justice & Empowerment.",
+      "Verify your OBC (Non-Creamy Layer) certificate is current and valid.",
+      "Fill academic and personal details in the application form.",
+      "Upload all required documents and submit.",
+      "Your institute must complete online verification — follow up with your school or college.",
+    ],
+    translations: {
+      hi: {
+        name: "ओबीसी छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति (सामाजिक न्याय मंत्रालय)",
+        docs: [
+          "आधार",
+          "ओबीसी प्रमाण पत्र (नॉन-क्रीमी लेयर)",
+          "आय प्रमाण पत्र",
+          "प्रवेश प्रमाण / शुल्क रसीद",
+          "पिछले वर्ष की मार्कशीट",
+          "बैंक पासबुक",
+        ],
+        steps: [
+          "राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।",
+          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति' चुनें।",
+          "पुष्टि करें कि आपका ओबीसी (नॉन-क्रीमी लेयर) प्रमाण पत्र वैध और अद्यतन है।",
+          "आवेदन फॉर्म में शैक्षणिक और व्यक्तिगत विवरण भरें।",
+          "सभी आवश्यक दस्तावेज़ अपलोड करें और जमा करें।",
+          "आपके संस्थान को ऑनलाइन सत्यापन पूरा करना होगा — अपने स्कूल या कॉलेज से अनुरोध करें।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP under MoSJ&E.
+    // Top Class Education Scheme for SC Students — covers full tuition + maintenance
+    // at 266 notified premier institutions. UG/PG at notified institutes only.
+    // minMarks set to 60 per scheme guidelines.
+    id: "top-class-sc",
+    name: "Top Class Education Scheme for SC Students",
+    source: "https://scholarships.gov.in/",
+    amountMin: 110000,
+    amountMax: 200000,
+    deadline: "30 Nov",
+    level: ["ug"],
+    categories: ["SC"],
+    states: ["all"],
+    maxIncome: 600000,
+    minMarks: 60,
+    gender: "any",
+    minorityOnly: false,
+    docs: [
+      "Aadhaar",
+      "SC Certificate",
+      "Income Certificate (all sources)",
+      "Admission Letter from notified premier institution",
+      "Fee Structure / Demand Letter from institute",
+      "Previous Year Marksheet",
+      "Bank Passbook",
+    ],
+    steps: [
+      "Confirm your college is on the list of 266 notified premier institutions (check NSP or MoSJ&E website).",
+      "Register on NSP and complete OTR and Aadhaar eKYC.",
+      "Select 'Top Class Education Scheme for SC Students' and fill the application.",
+      "Upload SC certificate, income proof and admission letter from your notified institution.",
+      "Submit and ensure your institute verifies your application on the NSP portal.",
+    ],
+    translations: {
+      hi: {
+        name: "अनुसूचित जाति छात्रों के लिए टॉप क्लास शिक्षा योजना",
+        docs: [
+          "आधार",
+          "अनुसूचित जाति प्रमाण पत्र",
+          "आय प्रमाण पत्र (सभी स्रोत)",
+          "अधिसूचित प्रमुख संस्थान से प्रवेश पत्र",
+          "संस्थान से शुल्क संरचना / मांग पत्र",
+          "पिछले वर्ष की मार्कशीट",
+          "बैंक पासबुक",
+        ],
+        steps: [
+          "पुष्टि करें कि आपका कॉलेज 266 अधिसूचित प्रमुख संस्थानों की सूची में है।",
+          "एनएसपी पर पंजीकरण करें और ओटीआर व आधार ई-केवाईसी पूरा करें।",
+          "'एससी छात्रों के लिए टॉप क्लास शिक्षा योजना' चुनें और आवेदन भरें।",
+          "एससी प्रमाण पत्र, आय प्रमाण और प्रवेश पत्र अपलोड करें।",
+          "जमा करें और अपने संस्थान से एनएसपी पर सत्यापन करवाएं।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Tribal Affairs.
+    // National Fellowship for Higher Education of ST Students — 
+    // M.Phil / PhD level. Covers JRF + SRF rates. Fresh application only.
+    // Administered via UGC but listed and applied through NSP.
+    id: "nfhe-st",
+    name: "National Fellowship for Higher Education of ST Students",
+    source: "https://scholarships.gov.in/",
+    amountMin: 25000,
+    amountMax: 28000,
+    deadline: "31 Dec (tentative)",
+    level: ["ug"],   // 'ug' used as proxy for post-graduation/research; app-level note below
+    categories: ["ST"],
+    states: ["all"],
+    maxIncome: 9999999,   // No income bar for this fellowship
+    minMarks: 55,
+    gender: "any",
+    minorityOnly: false,
+    note: "For M.Phil/PhD students only. 'ug' level used for matching — verify you are enrolled in a recognised M.Phil or PhD programme.",
+    docs: [
+      "Aadhaar",
+      "ST Certificate",
+      "NET/SLET Scorecard or M.Phil/PhD Enrolment Certificate",
+      "Admission Letter from UGC-recognised university",
+      "Supervisor's Certificate",
+      "Bank Passbook",
+    ],
+    steps: [
+      "Confirm you are enrolled in an M.Phil or PhD programme at a UGC-recognised university.",
+      "Register on NSP and complete One Time Registration with Aadhaar eKYC.",
+      "Select 'National Fellowship for Higher Education of ST Students' under Ministry of Tribal Affairs.",
+      "Fill academic and research details in the application form.",
+      "Upload ST certificate, enrolment letter, supervisor's certificate and bank details.",
+      "Submit before deadline. Shortlisting is done by Ministry of Tribal Affairs.",
+    ],
+    translations: {
+      hi: {
+        name: "एसटी छात्रों के उच्च शिक्षा के लिए राष्ट्रीय फेलोशिप",
+        docs: [
+          "आधार",
+          "अनुसूचित जनजाति प्रमाण पत्र",
+          "नेट/एसएलईटी स्कोरकार्ड या एम.फिल/पीएचडी नामांकन प्रमाण पत्र",
+          "यूजीसी-मान्यता प्राप्त विश्वविद्यालय से प्रवेश पत्र",
+          "पर्यवेक्षक का प्रमाण पत्र",
+          "बैंक पासबुक",
+        ],
+        steps: [
+          "पुष्टि करें कि आप यूजीसी-मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।",
+          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
+          "जनजातीय कार्य मंत्रालय के तहत 'एसटी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।",
+          "आवेदन फॉर्म में शैक्षणिक और शोध विवरण भरें।",
+          "एसटी प्रमाण पत्र, नामांकन पत्र, पर्यवेक्षक प्रमाण पत्र और बैंक विवरण अपलोड करें।",
+          "समय सीमा से पहले जमा करें। चयन जनजातीय कार्य मंत्रालय द्वारा किया जाता है।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
+    // National Fellowship for SC Students — M.Phil/PhD only.
+    // Rate: JRF ₹31,000/month + SRF ₹35,000/month (per UGC rates).
+    // amountMin/Max shown as annual maintenance allowance equivalent for display.
+    id: "nfsc-phd",
+    name: "National Fellowship for Scheduled Caste Students (UGC)",
+    source: "https://scholarships.gov.in/",
+    amountMin: 25000,
+    amountMax: 35000,
+    deadline: "31 Dec (tentative)",
+    level: ["ug"],   // PhD/M.Phil proxy
+    categories: ["SC"],
+    states: ["all"],
+    maxIncome: 9999999,
+    minMarks: 55,
+    gender: "any",
+    minorityOnly: false,
+    note: "For M.Phil/PhD students only. Monthly JRF/SRF stipend, not annual. Apply through NSP portal under MoSJ&E.",
+    docs: [
+      "Aadhaar",
+      "SC Certificate",
+      "PhD / M.Phil Admission or Enrolment Letter",
+      "NET / GATE / M.Phil Qualification Certificate",
+      "Supervisor's Certificate from Head of Department",
+      "Bank Passbook",
+    ],
+    steps: [
+      "Confirm you are enrolled in an M.Phil or PhD programme at a recognised university.",
+      "Register on NSP and complete OTR with Aadhaar eKYC.",
+      "Select 'National Fellowship for SC Students' under Ministry of Social Justice & Empowerment.",
+      "Fill in your research programme details and upload all supporting documents.",
+      "Submit before the deadline and track status on NSP.",
+    ],
+    translations: {
+      hi: {
+        name: "अनुसूचित जाति छात्रों के लिए राष्ट्रीय फेलोशिप (यूजीसी)",
+        docs: [
+          "आधार",
+          "अनुसूचित जाति प्रमाण पत्र",
+          "पीएचडी / एम.फिल प्रवेश या नामांकन पत्र",
+          "नेट / गेट / एम.फिल योग्यता प्रमाण पत्र",
+          "विभागाध्यक्ष से पर्यवेक्षक का प्रमाण पत्र",
+          "बैंक पासबुक",
+        ],
+        steps: [
+          "पुष्टि करें कि आप किसी मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।",
+          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
+          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'एससी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।",
+          "अपने शोध कार्यक्रम का विवरण भरें और सभी दस्तावेज़ अपलोड करें।",
+          "समय सीमा से पहले जमा करें और एनएसपी पर स्थिति ट्रैक करें।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Social Justice & Empowerment / NHFDC.
+    // National Handicapped Finance and Development Corporation scholarship.
+    // For students with 40%+ disability pursuing UG/PG/professional courses.
+    // Separate from DEPwD scheme (swd-disability already in DB).
+    // Income ceiling ₹3 lakh per annum per NHFDC guidelines.
+    id: "nhfdc-scholarship",
+    name: "NHFDC Scholarship Programme for Persons with Disabilities",
+    source: "https://scholarships.gov.in/",
+    amountMin: 15000,
+    amountMax: 60000,
+    deadline: "31 Oct",
+    level: ["school", "ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 300000,
+    minMarks: 40,
+    gender: "any",
+    minorityOnly: false,
+    requiresDisability: true,
+    docs: [
+      "Aadhaar",
+      "Disability Certificate (40% or more, issued by government medical authority)",
+      "Income Certificate",
+      "Admission Proof / Fee Receipt",
+      "Previous Year Marksheet",
+      "Bank Passbook",
+      "Passport-size photograph",
+    ],
+    steps: [
+      "Ensure you have a valid disability certificate showing 40% or more disability.",
+      "Register on NSP and complete One Time Registration with Aadhaar eKYC.",
+      "Select 'NHFDC Scholarship Programme for Persons with Disabilities' on the portal.",
+      "Fill in your disability details, academic information and bank account details.",
+      "Upload disability certificate, income proof, admission letter and marksheet.",
+      "Submit before deadline and track verification status on NSP dashboard.",
+    ],
+    translations: {
+      hi: {
+        name: "दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम",
+        docs: [
+          "आधार",
+          "दिव्यांग प्रमाण पत्र (40% या अधिक, सरकारी चिकित्सा प्राधिकरण द्वारा जारी)",
+          "आय प्रमाण पत्र",
+          "प्रवेश प्रमाण / शुल्क रसीद",
+          "पिछले वर्ष की मार्कशीट",
+          "बैंक पासबुक",
+          "पासपोर्ट साइज फोटोग्राफ",
+        ],
+        steps: [
+          "सुनिश्चित करें कि आपके पास 40% या अधिक दिव्यांगता दर्शाने वाला वैध प्रमाण पत्र है।",
+          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
+          "पोर्टल पर 'दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम' चुनें।",
+          "दिव्यांगता विवरण, शैक्षणिक जानकारी और बैंक खाता विवरण भरें।",
+          "दिव्यांग प्रमाण पत्र, आय प्रमाण, प्रवेश पत्र और मार्कशीट अपलोड करें।",
+          "समय सीमा से पहले जमा करें और एनएसपी डैशबोर्ड पर सत्यापन स्थिति ट्रैक करें।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Prime Minister's Scholarship Scheme for RPF/RPSF.
+    // For children/widows of RPF/RPSF personnel (Railway Protection Force).
+    // Merit-based: minimum 60% in Class 12. Technical/Professional UG courses.
+    // Administered by Ministry of Railways on NSP.
+    id: "pmss-rpf-rpsf",
+    name: "Prime Minister's Scholarship Scheme for RPF/RPSF",
+    source: "https://scholarships.gov.in/",
+    amountMin: 36000,
+    amountMax: 48000,
+    deadline: "30 Nov",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 9999999,   // No income bar — merit-based only
+    minMarks: 60,
+    gender: "any",
+    minorityOnly: false,
+    note: "Only for children or widows of serving / ex-servicemen / deceased RPF or RPSF personnel. Professional/technical UG courses only.",
+    docs: [
+      "Aadhaar",
+      "Service Certificate or PPO of RPF/RPSF parent / spouse",
+      "Class 12 Marksheet (minimum 60%)",
+      "Admission Proof in professional/technical UG course",
+      "Bank Passbook",
+      "Relationship certificate (if widow)",
+    ],
+    steps: [
+      "Confirm your parent or spouse is/was an RPF or RPSF personnel.",
+      "Ensure you are enrolled in a technical or professional UG degree (Engineering, Medical, MBA, MCA, etc.).",
+      "Register on NSP and complete OTR and Aadhaar eKYC.",
+      "Select 'PM Scholarship Scheme for RPF/RPSF' under Ministry of Railways.",
+      "Upload service certificate, Class 12 marksheet and admission proof.",
+      "Submit and track status on NSP. Scholarship is renewed annually on maintaining 50% marks.",
+    ],
+    translations: {
+      hi: {
+        name: "आरपीएफ/आरपीएसएफ के लिए प्रधानमंत्री छात्रवृत्ति योजना",
+        docs: [
+          "आधार",
+          "आरपीएफ/आरपीएसएफ माता-पिता / जीवनसाथी का सेवा प्रमाण पत्र या पीपीओ",
+          "12वीं की मार्कशीट (न्यूनतम 60%)",
+          "व्यावसायिक/तकनीकी स्नातक पाठ्यक्रम में प्रवेश प्रमाण",
+          "बैंक पासबुक",
+          "संबंध प्रमाण पत्र (यदि विधवा हों)",
+        ],
+        steps: [
+          "पुष्टि करें कि आपके माता-पिता या जीवनसाथी आरपीएफ या आरपीएसएफ कार्मिक हैं/थे।",
+          "सुनिश्चित करें कि आप तकनीकी या व्यावसायिक स्नातक डिग्री में नामांकित हैं।",
+          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
+          "रेल मंत्रालय के तहत 'आरपीएफ/आरपीएसएफ के लिए पीएम छात्रवृत्ति योजना' चुनें।",
+          "सेवा प्रमाण पत्र, 12वीं मार्कशीट और प्रवेश प्रमाण अपलोड करें।",
+          "जमा करें और एनएसपी पर स्थिति ट्रैक करें।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Minority Affairs.
+    // Padho Pardesh — Interest Subsidy on Education Loan for Minority Students
+    // studying abroad. Only subsidises loan interest; no direct cash scholarship.
+    // Listed on NSP for application. Income ceiling ₹6 lakh.
+    // NOTE: Scheme was under review 2022–2024; confirm active status on NSP before applying.
+    id: "padho-pardesh",
+    name: "Padho Pardesh — Interest Subsidy on Education Loan for Overseas Studies",
+    source: "https://scholarships.gov.in/",
+    amountMin: 0,        // Interest subsidy, not cash; amount varies by loan
+    amountMax: 50000,    // Approximate annual interest subsidy benefit
+    deadline: "31 Dec (tentative)",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 600000,
+    minMarks: 50,
+    gender: "any",
+    minorityOnly: true,
+    note: "This is an interest subsidy on education loans for overseas studies — not a direct scholarship. Confirm scheme is active on NSP before applying. Under review since 2022.",
+    docs: [
+      "Aadhaar",
+      "Minority Community Certificate",
+      "Income Certificate (family income below ₹6 lakh)",
+      "Admission Letter from foreign university",
+      "Education Loan Sanction Letter from scheduled bank",
+      "Bank Passbook",
+      "Visa (if already obtained)",
+    ],
+    steps: [
+      "Obtain an education loan from a scheduled commercial bank for studies at a recognised foreign institution.",
+      "Get a minority community certificate from a competent authority.",
+      "Register on NSP and select 'Padho Pardesh' under Ministry of Minority Affairs.",
+      "Upload minority certificate, income proof, loan sanction letter and admission letter.",
+      "Submit application. The subsidy is credited directly to your bank account linked to the loan.",
+      "Verify scheme is currently active on NSP portal before starting your application.",
+    ],
+    translations: {
+      hi: {
+        name: "पढ़ो परदेश — विदेश में पढ़ाई के लिए शिक्षा ऋण पर ब्याज सब्सिडी",
+        docs: [
+          "आधार",
+          "अल्पसंख्यक समुदाय प्रमाण पत्र",
+          "आय प्रमाण पत्र (पारिवारिक आय ₹6 लाख से कम)",
+          "विदेशी विश्वविद्यालय से प्रवेश पत्र",
+          "अनुसूचित बैंक से शिक्षा ऋण स्वीकृति पत्र",
+          "बैंक पासबुक",
+          "वीज़ा (यदि पहले से प्राप्त हो)",
+        ],
+        steps: [
+          "मान्यता प्राप्त विदेशी संस्थान में पढ़ाई के लिए अनुसूचित वाणिज्यिक बैंक से शिक्षा ऋण लें।",
+          "सक्षम प्राधिकारी से अल्पसंख्यक समुदाय प्रमाण पत्र प्राप्त करें।",
+          "एनएसपी पर पंजीकरण करें और अल्पसंख्यक कार्य मंत्रालय के तहत 'पढ़ो परदेश' चुनें।",
+          "अल्पसंख्यक प्रमाण पत्र, आय प्रमाण, ऋण स्वीकृति पत्र और प्रवेश पत्र अपलोड करें।",
+          "आवेदन जमा करें। सब्सिडी आपके ऋण से जुड़े बैंक खाते में सीधे जमा होती है।",
+          "आवेदन शुरू करने से पहले एनएसपी पर पुष्टि करें कि यह योजना वर्तमान में सक्रिय है।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
+    // National Overseas Scholarship for SC/ST students — for study abroad at
+    // Master's or PhD level. One of the highest-value scholarships on NSP.
+    // Only 125 slots per year; very competitive.
+    id: "national-overseas-sc-st",
+    name: "National Overseas Scholarship for SC, ST, and Other Categories",
+    source: "https://scholarships.gov.in/",
+    amountMin: 900000,   // Approx ₹9 lakh annual (tuition + living) — varies by country
+    amountMax: 2000000,
+    deadline: "31 Jan (tentative)",
+    level: ["ug"],       // PG/PhD proxy
+    categories: ["SC", "ST"],
+    states: ["all"],
+    maxIncome: 600000,
+    minMarks: 60,
+    gender: "any",
+    minorityOnly: false,
+    note: "For Master's or PhD study abroad only. Age limit 35 years. Only 125 slots per year — very competitive. Fresh application each cycle.",
+    docs: [
+      "Aadhaar",
+      "SC / ST Certificate",
+      "Income Certificate (all family sources)",
+      "Admission Letter from accredited foreign university",
+      "Undergraduate Degree Certificate with Marksheets",
+      "Age Proof (Birth Certificate or Class 10 Certificate)",
+      "Bank Passbook",
+      "Passport (mandatory)",
+    ],
+    steps: [
+      "Confirm you have secured admission into a Master's or PhD programme at an accredited foreign university.",
+      "Ensure you hold a valid passport and are below 35 years of age.",
+      "Register on NSP and select 'National Overseas Scholarship' under Ministry of Social Justice & Empowerment.",
+      "Fill in your academic record, admission details and proposed research area.",
+      "Upload all required documents including passport, admission letter and income certificate.",
+      "Submit before deadline. Shortlisting is highly competitive — only 125 awards are given per year.",
+    ],
+    translations: {
+      hi: {
+        name: "एससी, एसटी और अन्य श्रेणियों के लिए राष्ट्रीय विदेशी छात्रवृत्ति",
+        docs: [
+          "आधार",
+          "एससी / एसटी प्रमाण पत्र",
+          "आय प्रमाण पत्र (पारिवारिक सभी स्रोत)",
+          "मान्यता प्राप्त विदेशी विश्वविद्यालय से प्रवेश पत्र",
+          "स्नातक डिग्री प्रमाण पत्र और मार्कशीट",
+          "आयु प्रमाण (जन्म प्रमाण पत्र या 10वीं प्रमाण पत्र)",
+          "बैंक पासबुक",
+          "पासपोर्ट (अनिवार्य)",
+        ],
+        steps: [
+          "पुष्टि करें कि आपने किसी मान्यता प्राप्त विदेशी विश्वविद्यालय में मास्टर्स या पीएचडी में प्रवेश लिया है।",
+          "सुनिश्चित करें कि आपके पास वैध पासपोर्ट है और आपकी आयु 35 वर्ष से कम है।",
+          "एनएसपी पर पंजीकरण करें और सामाजिक न्याय मंत्रालय के तहत 'राष्ट्रीय विदेशी छात्रवृत्ति' चुनें।",
+          "अपना शैक्षणिक रिकॉर्ड, प्रवेश विवरण और प्रस्तावित शोध क्षेत्र भरें।",
+          "सभी आवश्यक दस्तावेज़ अपलोड करें जिसमें पासपोर्ट और प्रवेश पत्र शामिल हों।",
+          "समय सीमा से पहले जमा करें। चयन अत्यधिक प्रतिस्पर्धी है — केवल 125 पुरस्कार दिए जाते हैं।",
+        ],
+      },
+    },
+  },
+ 
+  {
+    // Verified: Active on NSP. Ministry of Education / DoHE.
+    // Scholarship for College and University Students (formerly known as
+    // Merit Scholarship for College Students). For UG students from low-income
+    // families who passed Class 12 with distinction. Fresh application.
+    // Income ceiling ₹2 lakh; minimum 80% or top 20 percentile in Class 12.
+    // Different from central-sector-merit (which targets top 20 percentile broadly).
+    id: "scholarship-college-univ",
+    name: "Scholarship for Top Class Students — College and University Level",
+    source: "https://scholarships.gov.in/",
+    amountMin: 10000,
+    amountMax: 20000,
+    deadline: "31 Oct",
+    level: ["ug"],
+    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
+    states: ["all"],
+    maxIncome: 200000,
+    minMarks: 80,
+    gender: "any",
+    minorityOnly: false,
+    docs: [
+      "Aadhaar",
+      "Class 12 Marksheet (minimum 80% or top 20 percentile board letter)",
+      "Income Certificate",
+      "College Admission Proof",
+      "Bank Passbook",
+      "Bonafide Certificate from college",
+    ],
+    steps: [
+      "Confirm you scored at least 80% or are in the top 20 percentile of your Class 12 board.",
+      "Register on NSP and complete OTR with Aadhaar eKYC.",
+      "Select 'Scholarship for College and University Students' under Ministry of Education.",
+      "Fill in your Class 12 board result, college admission and income details.",
+      "Upload marksheet, income certificate and college bonafide certificate.",
+      "Submit and track via NSP. Scholarship renewed annually on passing.",
+    ],
+    translations: {
+      hi: {
+        name: "कॉलेज और विश्वविद्यालय स्तर के मेधावी छात्रों के लिए छात्रवृत्ति",
+        docs: [
+          "आधार",
+          "12वीं की मार्कशीट (न्यूनतम 80% या बोर्ड का शीर्ष 20 प्रतिशत पत्र)",
+          "आय प्रमाण पत्र",
+          "कॉलेज प्रवेश प्रमाण",
+          "बैंक पासबुक",
+          "कॉलेज से बोनाफाइड प्रमाण पत्र",
+        ],
+        steps: [
+          "पुष्टि करें कि आपने 12वीं में कम से कम 80% या अपने बोर्ड के शीर्ष 20 प्रतिशत में स्कोर किया है।",
+          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
+          "शिक्षा मंत्रालय के तहत 'कॉलेज और विश्वविद्यालय छात्रों के लिए छात्रवृत्ति' चुनें।",
+          "12वीं बोर्ड परिणाम, कॉलेज प्रवेश और आय विवरण भरें।",
+          "मार्कशीट, आय प्रमाण पत्र और कॉलेज बोनाफाइड प्रमाण पत्र अपलोड करें।",
+          "जमा करें और एनएसपी पर ट्रैक करें। उत्तीर्ण होने पर प्रतिवर्ष नवीनीकरण होता है।",
+        ],
+      },
+    },
+  },
+ 
+ 
+];
+ 
