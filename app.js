@@ -604,13 +604,13 @@ function buildCard(result, index) {
   return `
   <article class="scheme-card ${tier} fade-up" style="animation-delay:${index * 0.04}s" role="article">
     <div class="card-top">
-   <h3 class="card-name">${esc(scheme.name)} <button class="aunty-speaker" onclick="event.stopPropagation(); auntySpeak(this, '${esc(scheme.name).replace(/'/g, "\\'")}')">🔊</button></h3>
- 
-      <div class="card-match">
-        <div class="match-ring ${tier}" title="${score}% match">${score}%</div>
-        <div class="match-label">Match</div>
-      </div>
-    </div>
+  <h3 class="card-name">${esc(scheme.name)}</h3>
+  <button class="aunty-speaker" onclick="event.stopPropagation(); auntySpeak(this)" aria-label="Listen to scholarship name">🔊</button>
+  <div class="card-match">
+    <div class="match-ring ${tier}" title="${score}% match">${score}%</div>
+    <div class="match-label">Match</div>
+  </div>
+</div>
 
     <div class="card-amount">
       ₹${scheme.amountMin.toLocaleString("en-IN")}–${scheme.amountMax.toLocaleString("en-IN")}
