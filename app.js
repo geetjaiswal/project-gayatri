@@ -1153,7 +1153,5 @@ function openNSPPortal() {
 document.getElementById('nspGuideOverlay').addEventListener('click', function(e) {
   if (e.target === this) closeNSPGuide();
 });
-<h3 class="card-name">
-  ${esc(scheme.name)}
-  <button class="aunty-speaker" onclick="event.stopPropagation(); auntySpeak(this, '${esc(scheme.name).replace(/'/g, "\\'")}')" title="Listen">🔊</button>
-</h3>
+
+
