@@ -470,5 +470,71 @@
     <div class="nsp-guide-footer-text">Come back here if you get stuck 💛</div>
   </div>
 </div>
+    <script>
+// ========== NSP VISUAL GUIDE ==========
+
+let currentSlide = 0;
+const totalSlides = 4;
+
+function openNSPGuide() {
+  var overlay = document.getElementById('nspGuideOverlay');
+  if (overlay) {
+    overlay.classList.add('active');
+    currentSlide = 0;
+    updateSlide();
+  }
+}
+
+function closeNSPGuide() {
+  var overlay = document.getElementById('nspGuideOverlay');
+  if (overlay) {
+    overlay.classList.remove('active');
+  }
+}
+
+function changeSlide(dir) {
+  currentSlide += dir;
+  if (currentSlide < 0) currentSlide = 0;
+  if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+  updateSlide();
+}
+
+function updateSlide() {
+  document.querySelectorAll('.nsp-guide-slide').forEach(function(s, i) {
+    s.classList.toggle('active', i === currentSlide);
+  });
+
+  document.querySelectorAll('.nsp-guide-dot').forEach(function(d, i) {
+    d.classList.toggle('active', i === currentSlide);
+  });
+
+  var prevBtn = document.getElementById('nspPrev');
+  var nextBtn = document.getElementById('nspNext');
+  if (prevBtn) prevBtn.disabled = currentSlide === 0;
+  if (nextBtn) nextBtn.disabled = currentSlide === totalSlides - 1;
+
+  var btn = document.getElementById('nspPortalBtn');
+  if (btn) {
+    if (currentSlide === totalSlides - 1) {
+      btn.classList.remove('hidden');
+    } else {
+      btn.classList.add('hidden');
+    }
+  }
+}
+
+function openNSPPortal() {
+  window.open('https://scholarships.gov.in/', '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var overlay = document.getElementById('nspGuideOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeNSPGuide();
+    });
+  }
+});
+</script>
   </body>
 </html>
