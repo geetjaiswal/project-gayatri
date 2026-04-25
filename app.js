@@ -1157,5 +1157,14 @@ function openNSPPortal() {
 document.getElementById('nspGuideOverlay').addEventListener('click', function(e) {
   if (e.target === this) closeNSPGuide();
 });
-
+function auntySpeak(btn, text) {
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    return;
+  }
+  var utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-IN';
+  utterance.rate = 0.85;
+  window.speechSynthesis.speak(utterance);
+}
 
