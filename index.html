@@ -535,7 +535,20 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
-      <script>
+     <script>
+function openNSPPortal() {
+  window.open('https://scholarships.gov.in/', '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var overlay = document.getElementById('nspGuideOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeNSPGuide();
+    });
+  }
+});
+
 function auntySpeak(btn, text) {
   if (window.speechSynthesis.speaking) {
     window.speechSynthesis.cancel();
@@ -547,6 +560,6 @@ function auntySpeak(btn, text) {
   window.speechSynthesis.speak(utterance);
 }
 </script>
-</script>
-  </body>
+</body>
 </html>
+
