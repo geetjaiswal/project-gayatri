@@ -761,7 +761,7 @@ function getText() { return uiText[appState.lang] || uiText.en; }
 function applyLanguage() {
   const t = getText();
   const el = id => document.getElementById(id);
-  const set = (id, val) => { if (el(id)) el(id).textContent = val; };
+ const set = (id, val) => { if (el(id)) el(id).innerHTML = val; };
   const f = t.fields || {};
 
   // ── Quiz labels
