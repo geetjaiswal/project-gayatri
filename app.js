@@ -1162,10 +1162,10 @@ function auntySpeak(btn, text) {
     window.speechSynthesis.cancel();
     return;
   }
-  var clean = text.replace(/[^a-zA-Z0-9 \-\(\)\.\,]/g, '');
-  var utterance = new SpeechSynthesisUtterance(clean);
+  // Get the clean name from the card title
+  var cardName = btn.closest('.scheme-card').querySelector('.card-name').childNodes[0].textContent.trim();
+  var utterance = new SpeechSynthesisUtterance(cardName);
   utterance.lang = 'en-IN';
   utterance.rate = 0.85;
   window.speechSynthesis.speak(utterance);
 }
-
