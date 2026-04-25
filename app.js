@@ -605,7 +605,7 @@ function buildCard(result, index) {
   <article class="scheme-card ${tier} fade-up" style="animation-delay:${index * 0.04}s" role="article">
     <div class="card-top">
    <h3 class="card-name">${esc(scheme.name)} <button class="aunty-speaker" onclick="event.stopPropagation(); auntySpeak(this, '${esc(scheme.name).replace(/'/g, "\\'")}')">🔊</button></h3>
-   <button class="aunty-speaker" onclick="event.stopPropagation(); auntySpeak(this, '${esc(scheme.name).replace(/'/g, "\\'")}')">🔊</button>
+ 
       <div class="card-match">
         <div class="match-ring ${tier}" title="${score}% match">${score}%</div>
         <div class="match-label">Match</div>
@@ -1162,7 +1162,8 @@ function auntySpeak(btn, text) {
     window.speechSynthesis.cancel();
     return;
   }
-  var utterance = new SpeechSynthesisUtterance(text);
+  var clean = text.replace(/[^a-zA-Z0-9 \-\(\)\.\,]/g, '');
+  var utterance = new SpeechSynthesisUtterance(clean);
   utterance.lang = 'en-IN';
   utterance.rate = 0.85;
   window.speechSynthesis.speak(utterance);
