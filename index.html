@@ -535,6 +535,18 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+      <script>
+function auntySpeak(btn, text) {
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    return;
+  }
+  var utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-IN';
+  utterance.rate = 0.85;
+  window.speechSynthesis.speak(utterance);
+}
+</script>
 </script>
   </body>
 </html>
