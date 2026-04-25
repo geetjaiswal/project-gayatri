@@ -288,6 +288,8 @@ function runEvaluation() {
 function collectUser() {
   const g = id => document.getElementById(id)?.value ?? "";
   const disability = document.querySelector('input[name="disability"]:checked')?.value === "yes";
+  age: parseInt(document.getElementById('field-age')?.value) || 0,
+abroad: document.querySelector('input[name="abroad"]:checked')?.value === "yes",
   const minority = g("field-minority");
 
   return {
