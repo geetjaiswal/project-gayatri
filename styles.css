@@ -189,7 +189,8 @@ body {
   border: 1.5px solid var(--border-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  overflow: visible;
+   overflow: visible !important;
+  max-height: none !important;
 }
 .quiz-progress-wrap { height: 4px; background: var(--bg-surface); }
 .quiz-progress-bar {
