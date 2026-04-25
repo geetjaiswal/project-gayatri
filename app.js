@@ -309,6 +309,7 @@ function collectUser() {
 }
 
 // ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
 //  SCORING ENGINE
 // ═══════════════════════════════════════════════════
 function rankSchemes(user) {
@@ -319,6 +320,7 @@ function rankSchemes(user) {
     let eligible = true;
     const reasons = [];
     const blocks  = [];
+    const warnings = [];
 
     const tR = getText();
 
@@ -393,24 +395,39 @@ function rankSchemes(user) {
       else { eligible = false; blocks.push(tR.blockDisabilityReq || "Requires disability certificate"); }
     }
 
+    // ── NEW: Special Eligibility (blocks if present and user doesn't have it)
+    if (scheme.specialEligibility) {
+      warnings.push(scheme.specialEligibility);
+    }
+
+    // ── NEW: Age Limit (blocks if user exceeds)
+    if (scheme.ageLimit && user.age && user.age > scheme.ageLimit) {
+      eligible = false;
+      blocks.push(`Age limit: ${scheme.ageLimit} years`);
+    } else if (scheme.ageLimit) {
+      warnings.push(`Age limit: ${scheme.ageLimit} years`);
+    }
+
+    // ── NEW: Institutes (warning, not block — user must self-verify)
+    if (scheme.institutes && scheme.institutes.length > 0) {
+      warnings.push(`Only at select institutes (e.g., ${scheme.institutes.slice(0, 3).join(', ')}${scheme.institutes.length > 3 ? '...' : ''})`);
+    }
+
+    // ── NEW: Note (always shown as warning)
+    if (scheme.note) {
+      warnings.push(scheme.note);
+    }
+
     const pct = Math.round(Math.min(score, 100));
     const tier = eligible && pct >= 80 ? "high"
                : eligible && pct >= 55 ? "medium"
                : "low";
 
-    return { scheme, score: pct, tier, eligible, reasons, blocks };
+    return { scheme, score: pct, tier, eligible, reasons, blocks, warnings };
   })
   .filter(r => r.score >= 20)
   .sort((a, b) => b.score - a.score);
 }
-
-// ═══════════════════════════════════════════════════
-//  RENDER DASHBOARD
-// ═══════════════════════════════════════════════════
-function renderDashboard() {
-  const { user, ranked } = appState;
-  const t = getText();
-  const eligibleCount = ranked.filter(r => r.eligible).length;
 
   // ── Greeting
   const isReturn = !!getUrlParam("name");
