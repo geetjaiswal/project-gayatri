@@ -537,17 +537,39 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-function auntySpeak(btn, text) {
+function auntySpeak(btn) {
+  // Stop any current speech
   if (window.speechSynthesis.speaking) {
     window.speechSynthesis.cancel();
-    return;
+    // If clicked again while speaking, just stop
+    if (btn.dataset.speaking === 'true') {
+      btn.dataset.speaking = 'false';
+      return;
+    }
   }
-  var utterance = new SpeechSynthesisUtterance("Testing scholarship name");
+
+  // Find the scholarship card and its name
+  var card = btn.closest('.scheme-card');
+  if (!card) return;
+  var nameEl = card.querySelector('.card-name');
+  if (!nameEl) return;
+
+  // Get the clean text (excluding the speaker button text)
+  var text = nameEl.childNodes[0]?.textContent?.trim();
+  if (!text) return;
+
+  var utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'en-IN';
   utterance.rate = 0.85;
-  window.speechSynthesis.speak(utterance);
 
+  btn.dataset.speaking = 'true';
+  utterance.onend = function() { btn.dataset.speaking = 'false'; };
+  utterance.onerror = function() { btn.dataset.speaking = 'false'; };
+
+  window.speechSynthesis.speak(utterance);
 }
+
+  
 </script>
 </body>
 </html>
