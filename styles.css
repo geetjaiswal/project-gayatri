@@ -1154,3 +1154,12 @@ html, body {
   color: #6B4C8B;
   border: 1px solid #D4C4E8;
 }
+#field-state,
+#field-level {
+  -webkit-overflow-scrolling: touch;
+}
+
+#field-state option,
+#field-level option {
+  padding: 8px 12px;
+}
