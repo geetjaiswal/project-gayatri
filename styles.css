@@ -1093,3 +1093,13 @@ body {
   color: #8B6F4C;
   margin-top: 10px;
 }
+.aunty-speaker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #E8D5C4;
+  background: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 6px;
+}
