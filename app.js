@@ -619,6 +619,17 @@ function buildCard(result, index) {
   if (scheme.gender !== "any") tags.push(`<span class="tag tag-blue">${capitalise(scheme.gender)} only</span>`);
 
   return `
+const tags = [];
+  if (!scheme.states.includes("all")) tags.push(`<span class="tag tag-blue">${esc(scheme.states.join(", "))}</span>`);
+  tags.push(`<span class="tag tag-green">${esc(scheme.categories.join(" / "))}</span>`);
+  if (scheme.minorityOnly) tags.push(`<span class="tag tag-amber">Minority</span>`);
+  if (scheme.requiresDisability) tags.push(`<span class="tag tag-amber">Disability cert.</span>`);
+  if (scheme.gender !== "any") tags.push(`<span class="tag tag-blue">${capitalise(scheme.gender)} only</span>`);
+  if (scheme.abroad) tags.push(`<span class="tag tag-purple">🌍 Overseas</span>`);
+  if (scheme.stipendMonthly) tags.push(`<span class="tag tag-blue">Monthly stipend</span>`);
+  if (scheme.specialEligibility) tags.push(`<span class="tag tag-amber">⚠️ Special criteria</span>`);
+
+  return `
   <article class="scheme-card ${tier} fade-up" style="animation-delay:${index * 0.04}s" role="article">
     <div class="card-top">
   <h3 class="card-name">${esc(scheme.name)}</h3>
@@ -628,6 +639,10 @@ function buildCard(result, index) {
     <div class="match-label">Match</div>
   </div>
 </div>
+    ${scheme.specialEligibility ? `<p class="card-special">📋 ${esc(scheme.specialEligibility)}</p>` : ''}
+    ${warnings && warnings.length ? `<div class="card-warnings">${warnings.map(w => `<span class="card-warning-item">⚠️ ${esc(w)}</span>`).join('')}</div>` : ''}
+    ${scheme.note ? `<p class="card-note">📝 ${esc(scheme.note)}</p>` : ''}
+    <div class="card-tags">${tags.join("")}</div>
 
     <div class="card-amount">
       ₹${scheme.amountMin.toLocaleString("en-IN")}–${scheme.amountMax.toLocaleString("en-IN")}
