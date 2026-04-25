@@ -1116,3 +1116,40 @@ body {
 html, body {
   overflow-y: auto !important;
 }
+.card-special {
+  font-size: 13px;
+  color: #8B6F4C;
+  margin: 4px 0 6px;
+  font-style: italic;
+}
+
+.card-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+
+.card-warning-item {
+  font-size: 12px;
+  background: #FFF8F0;
+  border: 1px solid #E8D5C4;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: #8B6F4C;
+}
+
+.card-note {
+  font-size: 12px;
+  color: #C25A3C;
+  margin: 4px 0 6px;
+  background: #FFF5F0;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.tag-purple {
+  background: #F0E6F6;
+  color: #6B4C8B;
+  border: 1px solid #D4C4E8;
+}
