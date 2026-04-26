@@ -1192,3 +1192,7 @@ select, select option {
   color: #2E241E !important;
   background-color: #FFFFFF !important;
 }
+#field-state, #field-level {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+}
