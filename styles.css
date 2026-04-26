@@ -234,7 +234,7 @@ body {
   color: var(--text-primary);
   transition: border-color .15s, box-shadow .15s;
   width: 100%;
-  -webkit-appearance: none; appearance: none;
+  
 }
 .field input::placeholder { color: var(--text-muted); }
 .field input:focus,
