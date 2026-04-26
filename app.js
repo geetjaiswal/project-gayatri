@@ -593,7 +593,7 @@ function renderSection(key, items, emptyMsg) {
 }
 
 function buildCard(result, index) {
-  const { scheme, score, tier, eligible, reasons, blocks } = result;
+ const { scheme, score, tier, eligible, reasons, blocks, warnings } = result;
   const { saved } = appState;
   const isSaved = saved.has(scheme.id);
   const days = getDaysUntil(scheme.deadline);
