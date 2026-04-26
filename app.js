@@ -1205,28 +1205,11 @@ function auntySpeak(btn, text) {
   utterance.rate = 0.85;
   window.speechSynthesis.speak(utterance);
 }
-// ── Fix dropdown scroll for State & Education Level ──
-(function() {
-  function makeScrollable(selectId) {
-    var select = document.getElementById(selectId);
-    if (!select) return;
-    select.addEventListener('focus', function() {
-      // Show as scrollable list box
-      select.size = select.options.length > 10 ? 10 : select.options.length;
-    });
-    select.addEventListener('change', function() {
-      // Collapse back to normal dropdown
-      select.size = 1;
-      select.blur();
-    });
-    select.addEventListener('blur', function() {
-      // Ensure it collapses even if clicked outside
-      setTimeout(function() { select.size = 1; }, 200);
-    });
-  }
-  makeScrollable('field-state');
-  makeScrollable('field-level');
-})();
+
+
+
+
+
 document.addEventListener('DOMContentLoaded', function() {
   if (typeof populateStateSelect === 'function') populateStateSelect();
   if (typeof populateLevelSelect === 'function') populateLevelSelect();
