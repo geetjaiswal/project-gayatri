@@ -277,7 +277,7 @@ function runEvaluation() {
     appState.user = collectUser();
     appState.ranked = rankSchemes(appState.user);
     saveToUrl();
-    renderDashboard();
+   renderDashboard(appState.user, appState.ranked);
     showScreen("dashboard");
     btn.disabled = false;
     btnText.textContent = "Find My Scholarships →";
