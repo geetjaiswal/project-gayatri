@@ -432,7 +432,7 @@ function rankSchemes(user) {
   .filter(r => r.score >= 20)
   .sort((a, b) => b.score - a.score);
 }
-
+function renderDashboard(user, ranked) {
   // ── Greeting
   const isReturn = !!getUrlParam("name");
   const tG = getText();
