@@ -151,39 +151,34 @@
   </div>
 </div>
 
-          <!-- Row 5: Minority + Income -->
-          <div class="form-row">
-            <div class="field" id="field-wrap-minority">
-              <label for="field-minority" id="label-minority">Minority Community
-                <span class="tooltip-wrap" tabindex="0" aria-label="Minority community explanation">
-                  <span class="tooltip-icon">?</span>
-                  <span class="tooltip-box">Government-notified minorities: Muslim, Christian, Sikh, Buddhist, Jain, Parsi. Some scholarships are reserved specifically for these communities.</span>
-                </span>
-              </label>
-              <select id="field-minority">
-                <option value="none">None</option>
-                <option value="Muslim">Muslim</option>
-                <option value="Christian">Christian</option>
-                <option value="Sikh">Sikh</option>
-                <option value="Buddhist">Buddhist</option>
-                <option value="Jain">Jain</option>
-                <option value="Parsi">Parsi</option>
-              </select>
-            </div>
-            <div class="field" id="field-wrap-income">
-              <label for="field-income" id="label-income">Annual Household Income
-                <span class="tooltip-wrap" tabindex="0" aria-label="Income explanation">
-                  <span class="tooltip-icon">?</span>
-                  <span class="tooltip-box">Total income of all earning family members in one year. Include salary, farming income, business income etc. You need an income certificate from a government officer.</span>
-                </span>
-              </label>
-              <div class="input-unit-wrap">
-                <span class="input-prefix">₹</span>
-                <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
-              </div>
-              <p class="field-hint">Enter total yearly family income</p>
-            </div>
-          </div>
+          <!-- Row 5: first gen + Income -->
+        <!-- Row: First Generation + Income -->
+<div class="form-row">
+  <div class="field" id="field-wrap-firstgen">
+    <label for="field-firstgen" id="label-firstgen">First-Generation College Student?</label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="firstgen" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="firstgen" value="yes" /> Yes — I'm the first in my family to attend college
+      </label>
+    </div>
+  </div>
+  <div class="field" id="field-wrap-income">
+    <label for="field-income" id="label-income">Annual Household Income
+      <span class="tooltip-wrap" tabindex="0" aria-label="Income explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Total income of all earning family members in one year. Include salary, farming income, business income etc. You need an income certificate from a government officer.</span>
+      </span>
+    </label>
+    <div class="input-unit-wrap">
+      <span class="input-prefix">₹</span>
+      <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
+    </div>
+    <p class="field-hint">Enter total yearly family income</p>
+  </div>
+</div>
 
           <!-- Row 6: Disability -->
           <div class="form-row form-row-single">
