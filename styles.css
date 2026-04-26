@@ -1196,3 +1196,11 @@ select, select option {
   appearance: auto !important;
   -webkit-appearance: auto !important;
 }
+/* Restore native dropdowns */
+select {
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
+  overflow-y: auto !important;
+  color: #2E241E !important;
+  background: #fff !important;
+}
