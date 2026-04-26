@@ -498,7 +498,7 @@ function rankSchemes(user) {
   renderAllSections();
   renderEstimator(user, ranked);
   renderGuide(ranked);
-}
+
 
 function renderProfileSummary(user, lvlLabel) {
   const tP = getText();
