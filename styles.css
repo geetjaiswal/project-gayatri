@@ -1188,3 +1188,7 @@ select:focus {
     font-size: 16px !important; /* prevents iOS zoom */
   }
 }
+select, select option {
+  color: #2E241E !important;
+  background-color: #FFFFFF !important;
+}
