@@ -1207,4 +1207,4 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof populateStateSelect === 'function') populateStateSelect();
   if (typeof populateLevelSelect === 'function') populateLevelSelect();
 });
-
+}
