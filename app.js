@@ -749,7 +749,7 @@ function setupDashboardEvents() {
     showScreen("quiz");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
+}
   document.getElementById("filterSelect")?.addEventListener("change", e => {
     appState.filter = e.target.value;
     renderAllSections();
