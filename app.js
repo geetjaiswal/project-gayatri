@@ -436,6 +436,7 @@ function rankSchemes(user) {
   // ── Greeting
   const isReturn = !!getUrlParam("name");
   const tG = getText();
+  const eligibleCount = ranked.filter(r => r.eligible).length;
   const schWord = eligibleCount === 1
     ? (tG.greetingScholarship || "scholarship")
     : (tG.greetingScholarships || "scholarships");
