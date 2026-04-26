@@ -1239,7 +1239,7 @@ export const schemes = [
     }
   },
 
-];
+
   id: "nsp-pms-obc-ebc-dnt",
     name: "Pre-Matric Scholarship for OBC, EBC and DNT Students",
     source: "https://scholarships.gov.in/",
