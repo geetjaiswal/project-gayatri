@@ -1208,3 +1208,10 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof populateLevelSelect === 'function') populateLevelSelect();
 });
 }
+
+function setupDashboardEvents() {
+  document.getElementById("editQuizBtn")?.addEventListener("click", () => {
+    showScreen("quiz");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
