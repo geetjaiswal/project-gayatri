@@ -615,15 +615,7 @@ function buildCard(result, index) {
       ).join("")
     : "";
 
-  const tags = [];
-  if (!scheme.states.includes("all")) tags.push(`<span class="tag tag-blue">${esc(scheme.states.join(", "))}</span>`);
-  tags.push(`<span class="tag tag-green">${esc(scheme.categories.join(" / "))}</span>`);
-  if (scheme.minorityOnly) tags.push(`<span class="tag tag-amber">Minority</span>`);
-  if (scheme.requiresDisability) tags.push(`<span class="tag tag-amber">Disability cert.</span>`);
-  if (scheme.gender !== "any") tags.push(`<span class="tag tag-blue">${capitalise(scheme.gender)} only</span>`);
-
-  return `
-const tags = [];
+   const tags = [];
   if (!scheme.states.includes("all")) tags.push(`<span class="tag tag-blue">${esc(scheme.states.join(", "))}</span>`);
   tags.push(`<span class="tag tag-green">${esc(scheme.categories.join(" / "))}</span>`);
   if (scheme.minorityOnly) tags.push(`<span class="tag tag-amber">Minority</span>`);
