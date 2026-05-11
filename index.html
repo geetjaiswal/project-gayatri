@@ -301,6 +301,32 @@
             <h2 class="section-heading" id="heading-closing"></h2>
             <div class="cards-grid" id="cards-closing"></div>
           </section>
+          <!-- ══ COST ESTIMATOR CARD ══ -->
+<!-- ══ COST ESTIMATOR CARD ══ -->
+<section class="results-section estimator-section" id="section-estimator" style="display:none;">
+  <div class="estimator-card" id="estimatorCard">
+    <div class="estimator-card-header">
+      <span class="estimator-icon">💰</span>
+      <h2 class="section-heading" style="margin:0;">Can You Afford College?</h2>
+    </div>
+    <p class="estimator-desc">See your estimated costs and how much scholarships can cover.</p>
+    
+    <div class="estimator-snapshot" id="estimatorSnapshot">
+      <div class="snapshot-row">
+        <span class="snapshot-label">Top scholarship:</span>
+        <span class="snapshot-value" id="snapTop">₹0</span>
+      </div>
+      <div class="snapshot-row">
+        <span class="snapshot-label">Combined (eligible):</span>
+        <span class="snapshot-value" id="snapCombined">₹0/year</span>
+      </div>
+    </div>
+    
+    <button class="btn-estimator" id="openEstimatorBtn" onclick="openEstimator()">
+      Open Full Calculator →
+    </button>
+  </div>
+</section>
 
           <!-- All results -->
           <section class="results-section" id="section-all">
@@ -686,7 +712,63 @@ function auntySpeak(btn) {
 
   window.speechSynthesis.speak(utterance);
 }
-
+<!-- ══ COST ESTIMATOR MODAL ══ -->
+<div class="modal-backdrop" id="estimatorModal" hidden>
+  <div class="modal-box estimator-modal-box">
+    <button class="modal-close" onclick="closeEstimator()">&times;</button>
+    
+    <h2 class="modal-title">💰 College Cost Calculator</h2>
+    <p class="modal-subtitle">Adjust the details to see your estimated costs.</p>
+    
+    <div class="estimator-inputs">
+      <div class="estimator-field">
+        <label>Where will you study?</label>
+        <select id="estCollegeState" class="filter-select" onchange="updateEstimator()"></select>
+      </div>
+      
+      <div class="estimator-field">
+        <label>College type</label>
+        <div class="estimator-options" id="estCollegeType">
+          <button class="est-option active" data-type="govt" onclick="selectCollegeType('govt', this)">🏛️ Government</button>
+          <button class="est-option" data-type="aided" onclick="selectCollegeType('aided', this)">🏫 Aided</button>
+          <button class="est-option" data-type="private" onclick="selectCollegeType('private', this)">🏢 Private</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="estimator-table-wrap">
+      <table class="estimator-table">
+        <thead>
+          <tr><th>Cost Item</th><th>Estimated Range</th></tr>
+        </thead>
+        <tbody id="estimatorTableBody"></tbody>
+        <tfoot>
+          <tr class="total-row"><td>Total Annual Cost</td><td id="estTotal">—</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    
+    <div class="estimator-scholarships" id="estimatorScholarships">
+      <h3>🎓 Your Scholarships</h3>
+      <div id="estScholarshipList"></div>
+      <div class="est-combined">
+        <span>Combined coverage:</span>
+        <strong id="estCombined">₹0</strong>
+      </div>
+    </div>
+    
+    <div class="estimator-gap" id="estimatorGap">
+      <h3>📋 Remaining Gap</h3>
+      <div class="gap-amount" id="estGapAmount">—</div>
+      <div class="gap-monthly" id="estGapMonthly"></div>
+      <div class="gap-message" id="estGapMessage"></div>
+    </div>
+    
+    <button class="btn-nsp-go" onclick="closeEstimator()" style="width:100%;margin-top:16px;">
+      Back to Results
+    </button>
+  </div>
+</div>
   
 </script>
 </body>
