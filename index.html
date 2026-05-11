@@ -681,15 +681,8 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-function auntySpeak(btn) {
-  // Stop any current speech
-  if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-    // If clicked again while speaking, just stop
-    if (btn.dataset.speaking === 'true') {
-      btn.dataset.speaking = 'false';
-      return;
-    }
+
+
   }
 
   // Find the scholarship card and its name
