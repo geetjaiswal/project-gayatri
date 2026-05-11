@@ -680,6 +680,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+function auntySpeak(btn) {
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    return;
+  }
 
   // Find the scholarship card and its name
   var card = btn.closest('.scheme-card');
