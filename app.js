@@ -54,6 +54,14 @@ const LEVEL_OPTIONS = [
   { value: "class11",  label: "Class 11" },
   { value: "class12",  label: "Class 12" },
   { value: "12thpass", label: "12th Pass (applying for college)" },
+  { value: 'ug', label: 'Undergraduate (UG)' },
+  { value: 'pg', label: 'Postgraduate (PG)' },
+  { value: 'vocational', label: 'Vocational Course' },
+  { value: 'diploma', label: 'Diploma / Polytechnic' },
+  { value: 'iti', label: 'ITI' },
+
+];
+
 ];
 
 // Which scheme.level values each UI level maps to
@@ -290,6 +298,11 @@ function collectUser() {
   const disability = document.querySelector('input[name="disability"]:checked')?.value === "yes";
   const age = parseInt(document.getElementById('field-age')?.value) || 0;
   const abroad = document.querySelector('input[name="abroad"]:checked')?.value === "yes";
+  const firstgen = document.querySelector('input[name="firstgen"]:checked')?.value === "yes";
+const singlegirl = document.querySelector('input[name="singlegirl"]:checked')?.value === "yes";
+const orphan = document.querySelector('input[name="orphan"]:checked')?.value === "yes";
+const parentocc = document.getElementById('field-parentocc')?.value || "none";
+const sports = document.getElementById('field-sports')?.value || "none";
   const minority = g("field-minority");
 
   return {
@@ -297,6 +310,11 @@ function collectUser() {
 
     name:       g("field-name").trim() || "Student",
     state:      g("field-state"),
+    firstgen: firstgen,
+singlegirl: singlegirl,
+orphan: orphan,
+parentocc: parentocc,
+sports: sports,
     stateCode:  STATE_CODE_MAP[g("field-state")] || "Other",
     level:      g("field-level"),
     schemeLevel: LEVEL_SCHEME_MAP[g("field-level")] || "school",
@@ -398,7 +416,50 @@ function rankSchemes(user) {
       if (user.disability) { score += 5; reasons.push(tR.reasonDisabilityOk || "Disability certificate criteria met"); }
       else { eligible = false; blocks.push(tR.blockDisabilityReq || "Requires disability certificate"); }
     }
+// ── Single Girl Child
+if (scheme.singleGirlChild) {
+  if (user.gender === "female" && user.singlegirl) { 
+    score += 5; 
+    reasons.push("Single girl child criteria met");
+  } else if (scheme.singleGirlChild && user.gender === "female" && !user.singlegirl) {
+    eligible = false;
+    blocks.push("Only for single girl children");
+  }
+}
 
+// ── First Generation
+if (scheme.firstGeneration) {
+  if (user.firstgen) { score += 5; reasons.push("First generation criteria met"); }
+  else { eligible = false; blocks.push("Only for first-generation college students"); }
+}
+
+// ── Orphan / Single Parent
+if (scheme.orphan) {
+  if (user.orphan) { score += 5; reasons.push("Orphan/single parent criteria met"); }
+  else { eligible = false; blocks.push("Only for orphans or single-parent children"); }
+}
+
+// ── Parent Occupation
+if (scheme.parentOccupation && scheme.parentOccupation.length > 0) {
+  if (scheme.parentOccupation.includes(user.parentocc)) {
+    score += 5;
+    reasons.push("Parent occupation criteria met");
+  } else {
+    eligible = false;
+    blocks.push("Only for children of specific workers");
+  }
+}
+
+// ── Sports / NCC
+if (scheme.sportsQuota && scheme.sportsQuota.length > 0) {
+  if (scheme.sportsQuota.includes(user.sports)) {
+    score += 5;
+    reasons.push("Sports/NCC criteria met");
+  } else {
+    eligible = false;
+    blocks.push("Only for NCC cadets or sportspersons");
+  }
+}
     // ── NEW: Special Eligibility (blocks if present and user doesn't have it)
     if (scheme.specialEligibility) {
       warnings.push(scheme.specialEligibility);
