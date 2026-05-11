@@ -372,55 +372,71 @@
     </div>
   </div>
 </main>
- <!-- ══ SCREEN: FAQ ══ -->
+<!-- ══ SCREEN: FAQ ══ -->
 <main id="screen-faq" class="screen" aria-label="Frequently Asked Questions" hidden>
   <div class="folder-container">
     <button class="btn-back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
     <h2 class="folder-heading">❓ Help & FAQ</h2>
+    <p class="folder-sub">Common questions about using this app.</p>
     
     <div class="faq-list">
       
       <div class="faq-item">
         <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-          Is this really free?
+          😟 I closed the app by mistake. Is my progress lost?
           <span class="faq-arrow">▼</span>
         </button>
         <div class="faq-answer">
-          Yes. Completely free. No fees. No ads. No hidden charges. No data selling. Free forever.
+          No. Your quiz answers, saved scholarships, and documents stay on your phone. Closing the app or browser tab won't delete anything. Just reopen and continue where you left off. The only way data is lost is if you clear your browser storage or uninstall the app.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-          Do I need Aadhaar?
+          📊 What does the match percentage on each card mean?
           <span class="faq-arrow">▼</span>
         </button>
         <div class="faq-answer">
-          Most scholarships require Aadhaar for eKYC. If you don't have one, some schemes accept other ID proof. Check the documents list on each scholarship card to be sure.
+          The percentage shows how well a scholarship fits your profile. Higher percentage = more of your details (state, category, income, marks) match the scheme's requirements. 80%+ means you're a strong match. Below 50% means some criteria don't match, but you might still be eligible. Read the green checkmarks below each card to see exactly what matches.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-          How do I apply for a scholarship?
+          ✏️ Can I edit my answers after seeing results?
           <span class="faq-arrow">▼</span>
         </button>
         <div class="faq-answer">
-          On any scholarship card, tap "How to Apply." We'll show you step-by-step instructions for the NSP portal. Then tap "Go to NSP Portal" to apply directly on the official website.
+          Yes. On the dashboard, tap the "✏️ Edit answers" button in the sidebar. Change any field — your state, marks, income, anything. Results will update instantly. You can do this as many times as you want. No limit.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-          What documents do I need?
+          🔍 The app shows no results. What should I check?
           <span class="faq-arrow">▼</span>
         </button>
         <div class="faq-answer">
-          Usually you need: Aadhaar Card, Caste Certificate (if SC/ST/OBC), Income Certificate, Previous Marksheet, Bank Passbook, and a passport-size photo. Each scholarship lists exact documents — check before applying.
+          Don't worry. Try these:<br><br>
+          • Check if your income is entered correctly (yearly, not monthly).<br>
+          • Make sure your state is selected — some schemes are state-specific.<br>
+          • Try changing your category from General to SC/ST/OBC if applicable.<br>
+          • If you're a school student, check your marks percentage.<br>
+          • Still no results? Try editing your answers with slightly different values — some schemes have strict cutoffs.
         </div>
       </div>
 
       <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          📱 I got a new phone. Will I lose my saved documents?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Yes. Saved documents are stored on your device, not in the cloud. If you get a new phone, they won't transfer automatically. We recommend keeping the original documents safe separately. Take photos again on your new phone and save them in My Folder. Cloud backup is a feature we're working on for the future.
+        </div>
+      </div>
+
+        <div class="faq-item">
         <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
           The NSP website isn't working. What now?
           <span class="faq-arrow">▼</span>
@@ -433,12 +449,12 @@
     </div>
 
     <div class="faq-helpline">
-      <p>Still stuck? We're here.</p>
+      <p>Still need help?</p>
       <a href="tel:0120-6619540" class="btn-nsp-go">📞 Call NSP Helpline</a>
       <p class="faq-helpline-num">0120-6619540</p>
     </div>
   </div>
-</main>   
+</main>
 
     <!-- ══ NSP APPLICATION GUIDE MODAL ══ -->
     <div id="nspModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="nspModalTitle">
