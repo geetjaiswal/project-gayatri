@@ -1279,3 +1279,219 @@ select {
   color: #8B6F4C;
   margin-top: 6px;
 }
+/* ── COST ESTIMATOR CARD ── */
+.estimator-card {
+  background: #FFFFFF;
+  border: 1px solid #E8D5C4;
+  border-radius: 16px;
+  padding: 20px 18px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.estimator-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.estimator-icon {
+  font-size: 24px;
+}
+
+.estimator-desc {
+  font-size: 14px;
+  color: #8B6F4C;
+  margin: 0 0 16px;
+}
+
+.estimator-snapshot {
+  background: #FFF8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.snapshot-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.snapshot-label {
+  color: #8B6F4C;
+}
+
+.snapshot-value {
+  font-weight: 700;
+  color: #2E241E;
+}
+
+.btn-estimator {
+  width: 100%;
+  padding: 12px;
+  background: #B85C38;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── ESTIMATOR MODAL ── */
+.estimator-modal-box {
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.estimator-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.estimator-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2E241E;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.estimator-options {
+  display: flex;
+  gap: 6px;
+}
+
+.est-option {
+  flex: 1;
+  padding: 10px 6px;
+  border: 2px solid #E8D5C4;
+  border-radius: 10px;
+  background: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8B6F4C;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.est-option.active {
+  border-color: #B85C38;
+  background: #FFF5F0;
+  color: #B85C38;
+}
+
+.estimator-table-wrap {
+  background: #FFF8F0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.estimator-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.estimator-table th,
+.estimator-table td {
+  padding: 8px 6px;
+  font-size: 14px;
+  text-align: left;
+  border-bottom: 1px solid #E8D5C4;
+}
+
+.estimator-table th {
+  color: #8B6F4C;
+  font-weight: 600;
+}
+
+.estimator-table td:last-child,
+.estimator-table th:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: #2E241E;
+}
+
+.total-row td {
+  font-weight: 800;
+  font-size: 15px;
+  color: #B85C38;
+  border-bottom: none;
+  padding-top: 10px;
+}
+
+.estimator-scholarships {
+  background: #F0F7F0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.estimator-scholarships h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #2E241E;
+}
+
+.est-scholarship-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  color: #4A4A4A;
+}
+
+.est-combined {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #C8E0C8;
+  font-size: 14px;
+}
+
+.est-combined strong {
+  color: #2E7D32;
+  font-size: 16px;
+}
+
+.estimator-gap {
+  background: #FFF5F0;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.estimator-gap h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #2E241E;
+}
+
+.gap-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: #C25A3C;
+}
+
+.gap-monthly {
+  font-size: 13px;
+  color: #8B6F4C;
+  margin-top: 4px;
+}
+
+.gap-message {
+  font-size: 14px;
+  color: #2E241E;
+  margin-top: 8px;
+  font-weight: 600;
+}
