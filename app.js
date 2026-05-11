@@ -1317,4 +1317,6 @@ function showEstimatorIfEligible() {
 
 // Call this inside renderDashboard after the user is available
 // Add: showEstimatorIfEligible();
-
+window.openEstimator = openEstimator;
+window.closeEstimator = closeEstimator;
+window.selectCollegeType = selectCollegeType;
