@@ -1320,3 +1320,6 @@ function showEstimatorIfEligible() {
 window.openEstimator = openEstimator;
 window.closeEstimator = closeEstimator;
 window.selectCollegeType = selectCollegeType;
+window.openEstimator = function() {
+  openEstimator();
+};
