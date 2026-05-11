@@ -497,6 +497,7 @@ function renderDashboard(user, ranked) {
   });
 
   renderAllSections();
+  showEstimatorIfEligible();
   renderEstimator(user, ranked);
   renderGuide(ranked);
 
@@ -1215,3 +1216,104 @@ function setupDashboardEvents() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+// ══ COST ESTIMATOR ══
+
+const COST_TABLE = {
+  govt:  { tuition: [8000,15000],  hostel: [15000,25000], books: [3000,6000],  living: [20000,30000] },
+  aided: { tuition: [20000,45000], hostel: [20000,35000], books: [4000,8000],  living: [24000,36000] },
+  private: { tuition: [50000,150000], hostel: [30000,60000], books: [5000,10000], living: [30000,48000] }
+};
+
+let estimatorCollegeType = 'govt';
+
+function openEstimator() {
+  const sel = document.getElementById('estCollegeState');
+  sel.innerHTML = STATES_UTS.map(s => `<option value="${s}" ${s === appState.user.state ? 'selected' : ''}>${s}</option>`).join('');
+  selectCollegeType('govt', document.querySelector('.est-option[data-type="govt"]'));
+  document.getElementById('estimatorModal').hidden = false;
+  updateEstimator();
+}
+
+function closeEstimator() {
+  document.getElementById('estimatorModal').hidden = true;
+}
+
+function selectCollegeType(type, btn) {
+  estimatorCollegeType = type;
+  document.querySelectorAll('.est-option').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateEstimator();
+}
+
+function updateEstimator() {
+  const costs = COST_TABLE[estimatorCollegeType];
+  const collegeState = document.getElementById('estCollegeState').value;
+  const homeState = appState.user.state;
+  const needsHostel = collegeState !== homeState;
+  
+  const tbody = document.getElementById('estimatorTableBody');
+  const items = [
+    ['Tuition', costs.tuition],
+    ['Hostel', needsHostel ? costs.hostel : [0,0]],
+    ['Books', costs.books],
+    ['Food & Living', costs.living]
+  ];
+  
+  tbody.innerHTML = items.map(([label, range]) => `
+    <tr>
+      <td>${label} ${label === 'Hostel' && !needsHostel ? '(staying at home)' : ''}</td>
+      <td>${range[1] === 0 ? '₹0' : `₹${range[0].toLocaleString('en-IN')}–${range[1].toLocaleString('en-IN')}`}</td>
+    </tr>
+  `).join('');
+  
+  const totalMin = items.reduce((s, [,r]) => s + r[0], 0);
+  const totalMax = items.reduce((s, [,r]) => s + r[1], 0);
+  document.getElementById('estTotal').textContent = `₹${totalMin.toLocaleString('en-IN')}–${totalMax.toLocaleString('en-IN')}`;
+  
+  // Scholarship offset
+  const eligible = appState.ranked.filter(r => r.eligible);
+  const topScholarship = eligible.length ? Math.max(...eligible.map(r => r.scheme.amountMax)) : 0;
+  const combinedMax = eligible.reduce((s, r) => s + r.scheme.amountMax, 0);
+  
+  document.getElementById('estScholarshipList').innerHTML = eligible.slice(0, 4).map(r => `
+    <div class="est-scholarship-row">
+      <span>${r.scheme.name.substring(0, 35)}...</span>
+      <strong>₹${r.scheme.amountMax.toLocaleString('en-IN')}</strong>
+    </div>
+  `).join('') || '<p style="font-size:13px;color:#8B6F4C;">No eligible scholarships yet.</p>';
+  
+  document.getElementById('estCombined').textContent = `₹${combinedMax.toLocaleString('en-IN')}/year`;
+  
+  const gapMin = Math.max(0, totalMin - combinedMax);
+  const gapMax = Math.max(0, totalMax - combinedMax);
+  
+  document.getElementById('estGapAmount').textContent = gapMin === 0 && gapMax === 0 
+    ? '🎉 Fully Covered!' 
+    : `₹${gapMin.toLocaleString('en-IN')}–${gapMax.toLocaleString('en-IN')}`;
+  
+  document.getElementById('estGapMonthly').textContent = gapMax === 0 
+    ? '' 
+    : `≈ ₹${Math.round(gapMin/12).toLocaleString('en-IN')}–${Math.round(gapMax/12).toLocaleString('en-IN')}/month`;
+  
+  let message = '';
+  if (gapMax === 0) message = '🎉 Your scholarships can fully cover your estimated costs!';
+  else if (gapMin < 30000) message = '💡 The gap is small. Part-time work or family support can cover this.';
+  else if (gapMin < 80000) message = '📋 Apply to multiple scholarships to close this gap. Every bit helps.';
+  else message = '💪 Don\'t lose hope. Govt college + multiple scholarships can bring this down significantly.';
+  
+  document.getElementById('estGapMessage').textContent = message;
+  
+  // Update snapshot on dashboard
+  document.getElementById('snapTop').textContent = `₹${topScholarship.toLocaleString('en-IN')}`;
+  document.getElementById('snapCombined').textContent = `₹${combinedMax.toLocaleString('en-IN')}/year`;
+}
+
+// Show estimator only for Class 9+
+function showEstimatorIfEligible() {
+  const eligibleLevels = ['class9', 'class10', 'class11', 'class12', 'ug', 'pg', 'phd'];
+  const show = eligibleLevels.includes(appState.user.level);
+  document.getElementById('section-estimator').style.display = show ? 'block' : 'none';
+}
+
+// Call this inside renderDashboard after the user is available
+// Add: showEstimatorIfEligible();
