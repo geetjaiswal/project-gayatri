@@ -255,6 +255,9 @@
             <button class="btn-edit-quiz" id="myFolderBtn" onclick="showScreen('folder')" style="margin-top:8px;background:var(--saffron-lt);color:var(--amber);border-color:var(--saffron-mid)">
               📁 My Folder
             </button>
+            <button class="btn-edit-quiz" id="faqBtn" onclick="showScreen('faq')" style="margin-top:8px;background:var(--saffron-lt);color:var(--amber);border-color:var(--saffron-mid)">
+  ❓ Help & FAQ
+</button>
           </div>
           <div class="social-proof-bar" id="socialProof">
             🎓 2.4 lakh students applied. You've got this.
@@ -369,7 +372,73 @@
     </div>
   </div>
 </main>
+ <!-- ══ SCREEN: FAQ ══ -->
+<main id="screen-faq" class="screen" aria-label="Frequently Asked Questions" hidden>
+  <div class="folder-container">
+    <button class="btn-back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+    <h2 class="folder-heading">❓ Help & FAQ</h2>
     
+    <div class="faq-list">
+      
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          Is this really free?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Yes. Completely free. No fees. No ads. No hidden charges. No data selling. Free forever.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          Do I need Aadhaar?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Most scholarships require Aadhaar for eKYC. If you don't have one, some schemes accept other ID proof. Check the documents list on each scholarship card to be sure.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          How do I apply for a scholarship?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          On any scholarship card, tap "How to Apply." We'll show you step-by-step instructions for the NSP portal. Then tap "Go to NSP Portal" to apply directly on the official website.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          What documents do I need?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Usually you need: Aadhaar Card, Caste Certificate (if SC/ST/OBC), Income Certificate, Previous Marksheet, Bank Passbook, and a passport-size photo. Each scholarship lists exact documents — check before applying.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+          The NSP website isn't working. What now?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Government portals sometimes go down, especially near deadlines. Try again in a few hours or early morning. If urgent, call the NSP helpline directly.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="faq-helpline">
+      <p>Still stuck? We're here.</p>
+      <a href="tel:0120-6619540" class="btn-nsp-go">📞 Call NSP Helpline</a>
+      <p class="faq-helpline-num">0120-6619540</p>
+    </div>
+  </div>
+</main>   
 
     <!-- ══ NSP APPLICATION GUIDE MODAL ══ -->
     <div id="nspModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="nspModalTitle">
