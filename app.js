@@ -1317,3 +1317,25 @@ function showEstimatorIfEligible() {
 
 // Call this inside renderDashboard after the user is available
 // Add: showEstimatorIfEligible();
+function auntySpeak(btn) {
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if (btn.dataset.speaking === 'true') {
+      btn.dataset.speaking = 'false';
+      return;
+    }
+  }
+  var card = btn.closest('.scheme-card');
+  if (!card) return;
+  var nameEl = card.querySelector('.card-name');
+  if (!nameEl) return;
+  var text = nameEl.childNodes[0]?.textContent?.trim();
+  if (!text) return;
+  var utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-IN';
+  utterance.rate = 0.85;
+  btn.dataset.speaking = 'true';
+  utterance.onend = function() { btn.dataset.speaking = 'false'; };
+  utterance.onerror = function() { btn.dataset.speaking = 'false'; };
+  window.speechSynthesis.speak(utterance);
+}
