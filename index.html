@@ -151,20 +151,97 @@
   </div>
 </div>
 
-          <!-- Row 5: first gen + Income -->
-        <!-- Row: First Generation + Income -->
+          
+     
+<!-- Row: Family Background -->
 <div class="form-row">
   <div class="field" id="field-wrap-firstgen">
-    <label for="field-firstgen" id="label-firstgen">First-Generation College Student?</label>
+    <label for="field-firstgen" id="label-firstgen">First Generation College Student?</label>
     <div class="radio-group">
       <label class="radio-option">
         <input type="radio" name="firstgen" value="no" checked /> No
       </label>
       <label class="radio-option">
-        <input type="radio" name="firstgen" value="yes" /> Yes, I'm the first in my family to attend college
+        <input type="radio" name="firstgen" value="yes" /> Yes
       </label>
     </div>
   </div>
+  <div class="field" id="field-wrap-singlegirl">
+    <label for="field-singlegirl" id="label-singlegirl">Single Girl Child?
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">You are the only daughter of your parents, with no brothers. Some scholarships are specifically for single girl children.</span>
+      </span>
+    </label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="singlegirl" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="singlegirl" value="yes" /> Yes
+      </label>
+    </div>
+  </div>
+  <div class="field" id="field-wrap-orphan">
+    <label for="field-orphan" id="label-orphan">Orphan / Single Parent?
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">You have lost one or both parents. Several central and state scholarships give preference to orphans and single-parent children.</span>
+      </span>
+    </label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="orphan" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="orphan" value="yes" /> Yes
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Row: Parent Occupation + Sports -->
+<div class="form-row">
+  <div class="field" id="field-wrap-parentocc">
+    <label for="field-parentocc" id="label-parentocc">Parent's Occupation
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Some scholarships are only for children of specific workers — like railway, defense, mine workers, or government employees. Select 'None' if none apply.</span>
+      </span>
+    </label>
+    <select id="field-parentocc">
+      <option value="none">None / Not Applicable</option>
+      <option value="rpf">RPF / Railway Employee</option>
+      <option value="defense">Defense / Army / Navy / Air Force</option>
+      <option value="mine">Mine Worker</option>
+      <option value="labor">Beedi / Construction / Sanitation Worker</option>
+      <option value="govt-central">Central Government Employee</option>
+      <option value="govt-state">State Government Employee</option>
+      <option value="teacher">Teacher / Faculty</option>
+      <option value="police">Police</option>
+      <option value="farmer">Farmer / Agricultural Worker</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-sports">
+    <label for="field-sports" id="label-sports">Sports / NCC / Scouts
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Select if you are an NCC cadet, Scout/Guide, or have played sports at district/state/national level. Sports quota scholarships exist.</span>
+      </span>
+    </label>
+    <select id="field-sports">
+      <option value="none">None</option>
+      <option value="ncc">NCC Cadet</option>
+      <option value="scout">Scout / Guide</option>
+      <option value="district">District Level Sportsperson</option>
+      <option value="state">State Level Sportsperson</option>
+      <option value="national">National Level Sportsperson</option>
+    </select>
+  </div>
+</div>
+        
+     <!-- Row: income -->  
   <div class="field" id="field-wrap-income">
     <label for="field-income" id="label-income">Annual Household Income
       <span class="tooltip-wrap" tabindex="0" aria-label="Income explanation">
