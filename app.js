@@ -1402,12 +1402,7 @@ let currentStep = 1;
 let totalVisibleSteps = 22;
 
 function updateWizard() {
-  var allSteps = document.querySelectorAll('.wizard-step');
-var visibleCount = 0;
-for (var i = 0; i < allSteps.length; i++) {
-  if (allSteps[i].style.display !== 'none') visibleCount++;
-}
-totalVisibleSteps = visibleCount;
+
   document.querySelectorAll('.wizard-step').forEach(function(s) { s.classList.remove('active'); });
   var active = document.querySelector('.wizard-step[data-step="' + currentStep + '"]');
   if (active) active.classList.add('active');
@@ -1424,13 +1419,27 @@ totalVisibleSteps = visibleCount;
   if (stepIndicator) {
     stepIndicator.innerHTML = 'Step ' + currentStep + ' of <span id="totalSteps">' + totalVisibleSteps + '</span>';
   }
+ 
+  updateConditionalSteps();
+  
+  // Recount visible steps after conditionals
+  var allSteps = document.querySelectorAll('.wizard-step');
+  var visibleCount = 0;
+  for (var i = 0; i < allSteps.length; i++) {
+    if (allSteps[i].style.display !== 'none') visibleCount++;
+  }
+  totalVisibleSteps = visibleCount;
+  
+  // Update buttons based on new count
   if (wizardBack) wizardBack.style.display = currentStep === 1 ? 'none' : 'block';
   if (wizardNext) wizardNext.style.display = currentStep === totalVisibleSteps ? 'none' : 'block';
   if (wizardSubmit) wizardSubmit.style.display = currentStep === totalVisibleSteps ? 'block' : 'none';
   
-  updateConditionalSteps();
+  // Update step indicator
+  if (stepIndicator) {
+    stepIndicator.innerHTML = 'Step ' + currentStep + ' of ' + totalVisibleSteps;
+  }
 }
- 
 
 function nextStep() {
   currentStep++;
