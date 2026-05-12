@@ -408,7 +408,16 @@ function rankSchemes(user) {
       eligible = false;
       blocks.push(`${tR.blockGenderOnly || "This scheme is for"} ${scheme.gender} ${tR.blockGenderStudents || "students only"}`);
     }
-
+// ── Transgender
+if (scheme.transgenderOnly) {
+  if (user.gender === "transgender") { 
+    score += 5; 
+    reasons.push("Transgender criteria met"); 
+  } else { 
+    eligible = false; 
+    blocks.push("Only for transgender students"); 
+  }
+}
     // ── Minority (5pts)
     if (scheme.minorityOnly) {
       if (user.minority) { score += 5; reasons.push(tR.reasonMinorityOk || "Minority community criteria met"); }
