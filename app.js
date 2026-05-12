@@ -135,12 +135,13 @@ function populateLevelSelect() {
 //  MARKS HINTS (conditional UX, no hiding)
 // ═══════════════════════════════════════════════════
 function updateMarksHints() {
-  const lvl = document.getElementById("field-level").value;
+ const lvl = document.getElementById("field-level")?.value || "";
   const h10 = document.getElementById("hint-marks10");
   const h12 = document.getElementById("hint-marks12");
   const inp10 = document.getElementById("field-marks10");
   const inp12 = document.getElementById("field-marks12");
-
+  if (!h10 && !h12) return;
+  
   // Disable marks entry for class 1–9 — they don't have board exam marks yet
   const noMarksLevels = ["class1","class2","class3","class4","class5","class6","class7","class8","class9"];
   const lockMarks = noMarksLevels.includes(lvl);
@@ -1458,11 +1459,10 @@ function updateConditionalSteps() {
 }
 
 // Initialize
-document.getElementById('field-level')?.addEventListener('change', updateWizard);
-document.querySelectorAll('input[name="gender"]').forEach(r => r.addEventListener('change', updateWizard));
-updateWizard();
-window.nextStep = nextStep;
-window.prevStep = prevStep;
-window.updateWizard = updateWizard;
-document.getElementById('wizardBack')?.addEventListener('click', prevStep);
-document.getElementById('wizardNext')?.addEventListener('click', nextStep);
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('wizardBack')?.addEventListener('click', prevStep);
+  document.getElementById('wizardNext')?.addEventListener('click', nextStep);
+  document.getElementById('field-level')?.addEventListener('change', updateWizard);
+  document.querySelectorAll('input[name="gender"]').forEach(function(r) { r.addEventListener('change', updateWizard); });
+  updateWizard();
+});
