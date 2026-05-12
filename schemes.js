@@ -797,7 +797,7 @@ export const schemes = [
     docs: ["Aadhaar","Class 12 Marksheet (minimum 80%)","Income Certificate","College Admission Proof","Bank Passbook","Bonafide Certificate"],
     steps: ["Confirm you scored at least 80% or are in the top 20 percentile of your Class 12 board.","Register on NSP and complete OTR with Aadhaar eKYC.","Select 'Scholarship for College and University Students' under Ministry of Education.","Fill in your Class 12 board result, college admission and income details.","Upload marksheet, income certificate and college bonafide certificate.","Submit and track via NSP."],
     translations: { hi: { name: "कॉलेज और विश्वविद्यालय स्तर के मेधावी छात्रों के लिए छात्रवृत्ति", docs: ["आधार","12वीं की मार्कशीट (न्यूनतम 80%)","आय प्रमाण पत्र","कॉलेज प्रवेश प्रमाण","बैंक पासबुक","बोनाफाइड प्रमाण पत्र"], steps: ["पुष्टि करें कि आपने 12वीं में कम से कम 80% या अपने बोर्ड के शीर्ष 20 प्रतिशत में स्कोर किया है।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","शिक्षा मंत्रालय के तहत 'कॉलेज और विश्वविद्यालय छात्रों के लिए छात्रवृत्ति' चुनें।","12वीं बोर्ड परिणाम, कॉलेज प्रवेश और आय विवरण भरें।","मार्कशीट, आय प्रमाण पत्र और कॉलेज बोनाफाइड प्रमाण पत्र अपलोड करें।","जमा करें और एनएसपी पर ट्रैक करें।"] } }
-  }
+  },
 // ============================================================
 // 30 NEW VERIFIED SCHOLARSHIP SCHEMES
 // Ready to paste into your existing schemes.js array
