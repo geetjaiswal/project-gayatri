@@ -197,7 +197,7 @@ export const schemes = [
     source: "https://scholarships.gov.in/",
     amountMin: 45000, amountMax: 54000, deadline: "31 Oct",
     level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"],
-    states: ["AR","AS","MN","ML","MZ","NL","SK","TR"],
+    states: ["Arunachal Pradesh","Assam","Manipur","Meghalaya","Mizoram","Nagaland","Sikkim","Tripura"],
     maxIncome: 450000, minMarks: 60, gender: "any",
     minorityOnly: false, requiresDisability: false, ageLimit: null,
     specialEligibility: "Only for students domiciled in North Eastern states (Arunachal, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura).",
