@@ -1463,3 +1463,6 @@ function updateConditionalSteps() {
 document.getElementById('field-level')?.addEventListener('change', updateWizard);
 document.querySelectorAll('input[name="gender"]').forEach(r => r.addEventListener('change', updateWizard));
 updateWizard();
+window.nextStep = nextStep;
+window.prevStep = prevStep;
+window.updateWizard = updateWizard;
