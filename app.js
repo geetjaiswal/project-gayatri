@@ -1415,9 +1415,7 @@ function updateWizard() {
   
   updateConditionalSteps();
 }
-  // Conditional steps
-  updateConditionalSteps();
-}
+ 
 
 function nextStep() {
   if (currentStep < totalVisibleSteps) {
