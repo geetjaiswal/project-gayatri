@@ -1466,3 +1466,5 @@ updateWizard();
 window.nextStep = nextStep;
 window.prevStep = prevStep;
 window.updateWizard = updateWizard;
+document.getElementById('wizardBack')?.addEventListener('click', prevStep);
+document.getElementById('wizardNext')?.addEventListener('click', nextStep);
