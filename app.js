@@ -1393,20 +1393,28 @@ let currentStep = 1;
 let totalVisibleSteps = 22;
 
 function updateWizard() {
-  document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
-  const active = document.querySelector(`.wizard-step[data-step="${currentStep}"]`);
+  document.querySelectorAll('.wizard-step').forEach(function(s) { s.classList.remove('active'); });
+  var active = document.querySelector('.wizard-step[data-step="' + currentStep + '"]');
   if (active) active.classList.add('active');
   
-  // Progress bar
-  const pct = Math.round((currentStep / totalVisibleSteps) * 100);
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('stepIndicator').innerHTML = `Step ${currentStep} of <span id="totalSteps">${totalVisibleSteps}</span>`;
+  var progressBar = document.getElementById('progressBar');
+  var stepIndicator = document.getElementById('stepIndicator');
+  var wizardBack = document.getElementById('wizardBack');
+  var wizardNext = document.getElementById('wizardNext');
+  var wizardSubmit = document.getElementById('wizardSubmit');
   
-  // Buttons
-  document.getElementById('wizardBack').style.display = currentStep === 1 ? 'none' : 'block';
-  document.getElementById('wizardNext').style.display = currentStep === totalVisibleSteps ? 'none' : 'block';
-  document.getElementById('wizardSubmit').style.display = currentStep === totalVisibleSteps ? 'block' : 'none';
+  if (progressBar) {
+    progressBar.style.width = Math.round((currentStep / totalVisibleSteps) * 100) + '%';
+  }
+  if (stepIndicator) {
+    stepIndicator.innerHTML = 'Step ' + currentStep + ' of <span id="totalSteps">' + totalVisibleSteps + '</span>';
+  }
+  if (wizardBack) wizardBack.style.display = currentStep === 1 ? 'none' : 'block';
+  if (wizardNext) wizardNext.style.display = currentStep === totalVisibleSteps ? 'none' : 'block';
+  if (wizardSubmit) wizardSubmit.style.display = currentStep === totalVisibleSteps ? 'block' : 'none';
   
+  updateConditionalSteps();
+}
   // Conditional steps
   updateConditionalSteps();
 }
