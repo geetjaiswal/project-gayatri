@@ -307,7 +307,7 @@ const sports = document.getElementById('field-sports')?.value || "none";
 const course = document.getElementById('field-course')?.value || '';
 const year = document.getElementById('field-year')?.value || '';
 const degreemarks = parseFloat(document.getElementById('field-degreemarks')?.value) || 0;
-const transgender = document.querySelector('input[name="transgender"]:checked')?.value === "yes";
+const transgender= (document.querySelector('input[name="gender"]:checked')?.value === "transgender"),
 
   return {
 
@@ -1446,34 +1446,41 @@ function prevStep() {
 }
 
 function updateConditionalSteps() {
-  const level = document.getElementById('field-level')?.value;
-  const gender = document.querySelector('input[name="gender"]:checked')?.value;
+  var level = document.getElementById('field-level')?.value || '';
+  var gender = document.querySelector('input[name="gender"]:checked')?.value || '';
   
-  // Board - only for school levels
-  const showBoard = ['class1','class2','class3','class4','class5','class6','class7','class8','class9','class10','class11','class12'].includes(level);
-  document.getElementById('step-board').style.display = showBoard ? '' : 'none';
+  // Helper to show/hide a step
+  function toggle(stepId, show) {
+    var el = document.getElementById(stepId);
+    if (el) el.style.display = show ? '' : 'none';
+  }
   
-  // Class 11-12 Stream
-  const showStream11 = ['class11','class12'].includes(level);
-  document.getElementById('step-stream11').style.display = showStream11 ? '' : 'none';
+  // Board — only for school
+  var showBoard = ['class1','class2','class3','class4','class5','class6','class7','class8','class9','class10','class11','class12'].includes(level);
+  toggle('step-board', showBoard);
   
-  // College Course
-  const showCourse = ['diploma','iti','vocational','ug','pg','mphil','phd'].includes(level);
-  document.getElementById('step-course').style.display = showCourse ? '' : 'none';
+  // Stream 11-12 — only for class 11-12
+  var showStream = ['class11','class12'].includes(level);
+  toggle('step-stream11', showStream);
   
-  // Year of Study
-  document.getElementById('step-year').style.display = showCourse ? '' : 'none';
+  // Course + Year — UG and above
+  var showCourse = ['diploma','iti','vocational','ug','pg','mphil','phd'].includes(level);
+  toggle('step-course', showCourse);
+  toggle('step-year', showCourse);
   
-  // Class 12 Marks
-  const showMarks12 = ['class11','class12','diploma','iti','vocational','ug','pg','mphil','phd','postdoc'].includes(level);
-  document.getElementById('step-marks12').style.display = showMarks12 ? '' : 'none';
+  // Class 12 marks — class 11 and above
+  var show12 = ['class11','class12','diploma','iti','vocational','ug','pg','mphil','phd','postdoc'].includes(level);
+  toggle('step-marks12', show12);
   
-  // Degree Marks
-  const showDegreeMarks = ['pg','mphil','phd','postdoc'].includes(level);
-  document.getElementById('step-degreemarks').style.display = showDegreeMarks ? '' : 'none';
+  // Degree marks — PG and above
+  var showDegree = ['pg','mphil','phd','postdoc'].includes(level);
+  toggle('step-degreemarks', showDegree);
   
-  // Single Girl Child
-  document.getElementById('step-singlegirl').style.display = gender === 'female' ? '' : 'none';
+  // Single girl child — female only
+  toggle('step-singlegirl', gender === 'female');
+  // Class 10 marks — show for class 10 and above
+var show10 = ['class10','class11','class12','diploma','iti','vocational','ug','pg','mphil','phd','postdoc'].includes(level);
+toggle('step-marks10', show10);
 }
 
 // Initialize
