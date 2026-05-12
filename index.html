@@ -27,250 +27,282 @@
       </div>
     </header>
 
-  <!-- ══ WIZARD QUIZ ══ -->
-<section class="quiz-card" aria-label="Eligibility Quiz">
-  <div class="quiz-progress-wrap">
-    <div class="quiz-progress-bar" id="progressBar" style="width:0%"></div>
+    <!-- ══ SCREEN: QUIZ ══ -->
+    <main id="screen-quiz" class="screen active">
+      <div class="hero">
+        <div class="hero-badge">🇮🇳 Free · Trusted · Multilingual</div>
+        <h1 id="heroHeading" class="hero-heading">Find scholarships <em>you</em> actually qualify for</h1>
+        <p id="heroSub" class="hero-sub">Answer 8 quick questions. We match you with central & state schemes instantly.</p>
+        <div class="hero-stats">
+          <span class="stat"><strong>25+</strong> Schemes</span>
+          <span class="stat-sep">·</span>
+          <span class="stat"><strong>36</strong> States & UTs</span>
+          <span class="stat-sep">·</span>
+          <span class="stat"><strong>8</strong> Languages</span>
+        </div>
+      </div>
+
+      <section class="quiz-card" aria-label="Eligibility Quiz">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+
+        <form id="quizForm" class="quiz-form" novalidate>
+
+          <!-- Row 1: Name + State -->
+          <div class="form-row">
+            <div class="field" id="field-wrap-name">
+              <label for="field-name" id="label-name">Your Name</label>
+              <input id="field-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="given-name" />
+            </div>
+            <div class="field" id="field-wrap-state">
+              <label for="field-state" id="label-state">State / Union Territory</label>
+              <select id="field-state"></select>
+            </div>
+          </div>
+
+          <!-- Row 2: Education Level + Board -->
+          <div class="form-row">
+            <div class="field" id="field-wrap-level">
+              <label for="field-level" id="label-level">Education Level</label>
+              <select id="field-level"></select>
+            </div>
+            <div class="field" id="field-wrap-board">
+              <label for="field-board" id="label-board">Education Board</label>
+              <select id="field-board">
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE</option>
+                <option value="State Board" selected>State Board</option>
+                <option value="NIOS">NIOS</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 3: Marks -->
+          <div class="form-row">
+            <div class="field" id="field-wrap-marks10">
+              <label for="field-marks10" id="label-marks10">Class 10 Percentage</label>
+              <div class="input-unit-wrap">
+                <input id="field-marks10" type="number" min="0" max="100" placeholder="e.g. 78" inputmode="decimal" />
+                <span class="input-unit">%</span>
+              </div>
+              <p class="field-hint" id="hint-marks10"></p>
+            </div>
+            <div class="field" id="field-wrap-marks12">
+              <label for="field-marks12" id="label-marks12">Class 12 Percentage</label>
+              <div class="input-unit-wrap">
+                <input id="field-marks12" type="number" min="0" max="100" placeholder="e.g. 82" inputmode="decimal" />
+                <span class="input-unit">%</span>
+              </div>
+              <p class="field-hint" id="hint-marks12"></p>
+            </div>
+          </div>
+
+      <!-- Row 4: Category + Age -->
+<div class="form-row">
+  <div class="field" id="field-wrap-category">
+    <label for="field-category" id="label-category">Social Category
+      <span class="tooltip-wrap" tabindex="0" aria-label="Social category explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">OBC (Other Backward Class), SC (Scheduled Caste), ST (Scheduled Tribe), EWS (Economically Weaker Section). Choose based on your government-issued certificate.</span>
+      </span>
+    </label>
+    <select id="field-category">
+      <option value="GEN">General</option>
+      <option value="OBC">OBC</option>
+      <option value="SC">SC</option>
+      <option value="ST">ST</option>
+      <option value="EWS">EWS</option>
+    </select>
   </div>
-  <div class="wizard-step-indicator" id="stepIndicator">Step 1 of <span id="totalSteps">20</span></div>
+  <div class="field" id="field-wrap-age">
+    <label for="field-age" id="label-age">Your Age</label>
+    <input id="field-age" type="number" min="10" max="60" placeholder="e.g. 18" inputmode="numeric" />
+  </div>
+</div>
 
-  <form id="quizForm" class="quiz-form" novalidate>
-    
-    <!-- STEP 1: Name -->
-    <div class="wizard-step active" data-step="1">
-      <h3 class="wizard-question">What's your name?</h3>
-      <input id="field-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="given-name" />
+<!-- Row 5: Gender + Minority -->
+<div class="form-row">
+  <div class="field" id="field-wrap-gender">
+    <label for="field-gender" id="label-gender">Gender</label>
+    <select id="field-gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other / Prefer not to say</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-minority">
+    <label for="field-minority" id="label-minority">Minority Community
+      <span class="tooltip-wrap" tabindex="0" aria-label="Minority community explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Government-notified minorities: Muslim, Christian, Sikh, Buddhist, Jain, Parsi. Some scholarships are reserved specifically for these communities.</span>
+      </span>
+    </label>
+    <select id="field-minority">
+      <option value="none">None</option>
+      <option value="Muslim">Muslim</option>
+      <option value="Christian">Christian</option>
+      <option value="Sikh">Sikh</option>
+      <option value="Buddhist">Buddhist</option>
+      <option value="Jain">Jain</option>
+      <option value="Parsi">Parsi</option>
+    </select>
+  </div>
+</div>
+
+          
+     
+<!-- Row: Family Background -->
+<div class="form-row">
+  <div class="field" id="field-wrap-firstgen">
+    <label for="field-firstgen" id="label-firstgen">First Generation College Student?</label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="firstgen" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="firstgen" value="yes" /> Yes
+      </label>
     </div>
-
-    <!-- STEP 2: State -->
-    <div class="wizard-step" data-step="2">
-      <h3 class="wizard-question">Which state are you from?</h3>
-      <select id="field-state"></select>
+  </div>
+  <div class="field" id="field-wrap-singlegirl">
+    <label for="field-singlegirl" id="label-singlegirl">Single Girl Child?
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">You are the only daughter of your parents, with no brothers. Some scholarships are specifically for single girl children.</span>
+      </span>
+    </label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="singlegirl" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="singlegirl" value="yes" /> Yes
+      </label>
     </div>
-
-    <!-- STEP 3: Age -->
-    <div class="wizard-step" data-step="3">
-      <h3 class="wizard-question">How old are you?</h3>
-      <input id="field-age" type="number" min="10" max="60" placeholder="e.g. 18" inputmode="numeric" />
+  </div>
+  <div class="field" id="field-wrap-orphan">
+    <label for="field-orphan" id="label-orphan">Orphan / Single Parent?
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">You have lost one or both parents. Several central and state scholarships give preference to orphans and single-parent children.</span>
+      </span>
+    </label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="orphan" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="orphan" value="yes" /> Yes
+      </label>
     </div>
+  </div>
+</div>
 
-    <!-- STEP 4: Education Level -->
-    <div class="wizard-step" data-step="4">
-      <h3 class="wizard-question">What's your education level?</h3>
-      <select id="field-level"></select>
+<!-- Row: Parent Occupation + Sports -->
+<div class="form-row">
+  <div class="field" id="field-wrap-parentocc">
+    <label for="field-parentocc" id="label-parentocc">Parent's Occupation
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Some scholarships are only for children of specific workers — like railway, defense, mine workers, or government employees. Select 'None' if none apply.</span>
+      </span>
+    </label>
+    <select id="field-parentocc">
+      <option value="none">None / Not Applicable</option>
+      <option value="rpf">RPF / Railway Employee</option>
+      <option value="defense">Defense / Army / Navy / Air Force</option>
+      <option value="mine">Mine Worker</option>
+      <option value="labor">Beedi / Construction / Sanitation Worker</option>
+      <option value="govt-central">Central Government Employee</option>
+      <option value="govt-state">State Government Employee</option>
+      <option value="teacher">Teacher / Faculty</option>
+      <option value="police">Police</option>
+      <option value="farmer">Farmer / Agricultural Worker</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-sports">
+    <label for="field-sports" id="label-sports">Sports / NCC / Scouts
+      <span class="tooltip-wrap" tabindex="0">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Select if you are an NCC cadet, Scout/Guide, or have played sports at district/state/national level. Sports quota scholarships exist.</span>
+      </span>
+    </label>
+    <select id="field-sports">
+      <option value="none">None</option>
+      <option value="ncc">NCC Cadet</option>
+      <option value="scout">Scout / Guide</option>
+      <option value="district">District Level Sportsperson</option>
+      <option value="state">State Level Sportsperson</option>
+      <option value="national">National Level Sportsperson</option>
+    </select>
+  </div>
+</div>
+        
+     <!-- Row: income -->  
+  <div class="field" id="field-wrap-income">
+    <label for="field-income" id="label-income">Annual Household Income
+      <span class="tooltip-wrap" tabindex="0" aria-label="Income explanation">
+        <span class="tooltip-icon">?</span>
+        <span class="tooltip-box">Total income of all earning family members in one year. Include salary, farming income, business income etc. You need an income certificate from a government officer.</span>
+      </span>
+    </label>
+    <div class="input-unit-wrap">
+      <span class="input-prefix">₹</span>
+      <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
     </div>
+    <p class="field-hint">Enter total yearly family income</p>
+  </div>
+</div>
 
-    <!-- STEP 5: Board -->
-    <div class="wizard-step" data-step="5" id="step-board">
-      <h3 class="wizard-question">Which board?</h3>
-      <select id="field-board">
-        <option value="CBSE">CBSE</option>
-        <option value="ICSE">ICSE</option>
-        <option value="State Board" selected>State Board</option>
-        <option value="NIOS">NIOS</option>
-        <option value="Other">Other</option>
-      </select>
+          <!-- Row 6: Disability -->
+          <div class="form-row form-row-single">
+            <div class="field" id="field-wrap-disability">
+              <label for="field-disability" id="label-disability">Do you have a disability certificate?
+                <span class="tooltip-wrap" tabindex="0" aria-label="Disability certificate explanation">
+                  <span class="tooltip-icon">?</span>
+                  <span class="tooltip-box">A certificate issued by a government medical authority confirming 40% or more disability. Required for disability-specific scholarships like AICTE Saksham.</span>
+                </span>
+              </label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="disability" value="no" checked /> No
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="disability" value="yes" /> Yes, I have a valid disability certificate
+                </label>
+              </div>
+            </div>
+          </div>
+<!-- Row: Studying Abroad -->
+<div class="form-row form-row-single">
+  <div class="field" id="field-wrap-abroad">
+    <label for="field-abroad" id="label-abroad">Are you planning to study abroad?</label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="abroad" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="abroad" value="yes" /> Yes
+      </label>
     </div>
+  </div>
+</div>
+          <div class="quiz-actions">
+            <button type="submit" id="findBtn" class="btn-find">
+              <span id="findBtnText">Find My Scholarships →</span>
+            </button>
+          </div>
 
-    <!-- STEP 6: Stream (Class 11-12) -->
-    <div class="wizard-step" data-step="6" id="step-stream11">
-      <h3 class="wizard-question">Your stream in Class 11-12?</h3>
-      <select id="field-stream11">
-        <option value="">Select stream...</option>
-        <option value="science">Science (PCM/PCB)</option>
-        <option value="commerce">Commerce</option>
-        <option value="arts">Arts / Humanities</option>
-        <option value="vocational">Vocational</option>
-      </select>
-    </div>
+        </form>
+      </section>
 
-    <!-- STEP 7: Course (College) -->
-    <div class="wizard-step" data-step="7" id="step-course">
-      <h3 class="wizard-question">What course are you pursuing?</h3>
-      <select id="field-course">
-        <option value="">Select course...</option>
-        <option value="engineering">Engineering / Technology</option>
-        <option value="medical">Medical / Dental / Nursing</option>
-        <option value="law">Law</option>
-        <option value="management">Management (BBA/MBA)</option>
-        <option value="arts">Arts / Humanities</option>
-        <option value="science">Science</option>
-        <option value="commerce">Commerce</option>
-        <option value="agriculture">Agriculture</option>
-        <option value="education">Education (B.Ed/M.Ed)</option>
-        <option value="pharmacy">Pharmacy</option>
-        <option value="hotel">Hotel Management</option>
-        <option value="masscomm">Mass Communication</option>
-        <option value="architecture">Architecture</option>
-        <option value="design">Design / Fine Arts</option>
-        <option value="vocational">Vocational / ITI</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-
-    <!-- STEP 8: Year of Study -->
-    <div class="wizard-step" data-step="8" id="step-year">
-      <h3 class="wizard-question">Which year are you in?</h3>
-      <select id="field-year">
-        <option value="">Select year...</option>
-        <option value="1">1st Year</option>
-        <option value="2">2nd Year</option>
-        <option value="3">3rd Year</option>
-        <option value="4">4th Year</option>
-        <option value="5">Final Year</option>
-      </select>
-    </div>
-
-    <!-- STEP 9: Class 10 Marks -->
-    <div class="wizard-step" data-step="9">
-      <h3 class="wizard-question">Your Class 10 percentage?</h3>
-      <div class="input-unit-wrap">
-        <input id="field-marks10" type="number" min="0" max="100" placeholder="e.g. 78" inputmode="decimal" />
-        <span class="input-unit">%</span>
-      </div>
-    </div>
-
-    <!-- STEP 10: Class 12 Marks -->
-    <div class="wizard-step" data-step="10" id="step-marks12">
-      <h3 class="wizard-question">Your Class 12 percentage?</h3>
-      <div class="input-unit-wrap">
-        <input id="field-marks12" type="number" min="0" max="100" placeholder="e.g. 82" inputmode="decimal" />
-        <span class="input-unit">%</span>
-      </div>
-    </div>
-
-    <!-- STEP 11: Degree Marks -->
-    <div class="wizard-step" data-step="11" id="step-degreemarks">
-      <h3 class="wizard-question">Your previous degree percentage?</h3>
-      <div class="input-unit-wrap">
-        <input id="field-degreemarks" type="number" min="0" max="100" placeholder="e.g. 72" inputmode="decimal" />
-        <span class="input-unit">%</span>
-      </div>
-    </div>
-
-    <!-- STEP 12: Category -->
-    <div class="wizard-step" data-step="12">
-      <h3 class="wizard-question">What's your social category?</h3>
-      <select id="field-category">
-        <option value="GEN">General</option>
-        <option value="OBC">OBC</option>
-        <option value="SC">SC</option>
-        <option value="ST">ST</option>
-        <option value="EWS">EWS</option>
-      </select>
-    </div>
-
-    <!-- STEP 13: Minority -->
-    <div class="wizard-step" data-step="13">
-      <h3 class="wizard-question">Are you from a minority community?</h3>
-      <select id="field-minority">
-        <option value="none">None</option>
-        <option value="Muslim">Muslim</option>
-        <option value="Christian">Christian</option>
-        <option value="Sikh">Sikh</option>
-        <option value="Buddhist">Buddhist</option>
-        <option value="Jain">Jain</option>
-        <option value="Parsi">Parsi</option>
-      </select>
-    </div>
-
-    <!-- STEP 14: Gender -->
-    <div class="wizard-step" data-step="14">
-      <h3 class="wizard-question">What's your gender?</h3>
-      <div class="radio-group wizard-radio-group">
-        <label class="radio-option"><input type="radio" name="gender" value="male" checked /> Male</label>
-        <label class="radio-option"><input type="radio" name="gender" value="female" /> Female</label>
-        <label class="radio-option"><input type="radio" name="gender" value="transgender" /> Other</label>
-      </div>
-    </div>
-
-  
-
-    <!-- STEP 16: Single Girl Child -->
-    <div class="wizard-step" data-step="16" id="step-singlegirl">
-      <h3 class="wizard-question">Are you the only girl child?</h3>
-      <div class="radio-group wizard-radio-group">
-        <label class="radio-option"><input type="radio" name="singlegirl" value="no" checked /> No</label>
-        <label class="radio-option"><input type="radio" name="singlegirl" value="yes" /> Yes</label>
-      </div>
-    </div>
-
-    <!-- STEP 17: Income -->
-    <div class="wizard-step" data-step="17">
-      <h3 class="wizard-question">Annual household income?</h3>
-      <div class="input-unit-wrap">
-        <span class="input-prefix">₹</span>
-        <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
-      </div>
-    </div>
-
-    <!-- STEP 18: First Generation -->
-    <div class="wizard-step" data-step="18">
-      <h3 class="wizard-question">First in family to attend college?</h3>
-      <div class="radio-group wizard-radio-group">
-        <label class="radio-option"><input type="radio" name="firstgen" value="no" checked /> No</label>
-        <label class="radio-option"><input type="radio" name="firstgen" value="yes" /> Yes</label>
-      </div>
-    </div>
-
-    <!-- STEP 19: Orphan -->
-    <div class="wizard-step" data-step="19">
-      <h3 class="wizard-question">Orphan or single parent?</h3>
-      <div class="radio-group wizard-radio-group">
-        <label class="radio-option"><input type="radio" name="orphan" value="no" checked /> No</label>
-        <label class="radio-option"><input type="radio" name="orphan" value="yes" /> Yes</label>
-      </div>
-    </div>
-
-    <!-- STEP 20: Parent Occupation -->
-    <div class="wizard-step" data-step="20">
-      <h3 class="wizard-question">Parent's occupation?</h3>
-      <select id="field-parentocc">
-        <option value="none">None / Not Applicable</option>
-        <option value="rpf">RPF / Railway</option>
-        <option value="defense">Defense / Army / Navy / Air Force</option>
-        <option value="mine">Mine Worker</option>
-        <option value="labor">Beedi / Construction / Sanitation</option>
-        <option value="govt-central">Central Govt Employee</option>
-        <option value="govt-state">State Govt Employee</option>
-        <option value="teacher">Teacher / Faculty</option>
-        <option value="police">Police</option>
-        <option value="farmer">Farmer / Agricultural</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-
-    <!-- STEP 21: Disability -->
-    <div class="wizard-step" data-step="21">
-      <h3 class="wizard-question">Do you have a disability certificate?</h3>
-      <div class="radio-group wizard-radio-group">
-        <label class="radio-option"><input type="radio" name="disability" value="no" checked /> No</label>
-        <label class="radio-option"><input type="radio" name="disability" value="yes" /> Yes</label>
-      </div>
-    </div>
-
-    <!-- STEP 22: Sports / NCC -->
-    <div class="wizard-step" data-step="22">
-      <h3 class="wizard-question">Sports or NCC background?</h3>
-      <select id="field-sports">
-        <option value="none">None</option>
-        <option value="ncc">NCC Cadet</option>
-        <option value="scout">Scout / Guide</option>
-        <option value="district">District Level Sportsperson</option>
-        <option value="state">State Level Sportsperson</option>
-        <option value="national">National Level Sportsperson</option>
-      </select>
-    </div>
-
-    <!-- NAVIGATION -->
-    <div class="wizard-nav">
-     <button type="button" class="btn-wizard btn-wizard-back" id="wizardBack">← Back</button>
-<button type="button" class="btn-wizard btn-wizard-next" id="wizardNext">Next →</button>
-    </div>
-
-  </form>
-</section>
-    
+      <p class="quiz-trust">
+        🔒 Your data stays on your device. We don't store anything.
+      </p>
+    </main>
 
     <!-- ══ SCREEN: DASHBOARD ══ -->
     <main id="screen-dashboard" class="screen" aria-label="Your scholarship results" hidden>
