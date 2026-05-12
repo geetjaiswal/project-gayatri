@@ -302,11 +302,11 @@ const orphan = document.querySelector('input[name="orphan"]:checked')?.value ===
 const parentocc = document.getElementById('field-parentocc')?.value || "none";
 const sports = document.getElementById('field-sports')?.value || "none";
   const minority = g("field-minority");
-  stream11: document.getElementById('field-stream11')?.value || '',
-course: document.getElementById('field-course')?.value || '',
-year: document.getElementById('field-year')?.value || '',
-degreemarks: parseFloat(document.getElementById('field-degreemarks')?.value) || 0,
-transgender: document.querySelector('input[name="transgender"]:checked')?.value === "yes",
+ const stream11 = document.getElementById('field-stream11')?.value || '';
+const course = document.getElementById('field-course')?.value || '';
+const year = document.getElementById('field-year')?.value || '';
+const degreemarks = parseFloat(document.getElementById('field-degreemarks')?.value) || 0;
+const transgender = document.querySelector('input[name="transgender"]:checked')?.value === "yes";
 
   return {
 
