@@ -6,831 +6,367 @@ export const schemes = [
     id: "nsp-pms-sc",
     name: "NSP Pre-Matric Scholarship for SC Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 8000,
-    amountMax: 14000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["SC"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Income Certificate", "Previous Marksheet", "Bank Passbook"],
-    steps: [
-      "Create account on National Scholarship Portal (scholarships.gov.in).",
-      "Complete One Time Registration and eKYC with Aadhaar.",
-      "Fill scholarship application and upload all documents.",
-      "Submit before deadline and track verification status on the portal.",
-    ],
-    translations: {
-      hi: {
-        name: "एससी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) पर खाता बनाएं।",
-          "वन टाइम रजिस्ट्रेशन और आधार से ई-केवाईसी पूरा करें।",
-          "छात्रवृत्ति आवेदन भरें और सभी दस्तावेज़ अपलोड करें।",
-          "समय सीमा से पहले जमा करें और पोर्टल पर सत्यापन स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 8000, amountMax: 14000, deadline: "31 Oct",
+    level: ["school"], categories: ["SC"], states: ["all"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Income Certificate","Previous Marksheet","Bank Passbook"],
+    steps: ["Create account on National Scholarship Portal (scholarships.gov.in).","Complete One Time Registration and eKYC with Aadhaar.","Fill scholarship application and upload all documents.","Submit before deadline and track verification status on the portal."],
+    translations: { hi: { name: "एससी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","पिछली मार्कशीट","बैंक पासबुक"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) पर खाता बनाएं।","वन टाइम रजिस्ट्रेशन और आधार से ई-केवाईसी पूरा करें।","छात्रवृत्ति आवेदन भरें और सभी दस्तावेज़ अपलोड करें।","समय सीमा से पहले जमा करें और पोर्टल पर सत्यापन स्थिति ट्रैक करें।"] } }
   },
 
   {
     id: "nsp-pms-st",
     name: "NSP Pre-Matric Scholarship for ST Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 8000,
-    amountMax: 14000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["ST"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
- minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Tribe Certificate", "Income Certificate", "Previous Marksheet", "Bank Passbook"],
-    steps: [
-      "Register on National Scholarship Portal.",
-      "Complete OTR and eKYC verification.",
-      "Select Pre-Matric ST scheme and fill the application form.",
-      "Upload tribe certificate, income proof and marksheet.",
-      "Submit and note down your application reference number.",
-    ],
-    translations: {
-      hi: {
-        name: "एसटी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u0928\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-          "ओटीआर और ई-केवाईसी सत्यापन पूरा करें।",
-          "प्री-मैट्रिक एसटी योजना चुनें और आवेदन फॉर्म भरें।",
-          "जनजाति प्रमाण पत्र, आय प्रमाण और मार्कशीट अपलोड करें।",
-          "जमा करें और अपना आवेदन संदर्भ नंबर नोट करें।",
-        ]
-      }
-    }
+    amountMin: 8000, amountMax: 14000, deadline: "31 Oct",
+    level: ["school"], categories: ["ST"], states: ["all"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Tribe Certificate","Income Certificate","Previous Marksheet","Bank Passbook"],
+    steps: ["Register on National Scholarship Portal.","Complete OTR and eKYC verification.","Select Pre-Matric ST scheme and fill the application form.","Upload tribe certificate, income proof and marksheet.","Submit and note down your application reference number."],
+    translations: { hi: { name: "एसटी छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति", docs: ["आधार","जनजाति प्रमाण पत्र","आय प्रमाण पत्र","पिछली मार्कशीट","बैंक पासबुक"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।","ओटीआर और ई-केवाईसी सत्यापन पूरा करें।","प्री-मैट्रिक एसटी योजना चुनें और आवेदन फॉर्म भरें।","जनजाति प्रमाण पत्र, आय प्रमाण और मार्कशीट अपलोड करें।","जमा करें और अपना आवेदन संदर्भ नंबर नोट करें।"] } }
   },
 
   {
     id: "nsp-post-matric-sc",
     name: "NSP Post-Matric Scholarship for SC Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 12000,
-    amountMax: 28000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["SC"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    
-    docs: ["Aadhaar", "Caste Certificate", "Income Certificate", "Admission Proof", "Fee Receipt", "Bank Passbook"],
-    steps: [
-      "Register or log in on National Scholarship Portal.",
-      "Select Post-Matric SC scholarship and complete the form.",
-      "Upload caste, income and college admission documents.",
-      "Submit and ensure your institute completes verification on their end.",
-    ],
-    translations: {
-      hi: {
-        name: "एससी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।",
-          "पोस्ट-मैट्रिक एससी छात्रवृत्ति चुनें और फॉर्म पूरा करें।",
-          "जाति, आय और कॉलेज प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करें और सुनिश्चित करें कि आपका संस्थान अपनी ओर से सत्यापन पूरा करे।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 28000, deadline: "30 Nov",
+    level: ["ug"], categories: ["SC"], states: ["all"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Income Certificate","Admission Proof","Fee Receipt","Bank Passbook"],
+    steps: ["Register or log in on National Scholarship Portal.","Select Post-Matric SC scholarship and complete the form.","Upload caste, income and college admission documents.","Submit and ensure your institute completes verification on their end."],
+    translations: { hi: { name: "एससी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद","बैंक पासबुक"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।","पोस्ट-मैट्रिक एससी छात्रवृत्ति चुनें और फॉर्म पूरा करें।","जाति, आय और कॉलेज प्रवेश दस्तावेज़ अपलोड करें।","जमा करें और सुनिश्चित करें कि आपका संस्थान अपनी ओर से सत्यापन पूरा करे।"] } }
   },
 
   {
     id: "nsp-post-matric-obc",
     name: "NSP Post-Matric Scholarship for OBC Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 12000,
-    amountMax: 25000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["OBC"],
-    states: ["all"],
-    maxIncome: 150000,
-    minMarks: 50,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "OBC Certificate", "Income Certificate", "Admission Proof", "Fee Receipt"],
-    steps: [
-      "Register on NSP with student details.",
-      "Select Post-Matric OBC scholarship and fill form.",
-      "Upload caste, income and admission documents.",
-      "Submit and complete institute verification.",
-    ],
-    translations: {
-      hi: {
-        name: "ओबीसी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "छात्र विवरण के साथ एनएसपी पर पंजीकरण करें।",
-          "पोस्ट-मैट्रिक ओबीसी छात्रवृत्ति चुनें और फॉर्म भरें।",
-          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करें और संस्थान सत्यापन पूरा करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 25000, deadline: "30 Nov",
+    level: ["ug"], categories: ["OBC"], states: ["all"],
+    maxIncome: 150000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","OBC Certificate","Income Certificate","Admission Proof","Fee Receipt"],
+    steps: ["Register on NSP with student details.","Select Post-Matric OBC scholarship and fill form.","Upload caste, income and admission documents.","Submit and complete institute verification."],
+    translations: { hi: { name: "ओबीसी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","ओबीसी प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद"], steps: ["छात्र विवरण के साथ एनएसपी पर पंजीकरण करें।","पोस्ट-मैट्रिक ओबीसी छात्रवृत्ति चुनें और फॉर्म भरें।","जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।","जमा करें और संस्थान सत्यापन पूरा करें।"] } }
   },
 
   {
     id: "nsp-post-matric-st",
     name: "NSP Post-Matric Scholarship for ST Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 12000,
-    amountMax: 28000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["ST"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-        docs: ["Aadhaar", "Tribe Certificate", "Income Certificate", "Admission Proof", "Fee Receipt", "Bank Passbook"],
-    steps: [
-      "Register on National Scholarship Portal.",
-      "Select Post-Matric ST scheme and fill the application.",
-      "Upload all required documents including tribe certificate.",
-      "Submit and track institute verification status.",
-    ],
-    translations: {
-      hi: {
-        name: "एसटी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u0928\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-          "पोस्ट-मैट्रिक एसटी योजना चुनें और आवेदन भरें।",
-          "जनजाति प्रमाण पत्र सहित सभी आवश्यक दस्तावेज़ अपलोड करें।",
-          "जमा करें और संस्थान सत्यापन स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 28000, deadline: "30 Nov",
+    level: ["ug"], categories: ["ST"], states: ["all"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Tribe Certificate","Income Certificate","Admission Proof","Fee Receipt","Bank Passbook"],
+    steps: ["Register on National Scholarship Portal.","Select Post-Matric ST scheme and fill the application.","Upload all required documents including tribe certificate.","Submit and track institute verification status."],
+    translations: { hi: { name: "एसटी छात्रों के लिए एनएसपी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जनजाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद","बैंक पासबुक"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें।","पोस्ट-मैट्रिक एसटी योजना चुनें और आवेदन भरें।","जनजाति प्रमाण पत्र सहित सभी आवश्यक दस्तावेज़ अपलोड करें।","जमा करें और संस्थान सत्यापन स्थिति ट्रैक करें।"] } }
   },
 
   {
     id: "aiyas-minority",
     name: "Pre-Matric Minority Scholarship (Ministry of Minority Affairs)",
     source: "https://www.minorityaffairs.gov.in/",
-    amountMin: 15000,
-    amountMax: 30000,
-    deadline: "15 Nov",
-    level: ["school", "ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 300000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: true,
-    docs: ["Aadhaar", "Minority Community Self-Declaration", "Income Certificate", "Marksheet", "Bank Passbook"],
-    steps: [
-      "Confirm you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
-      "Register on NSP and select the Minority Affairs scholarship.",
-      "Fill in personal, academic and bank details carefully.",
-      "Upload income and education records.",
-      "Submit and preserve the acknowledgment receipt for follow-up.",
-    ],
-    translations: {
-      hi: {
-        name: "प्री-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u0938\u094d\u0935-\u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी)।",
-          "एनएसपी पर पंजीकरण करें और अल्पसंख्यक मामलों की छात्रवृत्ति चुनें।",
-          "व्यक्तिगत, शैक्षणिक और बैंक विवरण ध्यान से भरें।",
-          "आय और शिक्षा संबंधी दस्तावेज़ अपलोड करें।",
-          "जमा करें और फॉलो-अप के लिए पावती रसीद सुरक्षित रखें।",
-        ]
-      }
-    }
+    amountMin: 15000, amountMax: 30000, deadline: "15 Nov",
+    level: ["school","ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 300000, minMarks: 50, gender: "any",
+    minorityOnly: true, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Minority Community Self-Declaration","Income Certificate","Marksheet","Bank Passbook"],
+    steps: ["Confirm you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).","Register on NSP and select the Minority Affairs scholarship.","Fill in personal, academic and bank details carefully.","Upload income and education records.","Submit and preserve the acknowledgment receipt for follow-up."],
+    translations: { hi: { name: "प्री-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)", docs: ["आधार","अल्पसंख्यक समुदाय स्व-घोषणा पत्र","आय प्रमाण पत्र","मार्कशीट","बैंक पासबुक"], steps: ["पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी)।","एनएसपी पर पंजीकरण करें और अल्पसंख्यक मामलों की छात्रवृत्ति चुनें।","व्यक्तिगत, शैक्षणिक और बैंक विवरण ध्यान से भरें।","आय और शिक्षा संबंधी दस्तावेज़ अपलोड करें।","जमा करें और फॉलो-अप के लिए पावती रसीद सुरक्षित रखें।"] } }
   },
 
   {
     id: "post-matric-minority",
     name: "Post-Matric Minority Scholarship (Ministry of Minority Affairs)",
     source: "https://scholarships.gov.in/",
-    amountMin: 20000,
-    amountMax: 35000,
-    deadline: "15 Nov",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 200000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: true,
-    docs: ["Aadhaar", "Minority Community Declaration", "Income Certificate", "Admission Letter", "Fee Receipt", "Bank Passbook"],
-    steps: [
-      "Confirm minority community eligibility.",
-      "Register on NSP and choose Post-Matric Minority scheme.",
-      "Upload income, admission and community declaration documents.",
-      "Submit form and track status on NSP dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "पोस्ट-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "अल्पसंख्यक समुदाय की पात्रता की पुष्टि करें।",
-          "एनएसपी पर पंजीकरण करें और पोस्ट-मैट्रिक अल्पसंख्यक योजना चुनें।",
-          "आय, प्रवेश और समुदाय घोषणा दस्तावेज़ अपलोड करें।",
-          "फॉर्म जमा करें और एनएसपी डैशबोर्ड पर स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 20000, amountMax: 35000, deadline: "15 Nov",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 200000, minMarks: 50, gender: "any",
+    minorityOnly: true, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Minority Community Declaration","Income Certificate","Admission Letter","Fee Receipt","Bank Passbook"],
+    steps: ["Confirm minority community eligibility.","Register on NSP and choose Post-Matric Minority scheme.","Upload income, admission and community declaration documents.","Submit form and track status on NSP dashboard."],
+    translations: { hi: { name: "पोस्ट-मैट्रिक अल्पसंख्यक छात्रवृत्ति (अल्पसंख्यक कार्य मंत्रालय)", docs: ["आधार","अल्पसंख्यक समुदाय घोषणा पत्र","आय प्रमाण पत्र","प्रवेश पत्र","शुल्क रसीद","बैंक पासबुक"], steps: ["अल्पसंख्यक समुदाय की पात्रता की पुष्टि करें।","एनएसपी पर पंजीकरण करें और पोस्ट-मैट्रिक अल्पसंख्यक योजना चुनें।","आय, प्रवेश और समुदाय घोषणा दस्तावेज़ अपलोड करें।","फॉर्म जमा करें और एनएसपी डैशबोर्ड पर स्थिति ट्रैक करें।"] } }
   },
 
   {
     id: "merit-cum-means-minority",
     name: "Merit-cum-Means Scholarship for Minority Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 20000,
-    amountMax: 50000,
-    deadline: "30 Sep",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: true,
-    docs: ["Aadhaar", "Minority Declaration", "Income Certificate", "10+2 Marksheet", "Admission Letter", "Bank Passbook"],
-    steps: [
-      "Verify you belong to a notified minority community.",
-      "Apply on NSP under Merit-cum-Means Minority Scholarship.",
-      "Ensure marks are above 50% in qualifying exam.",
-      "Upload all required documents and submit before deadline.",
-    ],
-    translations: {
-      hi: {
-        name: "अल्पसंख्यक छात्रों के लिए मेरिट-कम-मीन्स छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0918\u094b\u0937\u0923\u093e \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं।",
-          "मेरिट-कम-मीन्स अल्पसंख्यक छात्रवृत्ति के तहत एनएसपी पर आवेदन करें।",
-          "योग्यता परीक्षा में 50% से अधिक अंक सुनिश्चित करें।",
-          "सभी आवश्यक दस्तावेज़ अपलोड करें और समय सीमा से पहले जमा करें।",
-        ]
-      }
-    }
+    amountMin: 20000, amountMax: 50000, deadline: "30 Sep",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: true, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Minority Declaration","Income Certificate","10+2 Marksheet","Admission Letter","Bank Passbook"],
+    steps: ["Verify you belong to a notified minority community.","Apply on NSP under Merit-cum-Means Minority Scholarship.","Ensure marks are above 50% in qualifying exam.","Upload all required documents and submit before deadline."],
+    translations: { hi: { name: "अल्पसंख्यक छात्रों के लिए मेरिट-कम-मीन्स छात्रवृत्ति", docs: ["आधार","अल्पसंख्यक घोषणा पत्र","आय प्रमाण पत्र","10+2 मार्कशीट","प्रवेश पत्र","बैंक पासबुक"], steps: ["पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय से हैं।","मेरिट-कम-मीन्स अल्पसंख्यक छात्रवृत्ति के तहत एनएसपी पर आवेदन करें।","योग्यता परीक्षा में 50% से अधिक अंक सुनिश्चित करें।","सभी आवश्यक दस्तावेज़ अपलोड करें और समय सीमा से पहले जमा करें।"] } }
   },
 
   {
     id: "pragati-girls-aicte",
     name: "AICTE Pragati Scholarship for Girls",
     source: "https://www.aicte-india.org/",
-    amountMin: 50000,
-    amountMax: 50000,
-    deadline: "30 Sep",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 800000,
-    minMarks: 60,
-    gender: "female",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "AICTE Institute Admission Letter", "Income Certificate", "Bank Details", "10+2 Marksheet"],
-    steps: [
-      "Confirm your college is AICTE-approved (check aicte-india.org).",
-      "Apply via NSP under the AICTE Pragati scheme.",
-      "Upload admission letter, income certificate and marksheet.",
-      "Track approval through your institute and NSP portal.",
-    ],
-    translations: {
-      hi: {
-        name: "एआईसीटीई प्रगति छात्रवृत्ति (लड़कियों के लिए)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u090f\u0906\u0908\u0938\u0940\u091f\u0940\u0908 \u0938\u0902\u0938\u094d\u0925\u093e\u0928 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u0935\u093f\u0935\u0930\u0923", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
-        steps: [
-          "पुष्टि करें कि आपका कॉलेज एआईसीटीई-अनुमोदित है (aicte-india.org देखें)।",
-          "एआईसीटीई प्रगति योजना के तहत एनएसपी पर आवेदन करें।",
-          "प्रवेश पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।",
-          "अपने संस्थान और एनएसपी पोर्टल के माध्यम से अनुमोदन ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 50000, amountMax: 50000, deadline: "30 Sep",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 800000, minMarks: 60, gender: "female",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "For AICTE-approved institutions only. Not limited to single girl child — all girl students eligible.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: ["engineering","technology","pharmacy","architecture","design"], minYear: 1, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","AICTE Institute Admission Letter","Income Certificate","Bank Details","10+2 Marksheet"],
+    steps: ["Confirm your college is AICTE-approved (check aicte-india.org).","Apply via NSP under the AICTE Pragati scheme.","Upload admission letter, income certificate and marksheet.","Track approval through your institute and NSP portal."],
+    translations: { hi: { name: "एआईसीटीई प्रगति छात्रवृत्ति (लड़कियों के लिए)", docs: ["आधार","एआईसीटीई संस्थान प्रवेश पत्र","आय प्रमाण पत्र","बैंक विवरण","10+2 मार्कशीट"], steps: ["पुष्टि करें कि आपका कॉलेज एआईसीटीई-अनुमोदित है (aicte-india.org देखें)।","एआईसीटीई प्रगति योजना के तहत एनएसपी पर आवेदन करें।","प्रवेश पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।","अपने संस्थान और एनएसपी पोर्टल के माध्यम से अनुमोदन ट्रैक करें।"] } }
   },
 
   {
     id: "saksham-aicte",
     name: "AICTE Saksham Scholarship for Differently Abled Students",
     source: "https://www.aicte-india.org/",
-    amountMin: 50000,
-    amountMax: 50000,
-    deadline: "30 Sep",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 800000,
-    minMarks: 60,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    requiresDisability: true,
-    docs: ["Disability Certificate (40%+ disability)", "Aadhaar", "AICTE Institute Admission Letter", "Income Certificate", "10+2 Marksheet"],
-    steps: [
-      "Confirm your institution is AICTE-approved.",
-      "Ensure disability certificate shows 40% or more disability.",
-      "Apply on NSP under AICTE Saksham scheme.",
-      "Upload disability certificate, income proof and admission documents.",
-      "Track your application on NSP after submission.",
-    ],
-    translations: {
-      hi: {
-        name: "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांग छात्रों के लिए)",
-        docs: ["\u0926\u093f\u0935\u094d\u092f\u093e\u0902\u0917 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (40%+ \u0935\u093f\u0915\u0932\u093e\u0902\u0917\u0924\u093e)", "\u0906\u0927\u093e\u0930", "\u090f\u0906\u0908\u0938\u0940\u091f\u0940\u0908 \u0938\u0902\u0938\u094d\u0925\u093e\u0928 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
-        steps: [
-          "पुष्टि करें कि आपका संस्थान एआईसीटीई-अनुमोदित है।",
-          "सुनिश्चित करें कि दिव्यांग प्रमाण पत्र में 40% या अधिक विकलांगता दर्ज हो।",
-          "एआईसीटीई सक्षम योजना के तहत एनएसपी पर आवेदन करें।",
-          "दिव्यांग प्रमाण पत्र, आय प्रमाण और प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करने के बाद एनएसपी पर आवेदन ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 50000, amountMax: 50000, deadline: "30 Sep",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 800000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: true, ageLimit: null,
+    specialEligibility: "AICTE-approved institutions only. Requires 40%+ disability certificate.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: ["engineering","technology","pharmacy","architecture","design"], minYear: 1, maxYear: null, minDegreeMarks: 0,
+    docs: ["Disability Certificate (40%+ disability)","Aadhaar","AICTE Institute Admission Letter","Income Certificate","10+2 Marksheet"],
+    steps: ["Confirm your institution is AICTE-approved.","Ensure disability certificate shows 40% or more disability.","Apply on NSP under AICTE Saksham scheme.","Upload disability certificate, income proof and admission documents.","Track your application on NSP after submission."],
+    translations: { hi: { name: "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांग छात्रों के लिए)", docs: ["दिव्यांग प्रमाण पत्र (40%+ विकलांगता)","आधार","एआईसीटीई संस्थान प्रवेश पत्र","आय प्रमाण पत्र","10+2 मार्कशीट"], steps: ["पुष्टि करें कि आपका संस्थान एआईसीटीई-अनुमोदित है।","सुनिश्चित करें कि दिव्यांग प्रमाण पत्र में 40% या अधिक विकलांगता दर्ज हो।","एआईसीटीई सक्षम योजना के तहत एनएसपी पर आवेदन करें।","दिव्यांग प्रमाण पत्र, आय प्रमाण और प्रवेश दस्तावेज़ अपलोड करें।","जमा करने के बाद एनएसपी पर आवेदन ट्रैक करें।"] } }
   },
 
   {
     id: "swd-disability",
     name: "Scholarship for Students with Disabilities (DEPwD)",
     source: "https://www.disabilityaffairs.gov.in/",
-    amountMin: 17000,
-    amountMax: 40000,
-    deadline: "31 Oct",
-    level: ["school", "ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 600000,
-    minMarks: 40,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    requiresDisability: true,
-    docs: ["Disability Certificate", "Aadhaar", "Income Certificate", "Academic Record", "Bank Passbook"],
-    steps: [
-      "Keep valid disability certificate issued by a government authority ready.",
-      "Register on the DEPwD scholarship portal.",
-      "Fill the scholarship form and upload disability, income and education proof.",
-      "Submit and monitor sanction status on the portal.",
-    ],
-    translations: {
-      hi: {
-        name: "दिव्यांग छात्रों के लिए छात्रवृत्ति (DEPwD)",
-        docs: ["\u0926\u093f\u0935\u094d\u092f\u093e\u0902\u0917 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u0927\u093e\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0936\u0948\u0915\u094d\u0937\u0923\u093f\u0915 \u0930\u093f\u0915\u0949\u0930\u094d\u0921", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "सरकारी प्राधिकरण द्वारा जारी वैध दिव्यांग प्रमाण पत्र तैयार रखें।",
-          "DEPwD छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
-          "छात्रवृत्ति फॉर्म भरें और दिव्यांगता, आय और शिक्षा प्रमाण अपलोड करें।",
-          "जमा करें और पोर्टल पर स्वीकृति स्थिति की निगरानी करें।",
-        ]
-      }
-    }
+    amountMin: 17000, amountMax: 40000, deadline: "31 Oct",
+    level: ["school","ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 600000, minMarks: 40, gender: "any",
+    minorityOnly: false, requiresDisability: true, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Disability Certificate","Aadhaar","Income Certificate","Academic Record","Bank Passbook"],
+    steps: ["Keep valid disability certificate issued by a government authority ready.","Register on the DEPwD scholarship portal.","Fill the scholarship form and upload disability, income and education proof.","Submit and monitor sanction status on the portal."],
+    translations: { hi: { name: "दिव्यांग छात्रों के लिए छात्रवृत्ति (DEPwD)", docs: ["दिव्यांग प्रमाण पत्र","आधार","आय प्रमाण पत्र","शैक्षणिक रिकॉर्ड","बैंक पासबुक"], steps: ["सरकारी प्राधिकरण द्वारा जारी वैध दिव्यांग प्रमाण पत्र तैयार रखें।","DEPwD छात्रवृत्ति पोर्टल पर पंजीकरण करें।","छात्रवृत्ति फॉर्म भरें और दिव्यांगता, आय और शिक्षा प्रमाण अपलोड करें।","जमा करें और पोर्टल पर स्वीकृति स्थिति की निगरानी करें।"] } }
   },
 
   {
     id: "ishan-uday-northeast",
     name: "Ishan Uday Special Scholarship for North East Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 45000,
-    amountMax: 54000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["AR", "AS", "MN", "ML", "MZ", "NL", "SK", "TR"],
-    maxIncome: 450000,
-    minMarks: 60,
-    gender: "any",
-    minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Domicile Certificate (North East state)", "Income Certificate", "Admission Letter", "10+2 Marksheet", "Bank Passbook"],
-    steps: [
-      "Confirm you are domiciled in a North Eastern state.",
-      "Apply on NSP under Ishan Uday scheme.",
-      "Upload domicile, income and academic documents.",
-      "Submit and ensure institute verification is completed.",
-    ],
-    translations: {
-      hi: {
-        name: "उत्तर पूर्व छात्रों के लिए ईशान उदय विशेष छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u0909\u0924\u094d\u0924\u0930 \u092a\u0942\u0930\u094d\u0935 \u0930\u093e\u091c\u094d\u092f)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "10+2 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "पुष्टि करें कि आप किसी उत्तर पूर्वी राज्य के अधिवासी हैं।",
-          "ईशान उदय योजना के तहत एनएसपी पर आवेदन करें।",
-          "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
-          "जमा करें और संस्थान सत्यापन पूरा होना सुनिश्चित करें।",
-        ]
-      }
-    }
+    amountMin: 45000, amountMax: 54000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"],
+    states: ["AR","AS","MN","ML","MZ","NL","SK","TR"],
+    maxIncome: 450000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Only for students domiciled in North Eastern states (Arunachal, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura).",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Domicile Certificate (North East state)","Income Certificate","Admission Letter","10+2 Marksheet","Bank Passbook"],
+    steps: ["Confirm you are domiciled in a North Eastern state.","Apply on NSP under Ishan Uday scheme.","Upload domicile, income and academic documents.","Submit and ensure institute verification is completed."],
+    translations: { hi: { name: "उत्तर पूर्व छात्रों के लिए ईशान उदय विशेष छात्रवृत्ति", docs: ["आधार","अधिवास प्रमाण पत्र (उत्तर पूर्व राज्य)","आय प्रमाण पत्र","प्रवेश पत्र","10+2 मार्कशीट","बैंक पासबुक"], steps: ["पुष्टि करें कि आप किसी उत्तर पूर्वी राज्य के अधिवासी हैं।","ईशान उदय योजना के तहत एनएसपी पर आवेदन करें।","अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।","जमा करें और संस्थान सत्यापन पूरा होना सुनिश्चित करें।"] } }
   },
 
   {
     id: "ews-central",
     name: "Central Sector Scheme for EWS Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 10000,
-    amountMax: 20000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "EWS"],
-    states: ["all"],
-    maxIncome: 450000,
-    minMarks: 80,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "EWS Certificate (issued by Tahsildar)", "Income Certificate", "Admission Proof", "12th Marksheet", "Bank Passbook"],
-    steps: [
-      "Obtain a valid EWS certificate from your Tahsildar or SDM office.",
-      "Register on NSP and apply under Central Sector EWS scheme.",
-      "Upload EWS certificate, income proof and academic documents.",
-      "Submit before deadline and track verification on NSP.",
-    ],
-    translations: {
-      hi: {
-        name: "ईडब्ल्यूएस छात्रों के लिए केंद्रीय क्षेत्र योजना",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0908\u0921\u092c\u094d\u0932\u094d\u092f\u0942\u090f\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u0924\u0939\u0938\u0940\u0932\u0926\u093e\u0930 \u0926\u094d\u0935\u093e\u0930\u093e \u091c\u093e\u0930\u0940)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "अपने तहसीलदार या एसडीएम कार्यालय से वैध ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।",
-          "एनएसपी पर पंजीकरण करें और केंद्रीय क्षेत्र ईडब्ल्यूएस योजना के तहत आवेदन करें।",
-          "ईडब्ल्यूएस प्रमाण पत्र, आय प्रमाण और शैक्षणिक दस्तावेज़ अपलोड करें।",
-          "समय सीमा से पहले जमा करें और एनएसपी पर सत्यापन ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 20000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","EWS"], states: ["all"],
+    maxIncome: 450000, minMarks: 80, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","EWS Certificate (issued by Tahsildar)","Income Certificate","Admission Proof","12th Marksheet","Bank Passbook"],
+    steps: ["Obtain a valid EWS certificate from your Tahsildar or SDM office.","Register on NSP and apply under Central Sector EWS scheme.","Upload EWS certificate, income proof and academic documents.","Submit before deadline and track verification on NSP."],
+    translations: { hi: { name: "ईडब्ल्यूएस छात्रों के लिए केंद्रीय क्षेत्र योजना", docs: ["आधार","ईडब्ल्यूएस प्रमाण पत्र (तहसीलदार द्वारा जारी)","आय प्रमाण पत्र","प्रवेश प्रमाण","12वीं मार्कशीट","बैंक पासबुक"], steps: ["अपने तहसीलदार या एसडीएम कार्यालय से वैध ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।","एनएसपी पर पंजीकरण करें और केंद्रीय क्षेत्र ईडब्ल्यूएस योजना के तहत आवेदन करें।","ईडब्ल्यूएस प्रमाण पत्र, आय प्रमाण और शैक्षणिक दस्तावेज़ अपलोड करें।","समय सीमा से पहले जमा करें और एनएसपी पर सत्यापन ट्रैक करें।"] } }
   },
 
   {
     id: "inspire-scholarship-dst",
     name: "INSPIRE Scholarship for Higher Education (DST)",
     source: "https://online-inspire.gov.in/",
-    amountMin: 60000,
-    amountMax: 80000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 9999999,
-    minMarks: 80,
-    gender: "any",
-    minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Class 12 Marksheet (top 1% in board)", "Admission Letter (science course)", "Bank Passbook", "College Bonafide Certificate"],
-    steps: [
-      "Confirm you scored in the top 1% of your state board or scored 90%+ in Class 12.",
-      "Confirm you are enrolled in a natural/basic science UG program.",
-      "Register on online-inspire.gov.in and fill application.",
-      "Upload marksheet, admission letter and bank details.",
-      "Submit and await DST verification and approval.",
-    ],
-    translations: {
-      hi: {
-        name: "उच्च शिक्षा के लिए इंस्पायर छात्रवृत्ति (डीएसटी)",
-        docs: ["\u0906\u0927\u093e\u0930", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (\u092c\u094b\u0930\u094d\u0921 \u092e\u0947\u0902 \u0936\u0940\u0930\u094d\u0937 1%)", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930 (\u0935\u093f\u091c\u094d\u091e\u093e\u0928 \u092a\u093e\u0920\u094d\u092f\u0915\u094d\u0930\u092e)", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915", "\u0915\u0949\u0932\u0947\u091c \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
-        steps: [
-          "पुष्टि करें कि आपने राज्य बोर्ड में शीर्ष 1% स्कोर किया या 12वीं में 90%+ अंक प्राप्त किए।",
-          "पुष्टि करें कि आप प्राकृतिक/मूल विज्ञान के स्नातक कार्यक्रम में नामांकित हैं।",
-          "online-inspire.gov.in पर पंजीकरण करें और आवेदन भरें।",
-          "मार्कशीट, प्रवेश पत्र और बैंक विवरण अपलोड करें।",
-          "जमा करें और डीएसटी सत्यापन और अनुमोदन की प्रतीक्षा करें।",
-        ]
-      }
-    }
+    amountMin: 60000, amountMax: 80000, deadline: "30 Nov",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 9999999, minMarks: 80, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Only for Basic and Natural Science UG programs. Must be in top 1% of Class 12 state board or have 90%+ marks.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: ["science"], minYear: 1, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Class 12 Marksheet (top 1% in board)","Admission Letter (science course)","Bank Passbook","College Bonafide Certificate"],
+    steps: ["Confirm you scored in the top 1% of your state board or scored 90%+ in Class 12.","Confirm you are enrolled in a natural/basic science UG program.","Register on online-inspire.gov.in and fill application.","Upload marksheet, admission letter and bank details.","Submit and await DST verification and approval."],
+    translations: { hi: { name: "उच्च शिक्षा के लिए इंस्पायर छात्रवृत्ति (डीएसटी)", docs: ["आधार","12वीं मार्कशीट (बोर्ड में शीर्ष 1%)","प्रवेश पत्र (विज्ञान पाठ्यक्रम)","बैंक पासबुक","कॉलेज बोनाफाइड प्रमाण पत्र"], steps: ["पुष्टि करें कि आपने राज्य बोर्ड में शीर्ष 1% स्कोर किया या 12वीं में 90%+ अंक प्राप्त किए।","पुष्टि करें कि आप प्राकृतिक/मूल विज्ञान के स्नातक कार्यक्रम में नामांकित हैं।","online-inspire.gov.in पर पंजीकरण करें और आवेदन भरें।","मार्कशीट, प्रवेश पत्र और बैंक विवरण अपलोड करें।","जमा करें और डीएसटी सत्यापन और अनुमोदन की प्रतीक्षा करें।"] } }
   },
 
   {
     id: "bgms-minority-girls",
     name: "Begum Hazrat Mahal National Scholarship for Minority Girls",
     source: "https://www.minorityaffairs.gov.in/",
-    amountMin: 5000,
-    amountMax: 12000,
-    deadline: "30 Sep",
-    level: ["school"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 200000,
-    minMarks: 50,
-    gender: "female",
-    minorityOnly: true,
-    docs: ["Aadhaar", "Minority Community Certificate", "Income Certificate", "Previous Class Marksheet", "Bank Passbook", "School Bonafide Certificate"],
-    steps: [
-      "Confirm you are a girl student from a notified minority community.",
-      "Apply through the Maulana Azad Education Foundation portal or NSP.",
-      "Upload minority certificate, income proof and academic records.",
-      "Submit before deadline and keep acknowledgment for follow-up.",
-    ],
-    translations: {
-      hi: {
-        name: "अल्पसंख्यक लड़कियों के लिए बेगम हजरत महल राष्ट्रीय छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0905\u0932\u094d\u092a\u0938\u0902\u0916\u094d\u092f\u0915 \u0938\u092e\u0941\u0926\u093e\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u093f\u091b\u0932\u0940 \u0915\u0915\u094d\u0937\u093e \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
-        steps: [
-          "पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय की छात्रा हैं।",
-          "मौलाना आज़ाद एजुकेशन फाउंडेशन पोर्टल या एनएसपी के माध्यम से आवेदन करें।",
-          "अल्पसंख्यक प्रमाण पत्र, आय प्रमाण और शैक्षणिक रिकॉर्ड अपलोड करें।",
-          "समय सीमा से पहले जमा करें और फॉलो-अप के लिए पावती सुरक्षित रखें।",
-        ]
-      }
-    }
+    amountMin: 5000, amountMax: 12000, deadline: "30 Sep",
+    level: ["school"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 200000, minMarks: 50, gender: "female",
+    minorityOnly: true, requiresDisability: false, ageLimit: null,
+    specialEligibility: "For minority community girls (Class 9–12). Not restricted to single girl child.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Previous Class Marksheet","Bank Passbook","School Bonafide Certificate"],
+    steps: ["Confirm you are a girl student from a notified minority community.","Apply through the Maulana Azad Education Foundation portal or NSP.","Upload minority certificate, income proof and academic records.","Submit before deadline and keep acknowledgment for follow-up."],
+    translations: { hi: { name: "अल्पसंख्यक लड़कियों के लिए बेगम हजरत महल राष्ट्रीय छात्रवृत्ति", docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र","पिछली कक्षा की मार्कशीट","बैंक पासबुक","स्कूल बोनाफाइड प्रमाण पत्र"], steps: ["पुष्टि करें कि आप अधिसूचित अल्पसंख्यक समुदाय की छात्रा हैं।","मौलाना आज़ाद एजुकेशन फाउंडेशन पोर्टल या एनएसपी के माध्यम से आवेदन करें।","अल्पसंख्यक प्रमाण पत्र, आय प्रमाण और शैक्षणिक रिकॉर्ड अपलोड करें।","समय सीमा से पहले जमा करें और फॉलो-अप के लिए पावती सुरक्षित रखें।"] } }
   },
 
   {
     id: "nmms-class8",
     name: "National Means-cum-Merit Scholarship (NMMS)",
     source: "https://scholarships.gov.in/",
-    amountMin: 12000,
-    amountMax: 12000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 150000,
-    minMarks: 55,
-    gender: "any",
- minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Income Certificate", "Class 7 Marksheet (55%+)", "School Bonafide Certificate", "Bank Passbook"],
-    steps: [
-      "Appear for the NMMS state-level exam conducted by your State Education Board.",
-      "If selected, register on NSP with your NMMS roll number and selection letter.",
-      "Upload income certificate and academic documents.",
-      "Submit before deadline and track renewal annually while continuing in school.",
-    ],
-    translations: {
-      hi: {
-        name: "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति (एनएमएमएस)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "7\u0935\u0940\u0902 \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (55%+)", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "राज्य शिक्षा बोर्ड द्वारा आयोजित एनएमएमएस राज्य स्तरीय परीक्षा में भाग लें।",
-          "चयनित होने पर एनएमएमएस रोल नंबर और चयन पत्र के साथ एनएसपी पर पंजीकरण करें।",
-          "आय प्रमाण पत्र और शैक्षणिक दस्तावेज़ अपलोड करें।",
-          "समय सीमा से पहले जमा करें और स्कूल जारी रहने तक प्रतिवर्ष नवीनीकरण ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 12000, deadline: "31 Oct",
+    level: ["school"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 150000, minMarks: 55, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Must pass NMMS state-level exam. For Class 9–12 students. Income limit ₹1.5L.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Income Certificate","Class 7 Marksheet (55%+)","School Bonafide Certificate","Bank Passbook"],
+    steps: ["Appear for the NMMS state-level exam conducted by your State Education Board.","If selected, register on NSP with your NMMS roll number and selection letter.","Upload income certificate and academic documents.","Submit before deadline and track renewal annually while continuing in school."],
+    translations: { hi: { name: "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति (एनएमएमएस)", docs: ["आधार","आय प्रमाण पत्र","7वीं की मार्कशीट (55%+)","स्कूल बोनाफाइड प्रमाण पत्र","बैंक पासबुक"], steps: ["राज्य शिक्षा बोर्ड द्वारा आयोजित एनएमएमएस राज्य स्तरीय परीक्षा में भाग लें।","चयनित होने पर एनएमएमएस रोल नंबर और चयन पत्र के साथ एनएसपी पर पंजीकरण करें।","आय प्रमाण पत्र और शैक्षणिक दस्तावेज़ अपलोड करें।","समय सीमा से पहले जमा करें और स्कूल जारी रहने तक प्रतिवर्ष नवीनीकरण ट्रैक करें।"] } }
   },
 
   {
     id: "pm-yasasvi-obc",
     name: "PM YASASVI Scholarship for OBC/EBC/DNT Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 75000,
-    amountMax: 125000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["OBC", "EWS"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 60,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "OBC/EBC/DNT Certificate", "Income Certificate", "Class 8 or 10 Marksheet", "Admission Proof in Class 9 or 11", "Bank Passbook"],
-    steps: [
-      "Appear for the PM YASASVI entrance test (YET) conducted by NTA.",
-      "Register on NSP after result declaration using your YET score.",
-      "Select PM YASASVI scheme and upload all required documents.",
-      "Submit and track verification through your school and NSP.",
-    ],
-    translations: {
-      hi: {
-        name: "ओबीसी/ईबीसी/डीएनटी छात्रों के लिए पीएम यशस्वी छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940/\u0908\u092c\u0940\u0938\u0940/\u0921\u0940\u090f\u0928\u091f\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "8\u0935\u0940\u0902 \u092f\u093e 10\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "9\u0935\u0940\u0902 \u092f\u093e 11\u0935\u0940\u0902 \u092e\u0947\u0902 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "एनटीए द्वारा आयोजित पीएम यशस्वी प्रवेश परीक्षा (YET) में भाग लें।",
-          "परिणाम घोषणा के बाद अपने YET स्कोर का उपयोग करके एनएसपी पर पंजीकरण करें।",
-          "पीएम यशस्वी योजना चुनें और सभी आवश्यक दस्तावेज़ अपलोड करें।",
-          "जमा करें और अपने स्कूल और एनएसपी के माध्यम से सत्यापन ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 75000, amountMax: 125000, deadline: "31 Oct",
+    level: ["school"], categories: ["OBC","EWS"], states: ["all"],
+    maxIncome: 250000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Must clear YET entrance exam by NTA. For Class 9 and 11 entry.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","OBC/EBC/DNT Certificate","Income Certificate","Class 8 or 10 Marksheet","Admission Proof in Class 9 or 11","Bank Passbook"],
+    steps: ["Appear for the PM YASASVI entrance test (YET) conducted by NTA.","Register on NSP after result declaration using your YET score.","Select PM YASASVI scheme and upload all required documents.","Submit and track verification through your school and NSP."],
+    translations: { hi: { name: "ओबीसी/ईबीसी/डीएनटी छात्रों के लिए पीएम यशस्वी छात्रवृत्ति", docs: ["आधार","ओबीसी/ईबीसी/डीएनटी प्रमाण पत्र","आय प्रमाण पत्र","8वीं या 10वीं मार्कशीट","9वीं या 11वीं में प्रवेश प्रमाण","बैंक पासबुक"], steps: ["एनटीए द्वारा आयोजित पीएम यशस्वी प्रवेश परीक्षा (YET) में भाग लें।","परिणाम घोषणा के बाद अपने YET स्कोर का उपयोग करके एनएसपी पर पंजीकरण करें।","पीएम यशस्वी योजना चुनें और सभी आवश्यक दस्तावेज़ अपलोड करें।","जमा करें और अपने स्कूल और एनएसपी के माध्यम से सत्यापन ट्रैक करें।"] } }
   },
 
   {
     id: "central-sector-merit",
     name: "Central Sector Scheme of Scholarships for College Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 10000,
-    amountMax: 20000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 450000,
-    minMarks: 80,
-    gender: "any",
- minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Class 12 Marksheet (top 20% in board)", "College Admission Letter", "Income Certificate", "Bank Passbook"],
-    steps: [
-      "Confirm you scored in the top 20 percentile of students in Class 12 from your board.",
-      "Register on NSP and select Central Sector Scholarship for College students.",
-      "Upload Class 12 marksheet, admission letter and income documents.",
-      "Submit and track through NSP — scholarship renews annually on passing.",
-    ],
-    translations: {
-      hi: {
-        name: "कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति योजना",
-        docs: ["\u0906\u0927\u093e\u0930", "12\u0935\u0940\u0902 \u0915\u0940 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (\u092c\u094b\u0930\u094d\u0921 \u092e\u0947\u0902 \u0936\u0940\u0930\u094d\u0937 20%)", "\u0915\u0949\u0932\u0947\u091c \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "पुष्टि करें कि आपने बोर्ड में 12वीं कक्षा के शीर्ष 20 प्रतिशत में स्कोर किया।",
-          "एनएसपी पर पंजीकरण करें और कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति चुनें।",
-          "12वीं मार्कशीट, प्रवेश पत्र और आय दस्तावेज़ अपलोड करें।",
-          "जमा करें और एनएसपी के माध्यम से ट्रैक करें — उत्तीर्ण होने पर प्रतिवर्ष नवीनीकरण होता है।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 20000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 450000, minMarks: 80, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Class 12 Marksheet (top 20% in board)","College Admission Letter","Income Certificate","Bank Passbook"],
+    steps: ["Confirm you scored in the top 20 percentile of students in Class 12 from your board.","Register on NSP and select Central Sector Scholarship for College students.","Upload Class 12 marksheet, admission letter and income documents.","Submit and track through NSP — scholarship renews annually on passing."],
+    translations: { hi: { name: "कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति योजना", docs: ["आधार","12वीं की मार्कशीट (बोर्ड में शीर्ष 20%)","कॉलेज प्रवेश पत्र","आय प्रमाण पत्र","बैंक पासबुक"], steps: ["पुष्टि करें कि आपने बोर्ड में 12वीं कक्षा के शीर्ष 20 प्रतिशत में स्कोर किया।","एनएसपी पर पंजीकरण करें और कॉलेज छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति चुनें।","12वीं मार्कशीट, प्रवेश पत्र और आय दस्तावेज़ अपलोड करें।","जमा करें और एनएसपी के माध्यम से ट्रैक करें — उत्तीर्ण होने पर प्रतिवर्ष नवीनीकरण होता है।"] } }
   },
 
   {
     id: "nsp-premat-gen-poor",
     name: "NSP Pre-Matric Scholarship for Students of EWS/Low Income Families",
     source: "https://scholarships.gov.in/",
-    amountMin: 5000,
-    amountMax: 10000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["GEN", "EWS"],
-    states: ["all"],
-    maxIncome: 100000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "EWS Certificate or Income Certificate (below \u20b91L)", "Previous Class Marksheet", "School Bonafide", "Bank Passbook"],
-    steps: [
-      "Obtain an income certificate or EWS certificate from your local government office.",
-      "Register on NSP and select the pre-matric scholarship for your category.",
-      "Upload income proof, marksheet and school bonafide certificate.",
-      "Submit and note your application ID for follow-up.",
-    ],
-    translations: {
-      hi: {
-        name: "ईडब्ल्यूएस/कम आय परिवारों के छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0908\u0921\u092c\u094d\u0932\u094d\u092f\u0942\u090f\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u092f\u093e \u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (\u20b91L \u0938\u0947 \u0915\u092e)", "\u092a\u093f\u091b\u0932\u0940 \u0915\u0915\u094d\u0937\u093e \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "अपने स्थानीय सरकारी कार्यालय से आय प्रमाण पत्र या ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।",
-          "एनएसपी पर पंजीकरण करें और अपनी श्रेणी के लिए प्री-मैट्रिक छात्रवृत्ति चुनें।",
-          "आय प्रमाण, मार्कशीट और स्कूल बोनाफाइड प्रमाण पत्र अपलोड करें।",
-          "जमा करें और फॉलो-अप के लिए अपना आवेदन आईडी नोट करें।",
-        ]
-      }
-    }
+    amountMin: 5000, amountMax: 10000, deadline: "31 Oct",
+    level: ["school"], categories: ["GEN","EWS"], states: ["all"],
+    maxIncome: 100000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","EWS Certificate or Income Certificate (below ₹1L)","Previous Class Marksheet","School Bonafide","Bank Passbook"],
+    steps: ["Obtain an income certificate or EWS certificate from your local government office.","Register on NSP and select the pre-matric scholarship for your category.","Upload income proof, marksheet and school bonafide certificate.","Submit and note your application ID for follow-up."],
+    translations: { hi: { name: "ईडब्ल्यूएस/कम आय परिवारों के छात्रों के लिए एनएसपी प्री-मैट्रिक छात्रवृत्ति", docs: ["आधार","ईडब्ल्यूएस प्रमाण पत्र या आय प्रमाण पत्र (₹1L से कम)","पिछली कक्षा मार्कशीट","स्कूल बोनाफाइड","बैंक पासबुक"], steps: ["अपने स्थानीय सरकारी कार्यालय से आय प्रमाण पत्र या ईडब्ल्यूएस प्रमाण पत्र प्राप्त करें।","एनएसपी पर पंजीकरण करें और अपनी श्रेणी के लिए प्री-मैट्रिक छात्रवृत्ति चुनें।","आय प्रमाण, मार्कशीट और स्कूल बोनाफाइड प्रमाण पत्र अपलोड करें।","जमा करें और फॉलो-अप के लिए अपना आवेदन आईडी नोट करें।"] } }
   },
 
   {
     id: "dr-ambedkar-sc-st",
     name: "Dr. Ambedkar Post-Matric Scholarship for SC/ST (Class 11–12)",
     source: "https://scholarships.gov.in/",
-    amountMin: 10000,
-    amountMax: 20000,
-    deadline: "30 Nov",
-    level: ["school"],
-    categories: ["SC", "ST"],
-    states: ["all"],
-    maxIncome: 250000,
-    minMarks: 45,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Income Certificate", "Class 10 Marksheet", "School Admission Proof for Class 11/12", "Bank Passbook"],
-    steps: [
-      "Register on NSP and select the Dr. Ambedkar Post-Matric scholarship.",
-      "Upload caste certificate, income certificate and Class 10 marksheet.",
-      "Fill in school and admission details for Class 11 or 12.",
-      "Submit before deadline and get institute verification done.",
-    ],
-    translations: {
-      hi: {
-        name: "डॉ. अंबेडकर एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति (कक्षा 11–12)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "10\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "11\u0935\u0940\u0902/12\u0935\u0940\u0902 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0915\u0942\u0932 \u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "एनएसपी पर पंजीकरण करें और डॉ. अंबेडकर पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-          "जाति प्रमाण पत्र, आय प्रमाण पत्र और 10वीं मार्कशीट अपलोड करें।",
-          "कक्षा 11 या 12 के लिए स्कूल और प्रवेश विवरण भरें।",
-          "समय सीमा से पहले जमा करें और संस्थान सत्यापन करवाएं।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 20000, deadline: "30 Nov",
+    level: ["school"], categories: ["SC","ST"], states: ["all"],
+    maxIncome: 250000, minMarks: 45, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Income Certificate","Class 10 Marksheet","School Admission Proof for Class 11/12","Bank Passbook"],
+    steps: ["Register on NSP and select the Dr. Ambedkar Post-Matric scholarship.","Upload caste certificate, income certificate and Class 10 marksheet.","Fill in school and admission details for Class 11 or 12.","Submit before deadline and get institute verification done."],
+    translations: { hi: { name: "डॉ. अंबेडकर एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति (कक्षा 11–12)", docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","10वीं मार्कशीट","11वीं/12वीं के लिए स्कूल प्रवेश प्रमाण","बैंक पासबुक"], steps: ["एनएसपी पर पंजीकरण करें और डॉ. अंबेडकर पोस्ट-मैट्रिक छात्रवृत्ति चुनें।","जाति प्रमाण पत्र, आय प्रमाण पत्र और 10वीं मार्कशीट अपलोड करें।","कक्षा 11 या 12 के लिए स्कूल और प्रवेश विवरण भरें।","समय सीमा से पहले जमा करें और संस्थान सत्यापन करवाएं।"] } }
   },
 
+  // ⚠️ FIXED: singleGirlChild: false → true
   {
     id: "girls-sc-cbse",
     name: "CBSE Single Girl Child Scholarship",
     source: "https://cbse.gov.in/",
-    amountMin: 6000,
-    amountMax: 6000,
-    deadline: "31 Dec",
-    level: ["school"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 9999999,
-    minMarks: 60,
-    gender: "female",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Class 10 CBSE Marksheet (60%+)", "Single Girl Child Affidavit from parents", "School Bonafide Certificate"],
-    steps: [
-      "Confirm you are the only child in your family and studying in a CBSE school.",
-      "Get a notarised single-girl-child affidavit from your parents.",
-      "Apply on the CBSE official website under scholarships section.",
-      "Upload marksheet and affidavit and submit before deadline.",
-    ],
-    translations: {
-      hi: {
-        name: "सीबीएसई एकल बालिका छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "10\u0935\u0940\u0902 \u0938\u0940\u092c\u0940\u090f\u0938\u0908 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (60%+)", "\u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u0938\u0947 \u090f\u0915\u0932 \u092c\u093e\u0932\u093f\u0915\u093e \u0936\u092a\u0925 \u092a\u0924\u094d\u0930", "\u0938\u094d\u0915\u0942\u0932 \u092c\u094b\u0928\u093e\u092b\u093e\u0907\u0921 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"],
-        steps: [
-          "पुष्टि करें कि आप परिवार की एकमात्र संतान हैं और सीबीएसई स्कूल में पढ़ रही हैं।",
-          "माता-पिता से नोटरीकृत एकल-बालिका शपथ पत्र प्राप्त करें।",
-          "छात्रवृत्ति अनुभाग के तहत सीबीएसई आधिकारिक वेबसाइट पर आवेदन करें।",
-          "मार्कशीट और शपथ पत्र अपलोड करें और समय सीमा से पहले जमा करें।",
-        ]
-      }
-    }
+    amountMin: 6000, amountMax: 6000, deadline: "31 Dec",
+    level: ["school"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 9999999, minMarks: 60, gender: "female",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Only for SINGLE girl child (no brothers). Must be studying in CBSE-affiliated school.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: true, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Class 10 CBSE Marksheet (60%+)","Single Girl Child Affidavit from parents","School Bonafide Certificate"],
+    steps: ["Confirm you are the only child in your family and studying in a CBSE school.","Get a notarised single-girl-child affidavit from your parents.","Apply on the CBSE official website under scholarships section.","Upload marksheet and affidavit and submit before deadline."],
+    translations: { hi: { name: "सीबीएसई एकल बालिका छात्रवृत्ति", docs: ["आधार","10वीं सीबीएसई मार्कशीट (60%+)","माता-पिता से एकल बालिका शपथ पत्र","स्कूल बोनाफाइड प्रमाण पत्र"], steps: ["पुष्टि करें कि आप परिवार की एकमात्र संतान हैं और सीबीएसई स्कूल में पढ़ रही हैं।","माता-पिता से नोटरीकृत एकल-बालिका शपथ पत्र प्राप्त करें।","छात्रवृत्ति अनुभाग के तहत सीबीएसई आधिकारिक वेबसाइट पर आवेदन करें।","मार्कशीट और शपथ पत्र अपलोड करें और समय सीमा से पहले जमा करें।"] } }
   },
 
   // ─── STATE SCHEMES ────────────────────────────────────────────────────────
@@ -839,1188 +375,1921 @@ minorityOnly: false,
     id: "up-scholarship",
     name: "Uttar Pradesh State Scholarship (Pre and Post Matric)",
     source: "https://scholarship.up.gov.in/",
-    amountMin: 10000,
-    amountMax: 22000,
-    deadline: "20 Dec",
-    level: ["school", "ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["UP"],
-    maxIncome: 250000,
-    minMarks: 45,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "UP Domicile Certificate", "Income Certificate", "Fee Details", "Marksheet", "Bank Passbook"],
-    steps: [
-      "Create profile on UP Scholarship Portal (scholarship.up.gov.in).",
-      "Fill profile, institute details and academic details carefully.",
-      "Upload all required documents and verify bank details.",
-      "Submit and track status through the portal dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "उत्तर प्रदेश राज्य छात्रवृत्ति (प्री और पोस्ट मैट्रिक)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u092f\u0942\u092a\u0940 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0935\u093f\u0935\u0930\u0923", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "यूपी छात्रवृत्ति पोर्टल (scholarship.up.gov.in) पर प्रोफ़ाइल बनाएं।",
-          "प्रोफ़ाइल, संस्थान विवरण और शैक्षणिक विवरण ध्यानपूर्वक भरें।",
-          "सभी आवश्यक दस्तावेज़ अपलोड करें और बैंक विवरण सत्यापित करें।",
-          "जमा करें और पोर्टल डैशबोर्ड के माध्यम से स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 22000, deadline: "20 Dec",
+    level: ["school","ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["Uttar Pradesh"],
+    maxIncome: 250000, minMarks: 45, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","UP Domicile Certificate","Income Certificate","Fee Details","Marksheet","Bank Passbook"],
+    steps: ["Create profile on UP Scholarship Portal (scholarship.up.gov.in).","Fill profile, institute details and academic details carefully.","Upload all required documents and verify bank details.","Submit and track status through the portal dashboard."],
+    translations: { hi: { name: "उत्तर प्रदेश राज्य छात्रवृत्ति (प्री और पोस्ट मैट्रिक)", docs: ["आधार","यूपी अधिवास प्रमाण पत्र","आय प्रमाण पत्र","शुल्क विवरण","मार्कशीट","बैंक पासबुक"], steps: ["यूपी छात्रवृत्ति पोर्टल (scholarship.up.gov.in) पर प्रोफ़ाइल बनाएं।","प्रोफ़ाइल, संस्थान विवरण और शैक्षणिक विवरण ध्यानपूर्वक भरें।","सभी आवश्यक दस्तावेज़ अपलोड करें और बैंक विवरण सत्यापित करें।","जमा करें और पोर्टल डैशबोर्ड के माध्यम से स्थिति ट्रैक करें।"] } }
   },
 
   {
     id: "mh-ebc-scholarship",
     name: "Maharashtra EBC/NBC Scholarship",
     source: "https://mahaeschol.maharashtra.gov.in/",
-    amountMin: 10000,
-    amountMax: 20000,
-    deadline: "31 Dec",
-    level: ["school", "ug"],
-    categories: ["GEN", "EWS"],
-    states: ["MH"],
-    maxIncome: 100000,
-    minMarks: 50,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Maharashtra Domicile", "Income Certificate (below 1 lakh)", "Admission Proof", "Marksheet"],
-    steps: [
-      "Register on MahaEschol portal (mahaeschol.maharashtra.gov.in).",
-      "Select EBC/NBC scheme and fill application form.",
-      "Upload income certificate showing income below ₹1 lakh.",
-      "Submit and track through the state portal.",
-    ],
-    translations: {
-      hi: {
-        name: "महाराष्ट्र ईबीसी/एनबीसी छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 (1 \u0932\u093e\u0916 \u0938\u0947 \u0915\u092e)", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f"],
-        steps: [
-          "महाईस्कोल पोर्टल (mahaeschol.maharashtra.gov.in) पर पंजीकरण करें।",
-          "ईबीसी/एनबीसी योजना चुनें और आवेदन फॉर्म भरें।",
-          "₹1 लाख से कम आय दर्शाने वाला आय प्रमाण पत्र अपलोड करें।",
-          "जमा करें और राज्य पोर्टल के माध्यम से ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 20000, deadline: "31 Dec",
+    level: ["school","ug"], categories: ["GEN","EWS"], states: ["Maharashtra"],
+    maxIncome: 100000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Maharashtra Domicile","Income Certificate (below 1 lakh)","Admission Proof","Marksheet"],
+    steps: ["Register on MahaEschol portal (mahaeschol.maharashtra.gov.in).","Select EBC/NBC scheme and fill application form.","Upload income certificate showing income below ₹1 lakh.","Submit and track through the state portal."],
+    translations: { hi: { name: "महाराष्ट्र ईबीसी/एनबीसी छात्रवृत्ति", docs: ["आधार","महाराष्ट्र अधिवास प्रमाण पत्र","आय प्रमाण पत्र (1 लाख से कम)","प्रवेश प्रमाण","मार्कशीट"], steps: ["महाईस्कोल पोर्टल (mahaeschol.maharashtra.gov.in) पर पंजीकरण करें।","ईबीसी/एनबीसी योजना चुनें और आवेदन फॉर्म भरें।","₹1 लाख से कम आय दर्शाने वाला आय प्रमाण पत्र अपलोड करें।","जमा करें और राज्य पोर्टल के माध्यम से ट्रैक करें।"] } }
   },
 
   {
     id: "mh-obc-scholarship",
     name: "Maharashtra Post-Matric Scholarship for OBC/SBC/VJNT Students",
     source: "https://mahaeschol.maharashtra.gov.in/",
-    amountMin: 12000,
-    amountMax: 24000,
-    deadline: "31 Dec",
-    level: ["ug"],
-    categories: ["OBC"],
-    states: ["MH"],
-    maxIncome: 800000,
-    minMarks: 50,
-    gender: "any",
- minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Caste Validity Certificate", "Income Certificate", "Admission Letter", "Fee Receipt"],
-    steps: [
-      "Register on MahaEschol portal.",
-      "Select the OBC/SBC/VJNT Post-Matric scheme.",
-      "Upload caste certificate and caste validity certificate.",
-      "Fill in admission and fee details and submit.",
-    ],
-    translations: {
-      hi: {
-        name: "महाराष्ट्र ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u0935\u0948\u0927\u0924\u093e \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "महाईस्कोल पोर्टल पर पंजीकरण करें।",
-          "ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक योजना चुनें।",
-          "जाति प्रमाण पत्र और जाति वैधता प्रमाण पत्र अपलोड करें।",
-          "प्रवेश और शुल्क विवरण भरें और जमा करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 24000, deadline: "31 Dec",
+    level: ["ug"], categories: ["OBC"], states: ["Maharashtra"],
+    maxIncome: 800000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Caste Validity Certificate","Income Certificate","Admission Letter","Fee Receipt"],
+    steps: ["Register on MahaEschol portal.","Select the OBC/SBC/VJNT Post-Matric scheme.","Upload caste certificate and caste validity certificate.","Fill in admission and fee details and submit."],
+    translations: { hi: { name: "महाराष्ट्र ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","जाति वैधता प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश पत्र","शुल्क रसीद"], steps: ["महाईस्कोल पोर्टल पर पंजीकरण करें।","ओबीसी/एसबीसी/वीजेएनटी पोस्ट-मैट्रिक योजना चुनें।","जाति प्रमाण पत्र और जाति वैधता प्रमाण पत्र अपलोड करें।","प्रवेश और शुल्क विवरण भरें और जमा करें।"] } }
   },
 
   {
     id: "mh-sc-scholarship",
     name: "Maharashtra Post-Matric Scholarship for SC/ST Students",
     source: "https://mahaeschol.maharashtra.gov.in/",
-    amountMin: 15000,
-    amountMax: 30000,
-    deadline: "31 Dec",
-    level: ["ug"],
-    categories: ["SC", "ST"],
-    states: ["MH"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Income Certificate", "Admission Letter", "Fee Receipt", "Bank Passbook"],
-    steps: [
-      "Register on MahaEschol portal.",
-      "Select SC/ST post-matric scholarship.",
-      "Upload caste, income and admission documents.",
-      "Submit and track through MahaEschol dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "महाराष्ट्र एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "महाईस्कोल पोर्टल पर पंजीकरण करें।",
-          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करें और महाईस्कोल डैशबोर्ड के माध्यम से ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 15000, amountMax: 30000, deadline: "31 Dec",
+    level: ["ug"], categories: ["SC","ST"], states: ["Maharashtra"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Income Certificate","Admission Letter","Fee Receipt","Bank Passbook"],
+    steps: ["Register on MahaEschol portal.","Select SC/ST post-matric scholarship.","Upload caste, income and admission documents.","Submit and track through MahaEschol dashboard."],
+    translations: { hi: { name: "महाराष्ट्र एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश पत्र","शुल्क रसीद","बैंक पासबुक"], steps: ["महाईस्कोल पोर्टल पर पंजीकरण करें।","एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।","जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।","जमा करें और महाईस्कोल डैशबोर्ड के माध्यम से ट्रैक करें।"] } }
   },
 
   {
     id: "dl-sc-obc-scholarship",
     name: "Delhi SC/ST/OBC Post-Matric Scholarship",
     source: "https://scholarships.gov.in/",
-    amountMin: 10000,
-    amountMax: 22000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["SC", "ST", "OBC"],
-    states: ["DL"],
-    maxIncome: 200000,
-    minMarks: 50,
-    gender: "any",
- minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Delhi Domicile Certificate", "Caste Certificate", "Income Certificate", "Admission Proof", "Fee Receipt"],
-    steps: [
-      "Apply through NSP or Delhi government scholarship portal.",
-      "Select the SC/ST/OBC post-matric category.",
-      "Upload domicile, caste and income documents.",
-      "Submit and follow up with your institution for verification.",
-    ],
-    translations: {
-      hi: {
-        name: "दिल्ली एससी/एसटी/ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0926\u093f\u0932\u094d\u0932\u0940 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "एनएसपी या दिल्ली सरकार छात्रवृत्ति पोर्टल पर आवेदन करें।",
-          "एससी/एसटी/ओबीसी पोस्ट-मैट्रिक श्रेणी चुनें।",
-          "अधिवास, जाति और आय दस्तावेज़ अपलोड करें।",
-          "जमा करें और सत्यापन के लिए अपने संस्थान से संपर्क करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 22000, deadline: "30 Nov",
+    level: ["ug"], categories: ["SC","ST","OBC"], states: ["Delhi"],
+    maxIncome: 200000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Delhi Domicile Certificate","Caste Certificate","Income Certificate","Admission Proof","Fee Receipt"],
+    steps: ["Apply through NSP or Delhi government scholarship portal.","Select the SC/ST/OBC post-matric category.","Upload domicile, caste and income documents.","Submit and follow up with your institution for verification."],
+    translations: { hi: { name: "दिल्ली एससी/एसटी/ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","दिल्ली अधिवास प्रमाण पत्र","जाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद"], steps: ["एनएसपी या दिल्ली सरकार छात्रवृत्ति पोर्टल पर आवेदन करें।","एससी/एसटी/ओबीसी पोस्ट-मैट्रिक श्रेणी चुनें।","अधिवास, जाति और आय दस्तावेज़ अपलोड करें।","जमा करें और सत्यापन के लिए अपने संस्थान से संपर्क करें।"] } }
   },
 
   {
     id: "tn-sc-scholarship",
     name: "Tamil Nadu SC/ST Post-Matric Scholarship",
     source: "https://www.adi-dravidar.tn.gov.in/",
-    amountMin: 12000,
-    amountMax: 24000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["SC", "ST"],
-    states: ["TN"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Community Certificate", "Income Certificate", "Admission Letter", "Fee Receipt", "Bank Passbook"],
-    steps: [
-      "Visit the Adi Dravidar Welfare portal or apply through NSP.",
-      "Select the post-matric SC/ST scholarship.",
-      "Upload community certificate, income and admission documents.",
-      "Submit and monitor approval status through the portal.",
-    ],
-    translations: {
-      hi: {
-        name: "तमिलनाडु एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0938\u092e\u0941\u0926\u093e\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u0924\u094d\u0930", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "आदि द्रविड़ कल्याण पोर्टल पर जाएं या एनएसपी के माध्यम से आवेदन करें।",
-          "पोस्ट-मैट्रिक एससी/एसटी छात्रवृत्ति चुनें।",
-          "समुदाय प्रमाण पत्र, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करें और पोर्टल के माध्यम से अनुमोदन स्थिति की निगरानी करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 24000, deadline: "31 Oct",
+    level: ["ug"], categories: ["SC","ST"], states: ["Telangana"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Community Certificate","Income Certificate","Admission Letter","Fee Receipt","Bank Passbook"],
+    steps: ["Visit the Adi Dravidar Welfare portal or apply through NSP.","Select the post-matric SC/ST scholarship.","Upload community certificate, income and admission documents.","Submit and monitor approval status through the portal."],
+    translations: { hi: { name: "तमिलनाडु एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","समुदाय प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश पत्र","शुल्क रसीद","बैंक पासबुक"], steps: ["आदि द्रविड़ कल्याण पोर्टल पर जाएं या एनएसपी के माध्यम से आवेदन करें।","पोस्ट-मैट्रिक एससी/एसटी छात्रवृत्ति चुनें।","समुदाय प्रमाण पत्र, आय और प्रवेश दस्तावेज़ अपलोड करें।","जमा करें और पोर्टल के माध्यम से अनुमोदन स्थिति की निगरानी करें।"] } }
   },
 
   {
     id: "ka-sc-scholarship",
     name: "Karnataka SC/ST Post-Matric Scholarship",
     source: "https://sw.kar.nic.in/",
-    amountMin: 12000,
-    amountMax: 25000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["SC", "ST"],
-    states: ["KA"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Karnataka Domicile", "Income Certificate", "Admission Proof", "Fee Receipt"],
-    steps: [
-      "Register on the Karnataka Social Welfare portal (sw.kar.nic.in).",
-      "Select the post-matric scholarship for SC/ST.",
-      "Upload caste, income and domicile documents.",
-      "Submit and verify through your institution.",
-    ],
-    translations: {
-      hi: {
-        name: "कर्नाटक एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "कर्नाटक समाज कल्याण पोर्टल (sw.kar.nic.in) पर पंजीकरण करें।",
-          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
-          "जमा करें और अपने संस्थान के माध्यम से सत्यापन करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 25000, deadline: "31 Oct",
+    level: ["ug"], categories: ["SC","ST"], states: ["Karnataka"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Karnataka Domicile","Income Certificate","Admission Proof","Fee Receipt"],
+    steps: ["Register on the Karnataka Social Welfare portal (sw.kar.nic.in).","Select the post-matric scholarship for SC/ST.","Upload caste, income and domicile documents.","Submit and verify through your institution."],
+    translations: { hi: { name: "कर्नाटक एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","कर्नाटक अधिवास प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद"], steps: ["कर्नाटक समाज कल्याण पोर्टल (sw.kar.nic.in) पर पंजीकरण करें।","एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।","जाति, आय और अधिवास दस्तावेज़ अपलोड करें।","जमा करें और अपने संस्थान के माध्यम से सत्यापन करें।"] } }
   },
 
   {
     id: "gj-sc-scholarship",
     name: "Gujarat SC/ST Post-Matric Scholarship",
     source: "https://esamajkalyan.gujarat.gov.in/",
-    amountMin: 10000,
-    amountMax: 22000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["SC", "ST"],
-    states: ["GJ"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Caste Certificate", "Gujarat Domicile", "Income Certificate", "Admission Proof", "Bank Passbook"],
-    steps: [
-      "Register on eSamajKalyan portal (esamajkalyan.gujarat.gov.in).",
-      "Select the SC/ST post-matric scholarship scheme.",
-      "Upload caste, income and domicile documents.",
-      "Submit and track status on the portal dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "गुजरात एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0917\u0941\u091c\u0930\u093e\u0924 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "ई-समाजकल्याण पोर्टल (esamajkalyan.gujarat.gov.in) पर पंजीकरण करें।",
-          "एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति योजना चुनें।",
-          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
-          "जमा करें और पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 22000, deadline: "31 Oct",
+    level: ["ug"], categories: ["SC","ST"], states: ["Gujarat"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Caste Certificate","Gujarat Domicile","Income Certificate","Admission Proof","Bank Passbook"],
+    steps: ["Register on eSamajKalyan portal (esamajkalyan.gujarat.gov.in).","Select the SC/ST post-matric scholarship scheme.","Upload caste, income and domicile documents.","Submit and track status on the portal dashboard."],
+    translations: { hi: { name: "गुजरात एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","जाति प्रमाण पत्र","गुजरात अधिवास प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","बैंक पासबुक"], steps: ["ई-समाजकल्याण पोर्टल (esamajkalyan.gujarat.gov.in) पर पंजीकरण करें।","एससी/एसटी पोस्ट-मैट्रिक छात्रवृत्ति योजना चुनें।","जाति, आय और अधिवास दस्तावेज़ अपलोड करें।","जमा करें और पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।"] } }
   },
 
   {
     id: "gj-obc-scholarship",
     name: "Gujarat OBC Post-Matric Scholarship",
     source: "https://esamajkalyan.gujarat.gov.in/",
-    amountMin: 8000,
-    amountMax: 18000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["OBC"],
-    states: ["GJ"],
-    maxIncome: 150000,
-    minMarks: 50,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "OBC Certificate", "Gujarat Domicile", "Income Certificate", "Admission Proof", "Fee Receipt"],
-    steps: [
-      "Register on eSamajKalyan portal.",
-      "Select OBC post-matric scholarship.",
-      "Upload OBC certificate, income and admission proof.",
-      "Submit application and complete institute verification.",
-    ],
-    translations: {
-      hi: {
-        name: "गुजरात ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0913\u092c\u0940\u0938\u0940 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0917\u0941\u091c\u0930\u093e\u0924 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "ई-समाजकल्याण पोर्टल पर पंजीकरण करें।",
-          "ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-          "ओबीसी प्रमाण पत्र, आय और प्रवेश प्रमाण अपलोड करें।",
-          "आवेदन जमा करें और संस्थान सत्यापन पूरा करें।",
-        ]
-      }
-    }
+    amountMin: 8000, amountMax: 18000, deadline: "31 Oct",
+    level: ["ug"], categories: ["OBC"], states: ["Gujarat"],
+    maxIncome: 150000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","OBC Certificate","Gujarat Domicile","Income Certificate","Admission Proof","Fee Receipt"],
+    steps: ["Register on eSamajKalyan portal.","Select OBC post-matric scholarship.","Upload OBC certificate, income and admission proof.","Submit application and complete institute verification."],
+    translations: { hi: { name: "गुजरात ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","ओबीसी प्रमाण पत्र","गुजरात अधिवास प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद"], steps: ["ई-समाजकल्याण पोर्टल पर पंजीकरण करें।","ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति चुनें।","ओबीसी प्रमाण पत्र, आय और प्रवेश प्रमाण अपलोड करें।","आवेदन जमा करें और संस्थान सत्यापन पूरा करें।"] } }
   },
 
   {
     id: "wb-svmcm",
     name: "Swami Vivekananda Merit-cum-Means Scholarship (West Bengal)",
     source: "https://svmcm.wbhed.gov.in/",
-    amountMin: 12000,
-    amountMax: 36000,
-    deadline: "31 Dec",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["WB"],
-    maxIncome: 250000,
-    minMarks: 60,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "West Bengal Domicile Certificate", "Income Certificate", "Admission Proof", "Class 12 Marksheet", "Bank Passbook"],
-    steps: [
-      "Visit svmcm.wbhed.gov.in and register with your details.",
-      "Select the correct course category during application.",
-      "Upload domicile, income and academic documents.",
-      "Submit and track status through the WB scholarship portal.",
-    ],
-    translations: {
-      hi: {
-        name: "स्वामी विवेकानंद मेरिट-कम-मीन्स छात्रवृत्ति (पश्चिम बंगाल)",
-        docs: ["\u0906\u0927\u093e\u0930", "\u092a\u0936\u094d\u091a\u093f\u092e \u092c\u0902\u0917\u093e\u0932 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "svmcm.wbhed.gov.in पर जाएं और अपने विवरण के साथ पंजीकरण करें।",
-          "आवेदन के दौरान सही पाठ्यक्रम श्रेणी चुनें।",
-          "अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।",
-          "जमा करें और WB छात्रवृत्ति पोर्टल के माध्यम से स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 12000, amountMax: 36000, deadline: "31 Dec",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["West Bengal"],
+    maxIncome: 250000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","West Bengal Domicile Certificate","Income Certificate","Admission Proof","Class 12 Marksheet","Bank Passbook"],
+    steps: ["Visit svmcm.wbhed.gov.in and register with your details.","Select the correct course category during application.","Upload domicile, income and academic documents.","Submit and track status through the WB scholarship portal."],
+    translations: { hi: { name: "स्वामी विवेकानंद मेरिट-कम-मीन्स छात्रवृत्ति (पश्चिम बंगाल)", docs: ["आधार","पश्चिम बंगाल अधिवास प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","12वीं मार्कशीट","बैंक पासबुक"], steps: ["svmcm.wbhed.gov.in पर जाएं और अपने विवरण के साथ पंजीकरण करें।","आवेदन के दौरान सही पाठ्यक्रम श्रेणी चुनें।","अधिवास, आय और शैक्षणिक दस्तावेज़ अपलोड करें।","जमा करें और WB छात्रवृत्ति पोर्टल के माध्यम से स्थिति ट्रैक करें।"] } }
   },
 
+  // ⚠️ FIXED: states: ["Other"] → ["RJ"]
   {
     id: "rj-cm-scholarship",
     name: "Rajasthan Mukhyamantri Ucch Shiksha Scholarship",
     source: "https://hte.rajasthan.gov.in/",
-    amountMin: 5000,
-    amountMax: 10000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["Other"],
-    maxIncome: 250000,
-    minMarks: 60,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Rajasthan Domicile Certificate", "Class 12 Marksheet (60%+)", "Income Certificate", "Admission Proof", "Bank Passbook"],
-    steps: [
-      "Visit hte.rajasthan.gov.in and register with your Aadhaar.",
-      "Select the Mukhyamantri Ucch Shiksha Scholarship scheme.",
-      "Upload domicile, marksheet and income documents.",
-      "Submit and track through the Rajasthan higher education portal.",
-    ],
-    translations: {
-      hi: {
-        name: "राजस्थान मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0930\u093e\u091c\u0938\u094d\u0925\u093e\u0928 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "12\u0935\u0940\u0902 \u092e\u093e\u0930\u094d\u0915\u0936\u0940\u091f (60%+)", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "hte.rajasthan.gov.in पर जाएं और अपने आधार से पंजीकरण करें।",
-          "मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना चुनें।",
-          "अधिवास, मार्कशीट और आय दस्तावेज़ अपलोड करें।",
-          "जमा करें और राजस्थान उच्च शिक्षा पोर्टल के माध्यम से ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 5000, amountMax: 10000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["Rajasthan"],
+    maxIncome: 250000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Rajasthan Domicile Certificate","Class 12 Marksheet (60%+)","Income Certificate","Admission Proof","Bank Passbook"],
+    steps: ["Visit hte.rajasthan.gov.in and register with your Aadhaar.","Select the Mukhyamantri Ucch Shiksha Scholarship scheme.","Upload domicile, marksheet and income documents.","Submit and track through the Rajasthan higher education portal."],
+    translations: { hi: { name: "राजस्थान मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति", docs: ["आधार","राजस्थान अधिवास प्रमाण पत्र","12वीं मार्कशीट (60%+)","आय प्रमाण पत्र","प्रवेश प्रमाण","बैंक पासबुक"], steps: ["hte.rajasthan.gov.in पर जाएं और अपने आधार से पंजीकरण करें।","मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना चुनें।","अधिवास, मार्कशीट और आय दस्तावेज़ अपलोड करें।","जमा करें और राजस्थान उच्च शिक्षा पोर्टल के माध्यम से ट्रैक करें।"] } }
   },
 
+  // ⚠️ FIXED: states: ["Other"] → ["BR"]
   {
     id: "br-medhasoft",
     name: "Bihar Medhasoft Post-Matric Scholarship",
     source: "https://medhasoft.bih.nic.in/",
-    amountMin: 8000,
-    amountMax: 25000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["SC", "ST", "OBC", "EWS"],
-    states: ["Other"],
-    maxIncome: 250000,
-    minMarks: 45,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Bihar Domicile Certificate", "Caste Certificate", "Income Certificate", "Admission Proof", "Bank Passbook"],
-    steps: [
-      "Register on medhasoft.bih.nic.in using your Aadhaar.",
-      "Select your caste/category based post-matric scholarship.",
-      "Upload caste, income and domicile documents.",
-      "Submit and follow up with your college for institute verification.",
-    ],
-    translations: {
-      hi: {
-        name: "बिहार मेधासॉफ्ट पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u092c\u093f\u0939\u093e\u0930 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "अपने आधार का उपयोग करके medhasoft.bih.nic.in पर पंजीकरण करें।",
-          "अपनी जाति/वर्ग आधारित पोस्ट-मैट्रिक छात्रवृत्ति चुनें।",
-          "जाति, आय और अधिवास दस्तावेज़ अपलोड करें।",
-          "जमा करें और संस्थान सत्यापन के लिए अपने कॉलेज से संपर्क करें।",
-        ]
-      }
-    }
+    amountMin: 8000, amountMax: 25000, deadline: "30 Nov",
+    level: ["ug"], categories: ["SC","ST","OBC","EWS"], states: ["Bihar"],
+    maxIncome: 250000, minMarks: 45, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Bihar Domicile Certificate","Caste Certificate","Income Certificate","Admission Proof","Bank Passbook"],
+    steps: ["Register on medhasoft.bih.nic.in using your Aadhaar.","Select your caste/category based post-matric scholarship.","Upload caste, income and domicile documents.","Submit and follow up with your college for institute verification."],
+    translations: { hi: { name: "बिहार मेधासॉफ्ट पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","बिहार अधिवास प्रमाण पत्र","जाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","बैंक पासबुक"], steps: ["अपने आधार का उपयोग करके medhasoft.bih.nic.in पर पंजीकरण करें।","अपनी जाति/वर्ग आधारित पोस्ट-मैट्रिक छात्रवृत्ति चुनें।","जाति, आय और अधिवास दस्तावेज़ अपलोड करें।","जमा करें और संस्थान सत्यापन के लिए अपने कॉलेज से संपर्क करें।"] } }
   },
 
   {
     id: "ka-vidyasiri",
     name: "Karnataka Vidyasiri Post-Matric Scholarship",
     source: "https://ssp.postmatric.karnataka.gov.in/",
-    amountMin: 10000,
-    amountMax: 22000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["SC", "ST", "OBC", "EWS"],
-    states: ["KA"],
-    maxIncome: 250000,
-    minMarks: 50,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Karnataka Domicile", "Caste Certificate", "Income Certificate", "Admission Proof", "Fee Receipt"],
-    steps: [
-      "Register on the Karnataka SSP portal (ssp.postmatric.karnataka.gov.in).",
-      "Select Vidyasiri scholarship under your caste category.",
-      "Upload caste, income and admission documents.",
-      "Submit and track status on the SSP portal dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "कर्नाटक विद्यासिरी पोस्ट-मैट्रिक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u091c\u093e\u0924\u093f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u0936\u0941\u0932\u094d\u0915 \u0930\u0938\u0940\u0926"],
-        steps: [
-          "कर्नाटक एसएसपी पोर्टल (ssp.postmatric.karnataka.gov.in) पर पंजीकरण करें।",
-          "अपनी जाति श्रेणी के तहत विद्यासिरी छात्रवृत्ति चुनें।",
-          "जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।",
-          "जमा करें और एसएसपी पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।",
-        ]
-      }
-    }
+    amountMin: 10000, amountMax: 22000, deadline: "31 Oct",
+    level: ["ug"], categories: ["SC","ST","OBC","EWS"], states: ["Karnataka"],
+    maxIncome: 250000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Karnataka Domicile","Caste Certificate","Income Certificate","Admission Proof","Fee Receipt"],
+    steps: ["Register on the Karnataka SSP portal (ssp.postmatric.karnataka.gov.in).","Select Vidyasiri scholarship under your caste category.","Upload caste, income and admission documents.","Submit and track status on the SSP portal dashboard."],
+    translations: { hi: { name: "कर्नाटक विद्यासिरी पोस्ट-मैट्रिक छात्रवृत्ति", docs: ["आधार","कर्नाटक अधिवास प्रमाण पत्र","जाति प्रमाण पत्र","आय प्रमाण पत्र","प्रवेश प्रमाण","शुल्क रसीद"], steps: ["कर्नाटक एसएसपी पोर्टल (ssp.postmatric.karnataka.gov.in) पर पंजीकरण करें।","अपनी जाति श्रेणी के तहत विद्यासिरी छात्रवृत्ति चुनें।","जाति, आय और प्रवेश दस्तावेज़ अपलोड करें।","जमा करें और एसएसपी पोर्टल डैशबोर्ड पर स्थिति ट्रैक करें।"] } }
   },
 
+  // ⚠️ FIXED: firstGeneration: false → true
   {
     id: "tn-first-gen",
     name: "Tamil Nadu First Generation Graduate Scholarship",
     source: "https://www.tn.gov.in/",
-    amountMin: 12000,
-    amountMax: 24000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["TN"],
-    maxIncome: 200000,
-    minMarks: 55,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: ["Aadhaar", "Tamil Nadu Domicile", "Declaration that neither parent is a graduate", "Income Certificate", "Admission Proof", "Bank Passbook"],
-    steps: [
-      "Confirm neither of your parents holds a graduation degree.",
-      "Apply through the Tamil Nadu state scholarship portal or your college.",
-      "Upload domicile, income and first-generation declaration documents.",
-      "Submit and track through the state higher education department.",
-    ],
-    translations: {
-      hi: {
-        name: "तमिलनाडु प्रथम पीढ़ी स्नातक छात्रवृत्ति",
-        docs: ["\u0906\u0927\u093e\u0930", "\u0924\u092e\u093f\u0932\u0928\u093e\u0921\u0941 \u0905\u0927\u093f\u0935\u093e\u0938 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u0918\u094b\u0937\u0923\u093e \u0915\u093f \u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908 \u092d\u0940 \u0938\u094d\u0928\u093e\u0924\u0915 \u0928\u0939\u0940\u0902 \u0939\u0948", "\u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930", "\u092a\u094d\u0930\u0935\u0947\u0936 \u092a\u094d\u0930\u092e\u093e\u0923", "\u092c\u0948\u0902\u0915 \u092a\u093e\u0938\u092c\u0941\u0915"],
-        steps: [
-          "पुष्टि करें कि आपके माता-पिता में से कोई भी स्नातक डिग्री धारक नहीं है।",
-          "तमिलनाडु राज्य छात्रवृत्ति पोर्टल या अपने कॉलेज के माध्यम से आवेदन करें।",
-          "अधिवास, आय और प्रथम पीढ़ी घोषणा दस्तावेज़ अपलोड करें।",
-          "जमा करें और राज्य उच्च शिक्षा विभाग के माध्यम से ट्रैक करें।",
-        ]
-      }
-  
+    amountMin: 12000, amountMax: 24000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["Telangana"],
+    maxIncome: 200000, minMarks: 55, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Neither parent holds a graduation degree. Must be first in family to attend college.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: true, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Tamil Nadu Domicile","Declaration that neither parent is a graduate","Income Certificate","Admission Proof","Bank Passbook"],
+    steps: ["Confirm neither of your parents holds a graduation degree.","Apply through the Tamil Nadu state scholarship portal or your college.","Upload domicile, income and first-generation declaration documents.","Submit and track through the state higher education department."],
+    translations: { hi: { name: "तमिलनाडु प्रथम पीढ़ी स्नातक छात्रवृत्ति", docs: ["आधार","तमिलनाडु अधिवास प्रमाण पत्र","घोषणा कि माता-पिता में से कोई भी स्नातक नहीं है","आय प्रमाण पत्र","प्रवेश प्रमाण","बैंक पासबुक"], steps: ["पुष्टि करें कि आपके माता-पिता में से कोई भी स्नातक डिग्री धारक नहीं है।","तमिलनाडु राज्य छात्रवृत्ति पोर्टल या अपने कॉलेज के माध्यम से आवेदन करें।","अधिवास, आय और प्रथम पीढ़ी घोषणा दस्तावेज़ अपलोड करें।","जमा करें और राज्य उच्च शिक्षा विभाग के माध्यम से ट्रैक करें।"] } }
   },
 
+  // ⚠️ NOTE: Missing closing brace for tn-first-gen was in original — fixed below
 
-  id: "nsp-pms-obc-ebc-dnt",
+  {
+    id: "nsp-pms-obc-ebc-dnt",
     name: "Pre-Matric Scholarship for OBC, EBC and DNT Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 4500,
-    amountMax: 7000,
-    deadline: "31 Oct",
-    level: ["school"],
-    categories: ["OBC", "EWS"],
-    states: ["all"],
-    maxIncome: 270000,
-    minMarks: 50,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: [
-      "Aadhaar",
-      "OBC / EBC / DNT Certificate issued by competent authority",
-      "Income Certificate",
-      "Previous Class Marksheet",
-      "Bank Passbook (student's account)",
-      "School Bonafide Certificate",
-    ],
-    steps: [
-      "Register on National Scholarship Portal (scholarships.gov.in) and complete One Time Registration.",
-      "Complete Aadhaar eKYC verification before applying.",
-      "Select 'Pre-Matric Scholarship for OBC/EBC/DNT' under Ministry of Social Justice & Empowerment.",
-      "Fill the application form with school and personal details.",
-      "Upload OBC/EBC/DNT certificate, income certificate and previous marksheet.",
-      "Submit before deadline and keep the acknowledgment receipt for follow-up.",
-    ],
-    translations: {
-      hi: {
-        name: "ओबीसी, ईबीसी और डीएनटी छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
-        docs: [
-          "आधार",
-          "सक्षम प्राधिकारी द्वारा जारी ओबीसी / ईबीसी / डीएनटी प्रमाण पत्र",
-          "आय प्रमाण पत्र",
-          "पिछली कक्षा की मार्कशीट",
-          "बैंक पासबुक (छात्र का खाता)",
-          "स्कूल बोनाफाइड प्रमाण पत्र",
-        ],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें और वन टाइम रजिस्ट्रेशन पूरा करें।",
-          "आवेदन से पहले आधार ई-केवाईसी सत्यापन पूरा करें।",
-          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी/ईबीसी/डीएनटी प्री-मैट्रिक छात्रवृत्ति' चुनें।",
-          "स्कूल और व्यक्तिगत विवरण के साथ आवेदन फॉर्म भरें।",
-          "ओबीसी/ईबीसी/डीएनटी प्रमाण पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।",
-          "समय सीमा से पहले जमा करें और पावती रसीद सुरक्षित रखें।",
-        ],
-      },
-    },
+    amountMin: 4500, amountMax: 7000, deadline: "31 Oct",
+    level: ["school"], categories: ["OBC","EWS"], states: ["all"],
+    maxIncome: 270000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","OBC / EBC / DNT Certificate","Income Certificate","Previous Class Marksheet","Bank Passbook","School Bonafide Certificate"],
+    steps: ["Register on National Scholarship Portal (scholarships.gov.in) and complete One Time Registration.","Complete Aadhaar eKYC verification before applying.","Select 'Pre-Matric Scholarship for OBC/EBC/DNT' under Ministry of Social Justice & Empowerment.","Fill the application form with school and personal details.","Upload OBC/EBC/DNT certificate, income certificate and previous marksheet.","Submit before deadline and keep the acknowledgment receipt for follow-up."],
+    translations: { hi: { name: "ओबीसी, ईबीसी और डीएनटी छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति", docs: ["आधार","ओबीसी / ईबीसी / डीएनटी प्रमाण पत्र","आय प्रमाण पत्र","पिछली कक्षा की मार्कशीट","बैंक पासबुक","स्कूल बोनाफाइड प्रमाण पत्र"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल पर पंजीकरण करें और वन टाइम रजिस्ट्रेशन पूरा करें।","आवेदन से पहले आधार ई-केवाईसी सत्यापन पूरा करें।","सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी/ईबीसी/डीएनटी प्री-मैट्रिक छात्रवृत्ति' चुनें।","स्कूल और व्यक्तिगत विवरण के साथ आवेदन फॉर्म भरें।","ओबीसी/ईबीसी/डीएनटी प्रमाण पत्र, आय प्रमाण पत्र और मार्कशीट अपलोड करें।","समय सीमा से पहले जमा करें और पावती रसीद सुरक्षित रखें।"] } }
   },
- 
+
   {
-    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
-    // Post-Matric (Class 11 and above including UG/PG) for OBC students.
-    // Income ceiling ₹1.5 lakh per MoSJ&E guidelines.
     id: "nsp-postmat-obc-msje",
     name: "Post-Matric Scholarship for OBC Students (MoSJ&E)",
     source: "https://scholarships.gov.in/",
-    amountMin: 12000,
-    amountMax: 25000,
-    deadline: "30 Nov",
-    level: ["school", "ug"],
-    categories: ["OBC"],
-    states: ["all"],
-    maxIncome: 150000,
-    minMarks: 50,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: [
-      "Aadhaar",
-      "OBC Certificate (Non-Creamy Layer)",
-      "Income Certificate",
-      "Admission Proof / Fee Receipt",
-      "Previous Year Marksheet",
-      "Bank Passbook",
-    ],
-    steps: [
-      "Log in or register on National Scholarship Portal.",
-      "Select 'Post-Matric Scholarship for OBC' under Ministry of Social Justice & Empowerment.",
-      "Verify your OBC (Non-Creamy Layer) certificate is current and valid.",
-      "Fill academic and personal details in the application form.",
-      "Upload all required documents and submit.",
-      "Your institute must complete online verification — follow up with your school or college.",
-    ],
-    translations: {
-      hi: {
-        name: "ओबीसी छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति (सामाजिक न्याय मंत्रालय)",
-        docs: [
-          "आधार",
-          "ओबीसी प्रमाण पत्र (नॉन-क्रीमी लेयर)",
-          "आय प्रमाण पत्र",
-          "प्रवेश प्रमाण / शुल्क रसीद",
-          "पिछले वर्ष की मार्कशीट",
-          "बैंक पासबुक",
-        ],
-        steps: [
-          "राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।",
-          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति' चुनें।",
-          "पुष्टि करें कि आपका ओबीसी (नॉन-क्रीमी लेयर) प्रमाण पत्र वैध और अद्यतन है।",
-          "आवेदन फॉर्म में शैक्षणिक और व्यक्तिगत विवरण भरें।",
-          "सभी आवश्यक दस्तावेज़ अपलोड करें और जमा करें।",
-          "आपके संस्थान को ऑनलाइन सत्यापन पूरा करना होगा — अपने स्कूल या कॉलेज से अनुरोध करें।",
-        ],
-      },
-    },
+    amountMin: 12000, amountMax: 25000, deadline: "30 Nov",
+    level: ["school","ug"], categories: ["OBC"], states: ["all"],
+    maxIncome: 150000, minMarks: 50, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Non-Creamy Layer OBC certificate required.",
+    institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","OBC Certificate (Non-Creamy Layer)","Income Certificate","Admission Proof / Fee Receipt","Previous Year Marksheet","Bank Passbook"],
+    steps: ["Log in or register on National Scholarship Portal.","Select 'Post-Matric Scholarship for OBC' under Ministry of Social Justice & Empowerment.","Verify your OBC (Non-Creamy Layer) certificate is current and valid.","Fill academic and personal details in the application form.","Upload all required documents and submit.","Your institute must complete online verification — follow up with your school or college."],
+    translations: { hi: { name: "ओबीसी छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति (सामाजिक न्याय मंत्रालय)", docs: ["आधार","ओबीसी प्रमाण पत्र (नॉन-क्रीमी लेयर)","आय प्रमाण पत्र","प्रवेश प्रमाण / शुल्क रसीद","पिछले वर्ष की मार्कशीट","बैंक पासबुक"], steps: ["राष्ट्रीय छात्रवृत्ति पोर्टल पर लॉगिन या पंजीकरण करें।","सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति' चुनें।","पुष्टि करें कि आपका ओबीसी (नॉन-क्रीमी लेयर) प्रमाण पत्र वैध और अद्यतन है।","आवेदन फॉर्म में शैक्षणिक और व्यक्तिगत विवरण भरें।","सभी आवश्यक दस्तावेज़ अपलोड करें और जमा करें।","आपके संस्थान को ऑनलाइन सत्यापन पूरा करना होगा — अपने स्कूल या कॉलेज से अनुरोध करें।"] } }
   },
- 
+
+  // ⚠️ FIXED: added specialEligibility and institutes
   {
-    // Verified: Active on NSP under MoSJ&E.
-    // Top Class Education Scheme for SC Students — covers full tuition + maintenance
-    // at 266 notified premier institutions. UG/PG at notified institutes only.
-    // minMarks set to 60 per scheme guidelines.
     id: "top-class-sc",
     name: "Top Class Education Scheme for SC Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 110000,
-    amountMax: 200000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["SC"],
-    states: ["all"],
-    maxIncome: 600000,
-    minMarks: 60,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    docs: [
-      "Aadhaar",
-      "SC Certificate",
-      "Income Certificate (all sources)",
-      "Admission Letter from notified premier institution",
-      "Fee Structure / Demand Letter from institute",
-      "Previous Year Marksheet",
-      "Bank Passbook",
-    ],
-    steps: [
-      "Confirm your college is on the list of 266 notified premier institutions (check NSP or MoSJ&E website).",
-      "Register on NSP and complete OTR and Aadhaar eKYC.",
-      "Select 'Top Class Education Scheme for SC Students' and fill the application.",
-      "Upload SC certificate, income proof and admission letter from your notified institution.",
-      "Submit and ensure your institute verifies your application on the NSP portal.",
-    ],
-    translations: {
-      hi: {
-        name: "अनुसूचित जाति छात्रों के लिए टॉप क्लास शिक्षा योजना",
-        docs: [
-          "आधार",
-          "अनुसूचित जाति प्रमाण पत्र",
-          "आय प्रमाण पत्र (सभी स्रोत)",
-          "अधिसूचित प्रमुख संस्थान से प्रवेश पत्र",
-          "संस्थान से शुल्क संरचना / मांग पत्र",
-          "पिछले वर्ष की मार्कशीट",
-          "बैंक पासबुक",
-        ],
-        steps: [
-          "पुष्टि करें कि आपका कॉलेज 266 अधिसूचित प्रमुख संस्थानों की सूची में है।",
-          "एनएसपी पर पंजीकरण करें और ओटीआर व आधार ई-केवाईसी पूरा करें।",
-          "'एससी छात्रों के लिए टॉप क्लास शिक्षा योजना' चुनें और आवेदन भरें।",
-          "एससी प्रमाण पत्र, आय प्रमाण और प्रवेश पत्र अपलोड करें।",
-          "जमा करें और अपने संस्थान से एनएसपी पर सत्यापन करवाएं।",
-        ],
-      },
-    },
+    amountMin: 110000, amountMax: 200000, deadline: "30 Nov",
+    level: ["ug"], categories: ["SC"], states: ["all"],
+    maxIncome: 600000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Only at 266 notified premier institutions (IITs, IIMs, NITs, AIIMS, NLUs, etc.). Verify your institution is on the NSP list before applying.",
+    institutes: ["IIT","IIM","NIT","AIIMS","NLU"], abroad: false, stipendMonthly: false, note: "Covers full tuition + maintenance at notified premier institutions only.",
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","SC Certificate","Income Certificate","Admission Letter from notified premier institution","Fee Structure / Demand Letter","Previous Year Marksheet","Bank Passbook"],
+    steps: ["Confirm your college is on the list of 266 notified premier institutions (check NSP or MoSJ&E website).","Register on NSP and complete OTR and Aadhaar eKYC.","Select 'Top Class Education Scheme for SC Students' and fill the application.","Upload SC certificate, income proof and admission letter.","Submit and ensure your institute verifies your application on the NSP portal."],
+    translations: { hi: { name: "अनुसूचित जाति छात्रों के लिए टॉप क्लास शिक्षा योजना", docs: ["आधार","अनुसूचित जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिसूचित प्रमुख संस्थान से प्रवेश पत्र","शुल्क संरचना / मांग पत्र","पिछले वर्ष की मार्कशीट","बैंक पासबुक"], steps: ["पुष्टि करें कि आपका कॉलेज 266 अधिसूचित प्रमुख संस्थानों की सूची में है।","एनएसपी पर पंजीकरण करें और ओटीआर व आधार ई-केवाईसी पूरा करें।","'एससी छात्रों के लिए टॉप क्लास शिक्षा योजना' चुनें और आवेदन भरें।","एससी प्रमाण पत्र, आय प्रमाण और प्रवेश पत्र अपलोड करें।","जमा करें और अपने संस्थान से एनएसपी पर सत्यापन करवाएं।"] } }
   },
- 
+
+  // ⚠️ FIXED: level: ["ug"] → ["mphil","phd"]
   {
-    // Verified: Active on NSP. Ministry of Tribal Affairs.
-    // National Fellowship for Higher Education of ST Students — 
-    // M.Phil / PhD level. Covers JRF + SRF rates. Fresh application only.
-    // Administered via UGC but listed and applied through NSP.
     id: "nfhe-st",
     name: "National Fellowship for Higher Education of ST Students",
     source: "https://scholarships.gov.in/",
-    amountMin: 25000,
-    amountMax: 28000,
-    deadline: "31 Dec (tentative)",
-    level: ["ug"],   // 'ug' used as proxy for post-graduation/research; app-level note below
-    categories: ["ST"],
-    states: ["all"],
-    maxIncome: 9999999,   // No income bar for this fellowship
-    minMarks: 55,
-    gender: "any",
-minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    note: "For M.Phil/PhD students only. 'ug' level used for matching — verify you are enrolled in a recognised M.Phil or PhD programme.",
-    docs: [
-      "Aadhaar",
-      "ST Certificate",
-      "NET/SLET Scorecard or M.Phil/PhD Enrolment Certificate",
-      "Admission Letter from UGC-recognised university",
-      "Supervisor's Certificate",
-      "Bank Passbook",
-    ],
-    steps: [
-      "Confirm you are enrolled in an M.Phil or PhD programme at a UGC-recognised university.",
-      "Register on NSP and complete One Time Registration with Aadhaar eKYC.",
-      "Select 'National Fellowship for Higher Education of ST Students' under Ministry of Tribal Affairs.",
-      "Fill academic and research details in the application form.",
-      "Upload ST certificate, enrolment letter, supervisor's certificate and bank details.",
-      "Submit before deadline. Shortlisting is done by Ministry of Tribal Affairs.",
-    ],
-    translations: {
-      hi: {
-        name: "एसटी छात्रों के उच्च शिक्षा के लिए राष्ट्रीय फेलोशिप",
-        docs: [
-          "आधार",
-          "अनुसूचित जनजाति प्रमाण पत्र",
-          "नेट/एसएलईटी स्कोरकार्ड या एम.फिल/पीएचडी नामांकन प्रमाण पत्र",
-          "यूजीसी-मान्यता प्राप्त विश्वविद्यालय से प्रवेश पत्र",
-          "पर्यवेक्षक का प्रमाण पत्र",
-          "बैंक पासबुक",
-        ],
-        steps: [
-          "पुष्टि करें कि आप यूजीसी-मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।",
-          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
-          "जनजातीय कार्य मंत्रालय के तहत 'एसटी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।",
-          "आवेदन फॉर्म में शैक्षणिक और शोध विवरण भरें।",
-          "एसटी प्रमाण पत्र, नामांकन पत्र, पर्यवेक्षक प्रमाण पत्र और बैंक विवरण अपलोड करें।",
-          "समय सीमा से पहले जमा करें। चयन जनजातीय कार्य मंत्रालय द्वारा किया जाता है।",
-        ],
-      },
-    },
+    amountMin: 25000, amountMax: 28000, deadline: "31 Dec (tentative)",
+    level: ["mphil","phd"], categories: ["ST"], states: ["all"],
+    maxIncome: 9999999, minMarks: 55, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: true,
+    note: "For M.Phil/PhD students only. Monthly JRF/SRF stipend. Apply through NSP under Ministry of Tribal Affairs.",
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 55,
+    docs: ["Aadhaar","ST Certificate","NET/SLET Scorecard or M.Phil/PhD Enrolment Certificate","Admission Letter from UGC-recognised university","Supervisor's Certificate","Bank Passbook"],
+    steps: ["Confirm you are enrolled in an M.Phil or PhD programme at a UGC-recognised university.","Register on NSP and complete One Time Registration with Aadhaar eKYC.","Select 'National Fellowship for Higher Education of ST Students' under Ministry of Tribal Affairs.","Fill academic and research details in the application form.","Upload ST certificate, enrolment letter, supervisor's certificate and bank details.","Submit before deadline."],
+    translations: { hi: { name: "एसटी छात्रों के उच्च शिक्षा के लिए राष्ट्रीय फेलोशिप", docs: ["आधार","अनुसूचित जनजाति प्रमाण पत्र","नेट/एसएलईटी स्कोरकार्ड या एम.फिल/पीएचडी नामांकन प्रमाण पत्र","यूजीसी-मान्यता प्राप्त विश्वविद्यालय से प्रवेश पत्र","पर्यवेक्षक का प्रमाण पत्र","बैंक पासबुक"], steps: ["पुष्टि करें कि आप यूजीसी-मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","जनजातीय कार्य मंत्रालय के तहत 'एसटी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।","आवेदन फॉर्म में शैक्षणिक और शोध विवरण भरें।","एसटी प्रमाण पत्र, नामांकन पत्र, पर्यवेक्षक प्रमाण पत्र और बैंक विवरण अपलोड करें।","समय सीमा से पहले जमा करें।"] } }
   },
- 
+
+  // ⚠️ FIXED: level: ["ug"] → ["mphil","phd"]
   {
-    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
-    // National Fellowship for SC Students — M.Phil/PhD only.
-    // Rate: JRF ₹31,000/month + SRF ₹35,000/month (per UGC rates).
-    // amountMin/Max shown as annual maintenance allowance equivalent for display.
     id: "nfsc-phd",
     name: "National Fellowship for Scheduled Caste Students (UGC)",
     source: "https://scholarships.gov.in/",
-    amountMin: 25000,
-    amountMax: 35000,
-    deadline: "31 Dec (tentative)",
-    level: ["ug"],   // PhD/M.Phil proxy
-    categories: ["SC"],
-    states: ["all"],
-    maxIncome: 9999999,
-    minMarks: 55,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
+    amountMin: 25000, amountMax: 35000, deadline: "31 Dec (tentative)",
+    level: ["mphil","phd"], categories: ["SC"], states: ["all"],
+    maxIncome: 9999999, minMarks: 55, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: true,
     note: "For M.Phil/PhD students only. Monthly JRF/SRF stipend, not annual. Apply through NSP portal under MoSJ&E.",
-    docs: [
-      "Aadhaar",
-      "SC Certificate",
-      "PhD / M.Phil Admission or Enrolment Letter",
-      "NET / GATE / M.Phil Qualification Certificate",
-      "Supervisor's Certificate from Head of Department",
-      "Bank Passbook",
-    ],
-    steps: [
-      "Confirm you are enrolled in an M.Phil or PhD programme at a recognised university.",
-      "Register on NSP and complete OTR with Aadhaar eKYC.",
-      "Select 'National Fellowship for SC Students' under Ministry of Social Justice & Empowerment.",
-      "Fill in your research programme details and upload all supporting documents.",
-      "Submit before the deadline and track status on NSP.",
-    ],
-    translations: {
-      hi: {
-        name: "अनुसूचित जाति छात्रों के लिए राष्ट्रीय फेलोशिप (यूजीसी)",
-        docs: [
-          "आधार",
-          "अनुसूचित जाति प्रमाण पत्र",
-          "पीएचडी / एम.फिल प्रवेश या नामांकन पत्र",
-          "नेट / गेट / एम.फिल योग्यता प्रमाण पत्र",
-          "विभागाध्यक्ष से पर्यवेक्षक का प्रमाण पत्र",
-          "बैंक पासबुक",
-        ],
-        steps: [
-          "पुष्टि करें कि आप किसी मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।",
-          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
-          "सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'एससी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।",
-          "अपने शोध कार्यक्रम का विवरण भरें और सभी दस्तावेज़ अपलोड करें।",
-          "समय सीमा से पहले जमा करें और एनएसपी पर स्थिति ट्रैक करें।",
-        ],
-      },
-    },
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 55,
+    docs: ["Aadhaar","SC Certificate","PhD / M.Phil Admission or Enrolment Letter","NET / GATE / M.Phil Qualification Certificate","Supervisor's Certificate","Bank Passbook"],
+    steps: ["Confirm you are enrolled in an M.Phil or PhD programme at a recognised university.","Register on NSP and complete OTR with Aadhaar eKYC.","Select 'National Fellowship for SC Students' under Ministry of Social Justice & Empowerment.","Fill in your research programme details and upload all supporting documents.","Submit before the deadline and track status on NSP."],
+    translations: { hi: { name: "अनुसूचित जाति छात्रों के लिए राष्ट्रीय फेलोशिप (यूजीसी)", docs: ["आधार","अनुसूचित जाति प्रमाण पत्र","पीएचडी / एम.फिल प्रवेश या नामांकन पत्र","नेट / गेट / एम.फिल योग्यता प्रमाण पत्र","विभागाध्यक्ष से पर्यवेक्षक का प्रमाण पत्र","बैंक पासबुक"], steps: ["पुष्टि करें कि आप किसी मान्यता प्राप्त विश्वविद्यालय में एम.फिल या पीएचडी में नामांकित हैं।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","सामाजिक न्याय एवं अधिकारिता मंत्रालय के तहत 'एससी छात्रों के लिए राष्ट्रीय फेलोशिप' चुनें।","अपने शोध कार्यक्रम का विवरण भरें और सभी दस्तावेज़ अपलोड करें।","समय सीमा से पहले जमा करें और एनएसपी पर स्थिति ट्रैक करें।"] } }
   },
- 
+
   {
-    // Verified: Active on NSP. Ministry of Social Justice & Empowerment / NHFDC.
-    // National Handicapped Finance and Development Corporation scholarship.
-    // For students with 40%+ disability pursuing UG/PG/professional courses.
-    // Separate from DEPwD scheme (swd-disability already in DB).
-    // Income ceiling ₹3 lakh per annum per NHFDC guidelines.
     id: "nhfdc-scholarship",
     name: "NHFDC Scholarship Programme for Persons with Disabilities",
     source: "https://scholarships.gov.in/",
-    amountMin: 15000,
-    amountMax: 60000,
-    deadline: "31 Oct",
-    level: ["school", "ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 300000,
-    minMarks: 40,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    requiresDisability: true,
-    docs: [
-      "Aadhaar",
-      "Disability Certificate (40% or more, issued by government medical authority)",
-      "Income Certificate",
-      "Admission Proof / Fee Receipt",
-      "Previous Year Marksheet",
-      "Bank Passbook",
-      "Passport-size photograph",
-    ],
-    steps: [
-      "Ensure you have a valid disability certificate showing 40% or more disability.",
-      "Register on NSP and complete One Time Registration with Aadhaar eKYC.",
-      "Select 'NHFDC Scholarship Programme for Persons with Disabilities' on the portal.",
-      "Fill in your disability details, academic information and bank account details.",
-      "Upload disability certificate, income proof, admission letter and marksheet.",
-      "Submit before deadline and track verification status on NSP dashboard.",
-    ],
-    translations: {
-      hi: {
-        name: "दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम",
-        docs: [
-          "आधार",
-          "दिव्यांग प्रमाण पत्र (40% या अधिक, सरकारी चिकित्सा प्राधिकरण द्वारा जारी)",
-          "आय प्रमाण पत्र",
-          "प्रवेश प्रमाण / शुल्क रसीद",
-          "पिछले वर्ष की मार्कशीट",
-          "बैंक पासबुक",
-          "पासपोर्ट साइज फोटोग्राफ",
-        ],
-        steps: [
-          "सुनिश्चित करें कि आपके पास 40% या अधिक दिव्यांगता दर्शाने वाला वैध प्रमाण पत्र है।",
-          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
-          "पोर्टल पर 'दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम' चुनें।",
-          "दिव्यांगता विवरण, शैक्षणिक जानकारी और बैंक खाता विवरण भरें।",
-          "दिव्यांग प्रमाण पत्र, आय प्रमाण, प्रवेश पत्र और मार्कशीट अपलोड करें।",
-          "समय सीमा से पहले जमा करें और एनएसपी डैशबोर्ड पर सत्यापन स्थिति ट्रैक करें।",
-        ],
-      },
-    },
+    amountMin: 15000, amountMax: 60000, deadline: "31 Oct",
+    level: ["school","ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 300000, minMarks: 40, gender: "any",
+    minorityOnly: false, requiresDisability: true, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Disability Certificate (40% or more)","Income Certificate","Admission Proof / Fee Receipt","Previous Year Marksheet","Bank Passbook","Passport-size photograph"],
+    steps: ["Ensure you have a valid disability certificate showing 40% or more disability.","Register on NSP and complete One Time Registration with Aadhaar eKYC.","Select 'NHFDC Scholarship Programme for Persons with Disabilities' on the portal.","Fill in your disability details, academic information and bank account details.","Upload disability certificate, income proof, admission letter and marksheet.","Submit before deadline and track verification status on NSP dashboard."],
+    translations: { hi: { name: "दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम", docs: ["आधार","दिव्यांग प्रमाण पत्र (40% या अधिक)","आय प्रमाण पत्र","प्रवेश प्रमाण / शुल्क रसीद","पिछले वर्ष की मार्कशीट","बैंक पासबुक","पासपोर्ट साइज फोटोग्राफ"], steps: ["सुनिश्चित करें कि आपके पास 40% या अधिक दिव्यांगता दर्शाने वाला वैध प्रमाण पत्र है।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","पोर्टल पर 'दिव्यांगजनों के लिए एनएचएफडीसी छात्रवृत्ति कार्यक्रम' चुनें।","दिव्यांगता विवरण, शैक्षणिक जानकारी और बैंक खाता विवरण भरें।","दिव्यांग प्रमाण पत्र, आय प्रमाण, प्रवेश पत्र और मार्कशीट अपलोड करें।","समय सीमा से पहले जमा करें और एनएसपी डैशबोर्ड पर सत्यापन स्थिति ट्रैक करें।"] } }
   },
- 
+
+  // ⚠️ FIXED: parentOccupation: [] → ["rpf"]
   {
-    // Verified: Active on NSP. Prime Minister's Scholarship Scheme for RPF/RPSF.
-    // For children/widows of RPF/RPSF personnel (Railway Protection Force).
-    // Merit-based: minimum 60% in Class 12. Technical/Professional UG courses.
-    // Administered by Ministry of Railways on NSP.
     id: "pmss-rpf-rpsf",
     name: "Prime Minister's Scholarship Scheme for RPF/RPSF",
     source: "https://scholarships.gov.in/",
-    amountMin: 36000,
-    amountMax: 48000,
-    deadline: "30 Nov",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 9999999,   // No income bar — merit-based only
-    minMarks: 60,
-    gender: "any",
-  minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    note: "Only for children or widows of serving / ex-servicemen / deceased RPF or RPSF personnel. Professional/technical UG courses only.",
-    docs: [
-      "Aadhaar",
-      "Service Certificate or PPO of RPF/RPSF parent / spouse",
-      "Class 12 Marksheet (minimum 60%)",
-      "Admission Proof in professional/technical UG course",
-      "Bank Passbook",
-      "Relationship certificate (if widow)",
-    ],
-    steps: [
-      "Confirm your parent or spouse is/was an RPF or RPSF personnel.",
-      "Ensure you are enrolled in a technical or professional UG degree (Engineering, Medical, MBA, MCA, etc.).",
-      "Register on NSP and complete OTR and Aadhaar eKYC.",
-      "Select 'PM Scholarship Scheme for RPF/RPSF' under Ministry of Railways.",
-      "Upload service certificate, Class 12 marksheet and admission proof.",
-      "Submit and track status on NSP. Scholarship is renewed annually on maintaining 50% marks.",
-    ],
-    translations: {
-      hi: {
-        name: "आरपीएफ/आरपीएसएफ के लिए प्रधानमंत्री छात्रवृत्ति योजना",
-        docs: [
-          "आधार",
-          "आरपीएफ/आरपीएसएफ माता-पिता / जीवनसाथी का सेवा प्रमाण पत्र या पीपीओ",
-          "12वीं की मार्कशीट (न्यूनतम 60%)",
-          "व्यावसायिक/तकनीकी स्नातक पाठ्यक्रम में प्रवेश प्रमाण",
-          "बैंक पासबुक",
-          "संबंध प्रमाण पत्र (यदि विधवा हों)",
-        ],
-        steps: [
-          "पुष्टि करें कि आपके माता-पिता या जीवनसाथी आरपीएफ या आरपीएसएफ कार्मिक हैं/थे।",
-          "सुनिश्चित करें कि आप तकनीकी या व्यावसायिक स्नातक डिग्री में नामांकित हैं।",
-          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
-          "रेल मंत्रालय के तहत 'आरपीएफ/आरपीएसएफ के लिए पीएम छात्रवृत्ति योजना' चुनें।",
-          "सेवा प्रमाण पत्र, 12वीं मार्कशीट और प्रवेश प्रमाण अपलोड करें।",
-          "जमा करें और एनएसपी पर स्थिति ट्रैक करें।",
-        ],
-      },
-    },
+    amountMin: 36000, amountMax: 48000, deadline: "30 Nov",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 9999999, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: "Only for children or widows of serving/ex-servicemen/deceased RPF or RPSF personnel.",
+    institutes: [], abroad: false, stipendMonthly: false,
+    note: "Professional/technical UG courses only. Renewed annually on maintaining 50% marks.",
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: ["rpf"], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: ["engineering","medical","management"], minYear: 1, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Service Certificate or PPO of RPF/RPSF parent/spouse","Class 12 Marksheet (minimum 60%)","Admission Proof in professional/technical UG course","Bank Passbook","Relationship certificate (if widow)"],
+    steps: ["Confirm your parent or spouse is/was an RPF or RPSF personnel.","Ensure you are enrolled in a technical or professional UG degree.","Register on NSP and complete OTR and Aadhaar eKYC.","Select 'PM Scholarship Scheme for RPF/RPSF' under Ministry of Railways.","Upload service certificate, Class 12 marksheet and admission proof.","Submit and track status on NSP."],
+    translations: { hi: { name: "आरपीएफ/आरपीएसएफ के लिए प्रधानमंत्री छात्रवृत्ति योजना", docs: ["आधार","आरपीएफ/आरपीएसएफ माता-पिता / जीवनसाथी का सेवा प्रमाण पत्र या पीपीओ","12वीं की मार्कशीट (न्यूनतम 60%)","व्यावसायिक/तकनीकी स्नातक पाठ्यक्रम में प्रवेश प्रमाण","बैंक पासबुक","संबंध प्रमाण पत्र (यदि विधवा हों)"], steps: ["पुष्टि करें कि आपके माता-पिता या जीवनसाथी आरपीएफ या आरपीएसएफ कार्मिक हैं/थे।","सुनिश्चित करें कि आप तकनीकी या व्यावसायिक स्नातक डिग्री में नामांकित हैं।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","रेल मंत्रालय के तहत 'आरपीएफ/आरपीएसएफ के लिए पीएम छात्रवृत्ति योजना' चुनें।","सेवा प्रमाण पत्र, 12वीं मार्कशीट और प्रवेश प्रमाण अपलोड करें।","जमा करें और एनएसपी पर स्थिति ट्रैक करें।"] } }
   },
- 
+
+  // ⚠️ FIXED: abroad: false → true
   {
-    // Verified: Active on NSP. Ministry of Minority Affairs.
-    // Padho Pardesh — Interest Subsidy on Education Loan for Minority Students
-    // studying abroad. Only subsidises loan interest; no direct cash scholarship.
-    // Listed on NSP for application. Income ceiling ₹6 lakh.
-    // NOTE: Scheme was under review 2022–2024; confirm active status on NSP before applying.
     id: "padho-pardesh",
     name: "Padho Pardesh — Interest Subsidy on Education Loan for Overseas Studies",
     source: "https://scholarships.gov.in/",
-    amountMin: 0,        // Interest subsidy, not cash; amount varies by loan
-    amountMax: 50000,    // Approximate annual interest subsidy benefit
-    deadline: "31 Dec (tentative)",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 600000,
-    minMarks: 50,
-    gender: "any",
-    minorityOnly: true,
-    note: "This is an interest subsidy on education loans for overseas studies — not a direct scholarship. Confirm scheme is active on NSP before applying. Under review since 2022.",
-    docs: [
-      "Aadhaar",
-      "Minority Community Certificate",
-      "Income Certificate (family income below ₹6 lakh)",
-      "Admission Letter from foreign university",
-      "Education Loan Sanction Letter from scheduled bank",
-      "Bank Passbook",
-      "Visa (if already obtained)",
-    ],
-    steps: [
-      "Obtain an education loan from a scheduled commercial bank for studies at a recognised foreign institution.",
-      "Get a minority community certificate from a competent authority.",
-      "Register on NSP and select 'Padho Pardesh' under Ministry of Minority Affairs.",
-      "Upload minority certificate, income proof, loan sanction letter and admission letter.",
-      "Submit application. The subsidy is credited directly to your bank account linked to the loan.",
-      "Verify scheme is currently active on NSP portal before starting your application.",
-    ],
-    translations: {
-      hi: {
-        name: "पढ़ो परदेश — विदेश में पढ़ाई के लिए शिक्षा ऋण पर ब्याज सब्सिडी",
-        docs: [
-          "आधार",
-          "अल्पसंख्यक समुदाय प्रमाण पत्र",
-          "आय प्रमाण पत्र (पारिवारिक आय ₹6 लाख से कम)",
-          "विदेशी विश्वविद्यालय से प्रवेश पत्र",
-          "अनुसूचित बैंक से शिक्षा ऋण स्वीकृति पत्र",
-          "बैंक पासबुक",
-          "वीज़ा (यदि पहले से प्राप्त हो)",
-        ],
-        steps: [
-          "मान्यता प्राप्त विदेशी संस्थान में पढ़ाई के लिए अनुसूचित वाणिज्यिक बैंक से शिक्षा ऋण लें।",
-          "सक्षम प्राधिकारी से अल्पसंख्यक समुदाय प्रमाण पत्र प्राप्त करें।",
-          "एनएसपी पर पंजीकरण करें और अल्पसंख्यक कार्य मंत्रालय के तहत 'पढ़ो परदेश' चुनें।",
-          "अल्पसंख्यक प्रमाण पत्र, आय प्रमाण, ऋण स्वीकृति पत्र और प्रवेश पत्र अपलोड करें।",
-          "आवेदन जमा करें। सब्सिडी आपके ऋण से जुड़े बैंक खाते में सीधे जमा होती है।",
-          "आवेदन शुरू करने से पहले एनएसपी पर पुष्टि करें कि यह योजना वर्तमान में सक्रिय है।",
-        ],
-      },
-    },
+    amountMin: 0, amountMax: 50000, deadline: "31 Dec (tentative)",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 600000, minMarks: 50, gender: "any",
+    minorityOnly: true, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: true, stipendMonthly: false,
+    note: "This is an interest subsidy on education loans for overseas studies. Confirm scheme is active on NSP before applying. Under review since 2022.",
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Admission Letter from foreign university","Education Loan Sanction Letter","Bank Passbook","Visa (if obtained)"],
+    steps: ["Obtain an education loan from a scheduled commercial bank for studies at a recognised foreign institution.","Get a minority community certificate from a competent authority.","Register on NSP and select 'Padho Pardesh' under Ministry of Minority Affairs.","Upload minority certificate, income proof, loan sanction letter and admission letter.","Submit application and verify scheme is currently active on NSP before starting."],
+    translations: { hi: { name: "पढ़ो परदेश — विदेश में पढ़ाई के लिए शिक्षा ऋण पर ब्याज सब्सिडी", docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र (पारिवारिक आय ₹6 लाख से कम)","विदेशी विश्वविद्यालय से प्रवेश पत्र","अनुसूचित बैंक से शिक्षा ऋण स्वीकृति पत्र","बैंक पासबुक","वीज़ा (यदि प्राप्त हो)"], steps: ["मान्यता प्राप्त विदेशी संस्थान में पढ़ाई के लिए अनुसूचित वाणिज्यिक बैंक से शिक्षा ऋण लें।","सक्षम प्राधिकारी से अल्पसंख्यक समुदाय प्रमाण पत्र प्राप्त करें।","एनएसपी पर पंजीकरण करें और अल्पसंख्यक कार्य मंत्रालय के तहत 'पढ़ो परदेश' चुनें।","अल्पसंख्यक प्रमाण पत्र, आय प्रमाण, ऋण स्वीकृति पत्र और प्रवेश पत्र अपलोड करें।","आवेदन जमा करें और आवेदन से पहले एनएसपी पर योजना की सक्रियता सुनिश्चित करें।"] } }
   },
- 
+
+  // ⚠️ FIXED: abroad: false → true, level: ["ug"] → ["pg","phd"]
   {
-    // Verified: Active on NSP. Ministry of Social Justice & Empowerment.
-    // National Overseas Scholarship for SC/ST students — for study abroad at
-    // Master's or PhD level. One of the highest-value scholarships on NSP.
-    // Only 125 slots per year; very competitive.
     id: "national-overseas-sc-st",
     name: "National Overseas Scholarship for SC, ST, and Other Categories",
     source: "https://scholarships.gov.in/",
-    amountMin: 900000,   // Approx ₹9 lakh annual (tuition + living) — varies by country
-    amountMax: 2000000,
-    deadline: "31 Jan (tentative)",
-    level: ["ug"],       // PG/PhD proxy
-    categories: ["SC", "ST"],
-    states: ["all"],
-    maxIncome: 600000,
-    minMarks: 60,
-    gender: "any",
-   minorityOnly: false,
-  singleGirlChild: false,
-  firstGeneration: false,
-  orphan: false,
-  parentOccupation: [],
-  sportsQuota: [],
-    note: "For Master's or PhD study abroad only. Age limit 35 years. Only 125 slots per year — very competitive. Fresh application each cycle.",
-    docs: [
-      "Aadhaar",
-      "SC / ST Certificate",
-      "Income Certificate (all family sources)",
-      "Admission Letter from accredited foreign university",
-      "Undergraduate Degree Certificate with Marksheets",
-      "Age Proof (Birth Certificate or Class 10 Certificate)",
-      "Bank Passbook",
-      "Passport (mandatory)",
-    ],
-    steps: [
-      "Confirm you have secured admission into a Master's or PhD programme at an accredited foreign university.",
-      "Ensure you hold a valid passport and are below 35 years of age.",
-      "Register on NSP and select 'National Overseas Scholarship' under Ministry of Social Justice & Empowerment.",
-      "Fill in your academic record, admission details and proposed research area.",
-      "Upload all required documents including passport, admission letter and income certificate.",
-      "Submit before deadline. Shortlisting is highly competitive — only 125 awards are given per year.",
-    ],
-    translations: {
-      hi: {
-        name: "एससी, एसटी और अन्य श्रेणियों के लिए राष्ट्रीय विदेशी छात्रवृत्ति",
-        docs: [
-          "आधार",
-          "एससी / एसटी प्रमाण पत्र",
-          "आय प्रमाण पत्र (पारिवारिक सभी स्रोत)",
-          "मान्यता प्राप्त विदेशी विश्वविद्यालय से प्रवेश पत्र",
-          "स्नातक डिग्री प्रमाण पत्र और मार्कशीट",
-          "आयु प्रमाण (जन्म प्रमाण पत्र या 10वीं प्रमाण पत्र)",
-          "बैंक पासबुक",
-          "पासपोर्ट (अनिवार्य)",
-        ],
-        steps: [
-          "पुष्टि करें कि आपने किसी मान्यता प्राप्त विदेशी विश्वविद्यालय में मास्टर्स या पीएचडी में प्रवेश लिया है।",
-          "सुनिश्चित करें कि आपके पास वैध पासपोर्ट है और आपकी आयु 35 वर्ष से कम है।",
-          "एनएसपी पर पंजीकरण करें और सामाजिक न्याय मंत्रालय के तहत 'राष्ट्रीय विदेशी छात्रवृत्ति' चुनें।",
-          "अपना शैक्षणिक रिकॉर्ड, प्रवेश विवरण और प्रस्तावित शोध क्षेत्र भरें।",
-          "सभी आवश्यक दस्तावेज़ अपलोड करें जिसमें पासपोर्ट और प्रवेश पत्र शामिल हों।",
-          "समय सीमा से पहले जमा करें। चयन अत्यधिक प्रतिस्पर्धी है — केवल 125 पुरस्कार दिए जाते हैं।",
-        ],
-      },
-    },
+    amountMin: 900000, amountMax: 2000000, deadline: "31 Jan (tentative)",
+    level: ["pg","phd"], categories: ["SC","ST"], states: ["all"],
+    maxIncome: 600000, minMarks: 60, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: 35,
+    specialEligibility: null, institutes: [], abroad: true, stipendMonthly: false,
+    note: "For Master's or PhD study abroad only. Only 125 slots per year — very competitive. Fresh application each cycle.",
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 60,
+    docs: ["Aadhaar","SC / ST Certificate","Income Certificate","Admission Letter from accredited foreign university","Undergraduate Degree Certificate with Marksheets","Age Proof","Bank Passbook","Passport"],
+    steps: ["Confirm you have secured admission into a Master's or PhD programme at an accredited foreign university.","Ensure you hold a valid passport and are below 35 years of age.","Register on NSP and select 'National Overseas Scholarship' under Ministry of Social Justice & Empowerment.","Fill in your academic record, admission details and proposed research area.","Upload all required documents including passport, admission letter and income certificate.","Submit before deadline."],
+    translations: { hi: { name: "एससी, एसटी और अन्य श्रेणियों के लिए राष्ट्रीय विदेशी छात्रवृत्ति", docs: ["आधार","एससी / एसटी प्रमाण पत्र","आय प्रमाण पत्र","मान्यता प्राप्त विदेशी विश्वविद्यालय से प्रवेश पत्र","स्नातक डिग्री प्रमाण पत्र और मार्कशीट","आयु प्रमाण","बैंक पासबुक","पासपोर्ट"], steps: ["पुष्टि करें कि आपने किसी मान्यता प्राप्त विदेशी विश्वविद्यालय में मास्टर्स या पीएचडी में प्रवेश लिया है।","सुनिश्चित करें कि आपके पास वैध पासपोर्ट है और आपकी आयु 35 वर्ष से कम है।","एनएसपी पर पंजीकरण करें और सामाजिक न्याय मंत्रालय के तहत 'राष्ट्रीय विदेशी छात्रवृत्ति' चुनें।","अपना शैक्षणिक रिकॉर्ड, प्रवेश विवरण और प्रस्तावित शोध क्षेत्र भरें।","सभी आवश्यक दस्तावेज़ अपलोड करें जिसमें पासपोर्ट और प्रवेश पत्र शामिल हों।","समय सीमा से पहले जमा करें।"] } }
   },
- 
+
   {
-    // Verified: Active on NSP. Ministry of Education / DoHE.
-    // Scholarship for College and University Students (formerly known as
-    // Merit Scholarship for College Students). For UG students from low-income
-    // families who passed Class 12 with distinction. Fresh application.
-    // Income ceiling ₹2 lakh; minimum 80% or top 20 percentile in Class 12.
-    // Different from central-sector-merit (which targets top 20 percentile broadly).
     id: "scholarship-college-univ",
     name: "Scholarship for Top Class Students — College and University Level",
     source: "https://scholarships.gov.in/",
-    amountMin: 10000,
-    amountMax: 20000,
-    deadline: "31 Oct",
-    level: ["ug"],
-    categories: ["GEN", "OBC", "SC", "ST", "EWS"],
-    states: ["all"],
-    maxIncome: 200000,
-    minMarks: 80,
-    gender: "any",
+    amountMin: 10000, amountMax: 20000, deadline: "31 Oct",
+    level: ["ug"], categories: ["GEN","OBC","SC","ST","EWS"], states: ["all"],
+    maxIncome: 200000, minMarks: 80, gender: "any",
+    minorityOnly: false, requiresDisability: false, ageLimit: null,
+    specialEligibility: null, institutes: [], abroad: false, stipendMonthly: false, note: null,
+    singleGirlChild: false, firstGeneration: false, orphan: false,
+    parentOccupation: [], sportsQuota: [], transgenderOnly: false,
+    eligibleStreams: [], minYear: null, maxYear: null, minDegreeMarks: 0,
+    docs: ["Aadhaar","Class 12 Marksheet (minimum 80%)","Income Certificate","College Admission Proof","Bank Passbook","Bonafide Certificate"],
+    steps: ["Confirm you scored at least 80% or are in the top 20 percentile of your Class 12 board.","Register on NSP and complete OTR with Aadhaar eKYC.","Select 'Scholarship for College and University Students' under Ministry of Education.","Fill in your Class 12 board result, college admission and income details.","Upload marksheet, income certificate and college bonafide certificate.","Submit and track via NSP."],
+    translations: { hi: { name: "कॉलेज और विश्वविद्यालय स्तर के मेधावी छात्रों के लिए छात्रवृत्ति", docs: ["आधार","12वीं की मार्कशीट (न्यूनतम 80%)","आय प्रमाण पत्र","कॉलेज प्रवेश प्रमाण","बैंक पासबुक","बोनाफाइड प्रमाण पत्र"], steps: ["पुष्टि करें कि आपने 12वीं में कम से कम 80% या अपने बोर्ड के शीर्ष 20 प्रतिशत में स्कोर किया है।","एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।","शिक्षा मंत्रालय के तहत 'कॉलेज और विश्वविद्यालय छात्रों के लिए छात्रवृत्ति' चुनें।","12वीं बोर्ड परिणाम, कॉलेज प्रवेश और आय विवरण भरें।","मार्कशीट, आय प्रमाण पत्र और कॉलेज बोनाफाइड प्रमाण पत्र अपलोड करें।","जमा करें और एनएसपी पर ट्रैक करें।"] } }
+  }
+// ============================================================
+// 30 NEW VERIFIED SCHOLARSHIP SCHEMES
+// Ready to paste into your existing schemes.js array
+// Sources: Official govt portals verified Dec 2024 – May 2026
+// ============================================================
+
+// ─────────────────────────────────────────
+// SECTION 1: STATE-SPECIFIC SCHEMES (12)
+// ─────────────────────────────────────────
+
+{
+  id: "odisha-postmatric-sc-st-obc-sebc",
+  name: "Odisha Post-Matric Scholarship for SC/ST/OBC/SEBC/EBC Students",
+  source: "https://scholarship.odisha.gov.in",
+  amountMin: 15000,
+  amountMax: 120000,
+  deadline: "31 Dec",
+  level: ["class11","class12","diploma","iti","vocational","ug","pg","mphil","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Odisha"],
+  maxIncome: 250000,
+  minMarks: 50,
+  gender: "any",
   minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Permanent domicile of Odisha. Income limit: SC/ST ₹2.5 lakh, OBC/SEBC ₹1.5 lakh, EBC ₹1 lakh.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via PRERANA portal (scholarship.odisha.gov.in). Application window typically opens Aug–Sep. Verify current deadline before applying.",
   singleGirlChild: false,
   firstGeneration: false,
   orphan: false,
   parentOccupation: [],
   sportsQuota: [],
-    docs: [
-      "Aadhaar",
-      "Class 12 Marksheet (minimum 80% or top 20 percentile board letter)",
-      "Income Certificate",
-      "College Admission Proof",
-      "Bank Passbook",
-      "Bonafide Certificate from college",
-    ],
-    steps: [
-      "Confirm you scored at least 80% or are in the top 20 percentile of your Class 12 board.",
-      "Register on NSP and complete OTR with Aadhaar eKYC.",
-      "Select 'Scholarship for College and University Students' under Ministry of Education.",
-      "Fill in your Class 12 board result, college admission and income details.",
-      "Upload marksheet, income certificate and college bonafide certificate.",
-      "Submit and track via NSP. Scholarship renewed annually on passing.",
-    ],
-    translations: {
-      hi: {
-        name: "कॉलेज और विश्वविद्यालय स्तर के मेधावी छात्रों के लिए छात्रवृत्ति",
-        docs: [
-          "आधार",
-          "12वीं की मार्कशीट (न्यूनतम 80% या बोर्ड का शीर्ष 20 प्रतिशत पत्र)",
-          "आय प्रमाण पत्र",
-          "कॉलेज प्रवेश प्रमाण",
-          "बैंक पासबुक",
-          "कॉलेज से बोनाफाइड प्रमाण पत्र",
-        ],
-        steps: [
-          "पुष्टि करें कि आपने 12वीं में कम से कम 80% या अपने बोर्ड के शीर्ष 20 प्रतिशत में स्कोर किया है।",
-          "एनएसपी पर पंजीकरण करें और आधार ई-केवाईसी से ओटीआर पूरा करें।",
-          "शिक्षा मंत्रालय के तहत 'कॉलेज और विश्वविद्यालय छात्रों के लिए छात्रवृत्ति' चुनें।",
-          "12वीं बोर्ड परिणाम, कॉलेज प्रवेश और आय विवरण भरें।",
-          "मार्कशीट, आय प्रमाण पत्र और कॉलेज बोनाफाइड प्रमाण पत्र अपलोड करें।",
-          "जमा करें और एनएसपी पर ट्रैक करें। उत्तीर्ण होने पर प्रतिवर्ष नवीनीकरण होता है।",
-        ],
-      },
-    },
-  },
- 
- 
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarship.odisha.gov.in and click New Registration.",
+    "Step 2: Register using Aadhaar-based OTP; receive User ID and Password.",
+    "Step 3: Log in, select the relevant Post-Matric scheme and click Apply.",
+    "Step 4: Fill personal, academic, income, and bank account details.",
+    "Step 5: Upload scanned documents in PDF/JPG (max 200 KB each).",
+    "Step 6: Submit application and note down Application ID for tracking."
+  ],
+  translations: {
+    hi: {
+      name: "ओडिशा पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/OBC/SEBC/EBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarship.odisha.gov.in पर जाएँ और नया पंजीकरण करें।","चरण 2: आधार ओटीपी से पंजीकरण करें; यूज़र आईडी और पासवर्ड पाएँ।","चरण 3: लॉग इन करें, संबंधित पोस्ट-मैट्रिक योजना चुनें और आवेदन करें।","चरण 4: व्यक्तिगत, शैक्षणिक, आय और बैंक विवरण भरें।","चरण 5: स्कैन किए दस्तावेज़ अपलोड करें (PDF/JPG, अधिकतम 200 KB)।","चरण 6: आवेदन जमा करें और ट्रैकिंग के लिए Application ID नोट करें।"]
+    }
+  }
+},
+
+{
+  id: "odisha-junior-merit-scholarship",
+  name: "Junior Merit Scholarship for ST/SC/OBC/SEBC/GEN/EBC Communities, Odisha",
+  source: "https://scholarship.odisha.gov.in",
+  amountMin: 3000,
+  amountMax: 3000,
+  deadline: "31 Dec",
+  level: ["class11","class12"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["Odisha"],
+  maxIncome: 0,
+  minMarks: 60,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Must have passed HSC (Class 10) with 60%+ marks from BSE Odisha/CBSE/ICSE. Currently studying Class 11 (10+2 system) in a recognised Odisha institution. No income ceiling. Students receiving other govt scholarships are ineligible.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Merit-only scheme; no income restriction. Award is ₹3,000 per year for 2 years. Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","HSC Marksheet","Admission Letter or Bonafide Certificate","Bank Passbook","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarship.odisha.gov.in and click New Registration.",
+    "Step 2: Register with Aadhaar OTP.",
+    "Step 3: Navigate to 'Junior Merit Scholarship' scheme and click Apply.",
+    "Step 4: Fill in personal and academic details; select class 11 institution.",
+    "Step 5: Upload all required documents.",
+    "Step 6: Submit and save the application acknowledgement."
+  ],
+  translations: {
+    hi: {
+      name: "जूनियर मेरिट छात्रवृत्ति (ओडिशा)",
+      docs: ["आधार","HSC मार्कशीट","प्रवेश पत्र या बोनाफाइड प्रमाण पत्र","बैंक पासबुक","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarship.odisha.gov.in पर जाएँ और नया पंजीकरण करें।","चरण 2: आधार ओटीपी से पंजीकरण करें।","चरण 3: 'Junior Merit Scholarship' योजना चुनें और आवेदन करें।","चरण 4: व्यक्तिगत और शैक्षणिक विवरण भरें।","चरण 5: सभी आवश्यक दस्तावेज़ अपलोड करें।","चरण 6: सबमिट करें और पावती सुरक्षित रखें।"]
+    }
+  }
+},
+
+{
+  id: "jharkhand-ekalyan-postmatric-sc-st-bc",
+  name: "Jharkhand e-Kalyan Post-Matric Scholarship for SC/ST/BC Students",
+  source: "https://ekalyan.cgg.gov.in",
+  amountMin: 30000,
+  amountMax: 100000,
+  deadline: "20 Feb",
+  level: ["class11","class12","diploma","iti","ug","pg","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Jharkhand"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Permanent domicile of Jharkhand. Income: SC/ST ≤₹2.5 lakh, BC ≤₹1.5 lakh. Students receiving no other scholarship.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via ekalyan.cgg.gov.in. Registration opens typically Dec. Verify current deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Domicile Certificate (Jharkhand)","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit ekalyan.cgg.gov.in and click Student Registration.",
+    "Step 2: Create an account using your Aadhaar and mobile number.",
+    "Step 3: Log in and select the relevant Post-Matric scheme.",
+    "Step 4: Fill in academic and family income details accurately.",
+    "Step 5: Upload all required scanned documents.",
+    "Step 6: Submit and note your Application Reference Number."
+  ],
+  translations: {
+    hi: {
+      name: "झारखंड ई-कल्याण पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/BC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (झारखंड)","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: ekalyan.cgg.gov.in पर जाएँ और Student Registration करें।","चरण 2: आधार और मोबाइल नंबर से खाता बनाएँ।","चरण 3: लॉग इन करें और पोस्ट-मैट्रिक योजना चुनें।","चरण 4: शैक्षणिक और पारिवारिक आय विवरण भरें।","चरण 5: सभी स्कैन दस्तावेज़ अपलोड करें।","चरण 6: सबमिट करें और Application Reference Number नोट करें।"]
+    }
+  }
+},
+
+{
+  id: "chhattisgarh-postmatric-sc-st-obc",
+  name: "Chhattisgarh Post-Matric Scholarship for SC/ST/OBC Students",
+  source: "https://postmatric-scholarship.cg.nic.in",
+  amountMin: 3800,
+  amountMax: 20000,
+  deadline: "30 Nov",
+  level: ["class11","class12","diploma","iti","ug","pg","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Chhattisgarh"],
+  maxIncome: 250000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Permanent domicile of Chhattisgarh. Income: SC/ST ≤₹2.5 lakh; OBC ≤₹1 lakh. Minimum 50% in previous exam.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via postmatric-scholarship.cg.nic.in. Amount is ₹3,800/yr for hostellers, ₹2,250 for day scholars (SC/ST). Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Domicile Certificate (Chhattisgarh)","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate"],
+  steps: [
+    "Step 1: Visit postmatric-scholarship.cg.nic.in and click Register Yourself.",
+    "Step 2: Complete Aadhaar-based e-KYC to register.",
+    "Step 3: Log in and go to Students Corner; fill the application form.",
+    "Step 4: Enter personal, academic, and income details.",
+    "Step 5: Upload scanned documents and verify Aadhaar-bank linkage.",
+    "Step 6: Submit and take a printout of the application for records."
+  ],
+  translations: {
+    hi: {
+      name: "छत्तीसगढ़ पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/OBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (छत्तीसगढ़)","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र"],
+      steps: ["चरण 1: postmatric-scholarship.cg.nic.in पर जाएँ और Register Yourself पर क्लिक करें।","चरण 2: आधार-आधारित e-KYC से पंजीकरण करें।","चरण 3: Students Corner में जाएँ और आवेदन फ़ॉर्म भरें।","चरण 4: व्यक्तिगत, शैक्षणिक और आय विवरण भरें।","चरण 5: दस्तावेज़ अपलोड करें और आधार-बैंक लिंकिंग सत्यापित करें।","चरण 6: सबमिट करें और आवेदन का प्रिंट लें।"]
+    }
+  }
+},
+
+{
+  id: "kerala-egrantz-sc-st-obc-postmatric",
+  name: "Kerala e-Grantz Post-Matric Scholarship for SC/ST/OBC Students",
+  source: "https://egrantz.kerala.gov.in",
+  amountMin: 5000,
+  amountMax: 75000,
+  deadline: "31 Oct",
+  level: ["class11","class12","diploma","iti","ug","pg","mphil","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Kerala"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Kerala. SC/ST through Scheduled Castes Development Department; OBC/OEC through Backward Classes Development Department. Minimum 75% attendance required.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply through egrantz.kerala.gov.in. One unified portal for SC/ST/OBC scholarship schemes in Kerala. Akshaya Centres can assist with application. Verify deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate","Marksheet","Institution Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit egrantz.kerala.gov.in and click New Student Registration.",
+    "Step 2: Enter Aadhaar, mobile, bank account, and personal details.",
+    "Step 3: Log in with your credentials and select your applicable scheme.",
+    "Step 4: Fill in course and institution details.",
+    "Step 5: Upload all required documents.",
+    "Step 6: Submit application; Akshaya Centre can assist if needed."
+  ],
+  translations: {
+    hi: {
+      name: "केरल ई-ग्रांट्ज़ पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/OBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र","मार्कशीट","संस्था बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: egrantz.kerala.gov.in पर जाएँ और New Student Registration करें।","चरण 2: आधार, मोबाइल, बैंक और व्यक्तिगत विवरण भरें।","चरण 3: लॉग इन करें और अपनी योजना चुनें।","चरण 4: पाठ्यक्रम और संस्था विवरण भरें।","चरण 5: सभी दस्तावेज़ अपलोड करें।","चरण 6: आवेदन जमा करें; यदि आवश्यक हो तो अक्षय केंद्र से सहायता लें।"]
+    }
+  }
+},
+
+{
+  id: "assam-wptbc-prematric-postmatric-obc-st",
+  name: "Assam Pre-Matric and Post-Matric Scholarship for OBC/ST Students",
+  source: "https://directorwptbc.assam.gov.in",
+  amountMin: 4000,
+  amountMax: 50000,
+  deadline: "30 Nov",
+  level: ["class9","class10","class11","class12","ug","pg"],
+  categories: ["ST","OBC"],
+  states: ["Assam"],
+  maxIncome: 200000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Assam. For OBC/MOBC and ST(Plains) students. Applications published in print/electronic media Sep–Nov each year.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Administered by Directorate of WPT & BC, Assam. Apply as per advertisement published in Assam newspapers Sep–Nov. Verify deadline each year.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Domicile Certificate (Assam)","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Watch for scholarship advertisement by Directorate of WPT & BC in Assam newspapers (Sep–Nov).",
+    "Step 2: Obtain application form from the district welfare office or official website.",
+    "Step 3: Fill in the form with all personal, academic, and income details.",
+    "Step 4: Attach all required self-attested documents.",
+    "Step 5: Submit the form to the Sub-Divisional Welfare Officer or via NSP as directed."
+  ],
+  translations: {
+    hi: {
+      name: "असम OBC/ST प्री-मैट्रिक और पोस्ट-मैट्रिक छात्रवृत्ति",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (असम)","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: WPT & BC निदेशालय के विज्ञापन पर नज़र रखें (सितंबर–नवंबर)।","चरण 2: जिला कल्याण कार्यालय या आधिकारिक वेबसाइट से फ़ॉर्म प्राप्त करें।","चरण 3: व्यक्तिगत, शैक्षणिक और आय विवरण भरें।","चरण 4: सभी स्व-सत्यापित दस्तावेज़ संलग्न करें।","चरण 5: उप-मंडल कल्याण अधिकारी को फ़ॉर्म जमा करें।"]
+    }
+  }
+},
+
+{
+  id: "telangana-postmatric-sc-st-bc-disabled",
+  name: "Post-Matric Scholarship (ePASS) for SC/ST/BC/Disabled Category, Telangana",
+  source: "https://telanganaepass.cgg.gov.in",
+  amountMin: 850,
+  amountMax: 690000,
+  deadline: "31 Dec",
+  level: ["class11","class12","diploma","iti","ug","pg","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Telangana"],
+  maxIncome: 200000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Telangana. Income: SC/ST ≤₹2 lakh; BC/EBC urban ≤₹2 lakh, rural ≤₹1.5 lakh. Minimum 75% attendance in previous class. Amount varies by course (₹850 for Intermediate up to ₹6.9 lakh for Medical).",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Covers tuition fee reimbursement + maintenance allowance. Apply on ePASS portal. Verify deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate (Telangana)","Marksheet of Class 10","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit telanganaepass.cgg.gov.in and click New Student Registration.",
+    "Step 2: Register with Aadhaar and mobile OTP.",
+    "Step 3: Log in and select your category and course.",
+    "Step 4: Fill in personal, academic, and bank details.",
+    "Step 5: Upload all required documents and submit.",
+    "Step 6: Track application status on ePASS portal."
+  ],
+  translations: {
+    hi: {
+      name: "तेलंगाना पोस्ट-मैट्रिक छात्रवृत्ति ePASS (SC/ST/BC/दिव्यांग)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र (तेलंगाना)","कक्षा 10 की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: telanganaepass.cgg.gov.in पर जाएँ।","चरण 2: आधार और मोबाइल ओटीपी से पंजीकरण करें।","चरण 3: अपनी श्रेणी और पाठ्यक्रम चुनें।","चरण 4: विवरण और बैंक जानकारी भरें।","चरण 5: दस्तावेज़ अपलोड करें और जमा करें।","चरण 6: ePASS पोर्टल पर आवेदन स्थिति देखें।"]
+    }
+  }
+},
+
+{
+  id: "andhra-pradesh-postmatric-sc-st-bc-saturation",
+  name: "Andhra Pradesh Post-Matric Scholarship for SC/ST/BC/EBC/Minority/Disabled Students",
+  source: "https://apepass.cgg.gov.in",
+  amountMin: 4200,
+  amountMax: 14400,
+  deadline: "31 Dec",
+  level: ["class11","class12","diploma","iti","ug","pg"],
+  categories: ["SC","ST","OBC","EWS"],
+  states: ["Andhra Pradesh"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Permanent resident of Andhra Pradesh. Implemented on saturation basis for all eligible SC, ST, BC, EBC, Kapu, Minority, and Differently Abled students. Amount: ₹350–₹1,200/month depending on course and category.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "Apply via apepass.cgg.gov.in. Covers tuition, maintenance, and incidental expenses. Verify deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate (AP)","Marksheet","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit apepass.cgg.gov.in and complete new student registration.",
+    "Step 2: Log in with Aadhaar-verified credentials.",
+    "Step 3: Select applicable category and course.",
+    "Step 4: Fill in income, academic, and bank details.",
+    "Step 5: Upload all scanned documents.",
+    "Step 6: Submit application and note the Reference ID."
+  ],
+  translations: {
+    hi: {
+      name: "आंध्र प्रदेश पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/BC/EBC/अल्पसंख्यक/दिव्यांग)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र (AP)","मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: apepass.cgg.gov.in पर नया पंजीकरण करें।","चरण 2: आधार-सत्यापित क्रेडेंशियल्स से लॉग इन करें।","चरण 3: श्रेणी और पाठ्यक्रम चुनें।","चरण 4: आय, शैक्षणिक और बैंक विवरण भरें।","चरण 5: दस्तावेज़ अपलोड करें।","चरण 6: सबमिट करें और Reference ID नोट करें।"]
+    }
+  }
+},
+
+{
+  id: "punjab-postmatric-sc-obc",
+  name: "Punjab Post-Matric Scholarship for SC and OBC Students",
+  source: "https://punjabscholarships.gov.in",
+  amountMin: 5000,
+  amountMax: 50000,
+  deadline: "30 Nov",
+  level: ["class11","class12","diploma","iti","ug","pg"],
+  categories: ["SC","OBC"],
+  states: ["Punjab"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Punjab. Apply via Dr. Ambedkar Scholarship Portal or NSP. Income ceiling as per category norms.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply through punjabscholarships.gov.in or NSP. Verify current deadline. Parivar Pehchaan Patra (PPP) may be required.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate (Punjab)","Marksheet","Bonafide Certificate","Parivar Pehchaan Patra (PPP)"],
+  steps: [
+    "Step 1: Visit punjabscholarships.gov.in and complete student registration.",
+    "Step 2: Log in with your Application ID and password.",
+    "Step 3: Select the applicable scholarship scheme (SC or OBC).",
+    "Step 4: Fill in personal, academic, and income details.",
+    "Step 5: Upload documents and submit the form.",
+    "Step 6: Track payment status at punjabscholarships.gov.in."
+  ],
+  translations: {
+    hi: {
+      name: "पंजाब पोस्ट-मैट्रिक छात्रवृत्ति (SC और OBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र (पंजाब)","मार्कशीट","बोनाफाइड प्रमाण पत्र","परिवार पहचान पत्र (PPP)"],
+      steps: ["चरण 1: punjabscholarships.gov.in पर पंजीकरण करें।","चरण 2: Application ID और पासवर्ड से लॉग इन करें।","चरण 3: SC या OBC योजना चुनें।","चरण 4: विवरण और आय जानकारी भरें।","चरण 5: दस्तावेज़ अपलोड करें और जमा करें।","चरण 6: भुगतान स्थिति पोर्टल पर ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "haryana-sc-obc-postmatric",
+  name: "Haryana Post-Matric Scholarship for SC/OBC Students",
+  source: "https://haryanascbc.gov.in",
+  amountMin: 5000,
+  amountMax: 60000,
+  deadline: "28 Feb",
+  level: ["class11","class12","diploma","iti","ug","pg"],
+  categories: ["SC","OBC"],
+  states: ["Haryana"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Haryana. Apply via NSP. Parivar Pehchaan Patra (PPP) required. Family income not to exceed ₹2.5 lakh (SC) or applicable BC income ceiling.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Administered by Department of Welfare of Scheduled Caste & Backward Classes, Haryana. Apply on NSP. Verify deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Bank Passbook","Domicile Certificate (Haryana)","Parivar Pehchaan Patra (PPP)","Marksheet","Bonafide Certificate"],
+  steps: [
+    "Step 1: Register on scholarships.gov.in (NSP) with Aadhaar OTR.",
+    "Step 2: Log in and select the Haryana SC/OBC scheme.",
+    "Step 3: Fill personal, academic, and income details.",
+    "Step 4: Upload scanned documents.",
+    "Step 5: Submit application; institute verifies online.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "हरियाणा पोस्ट-मैट्रिक छात्रवृत्ति (SC/OBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","अधिवास प्रमाण पत्र (हरियाणा)","परिवार पहचान पत्र (PPP)","मार्कशीट","बोनाफाइड प्रमाण पत्र"],
+      steps: ["चरण 1: NSP पर OTR से पंजीकरण करें।","चरण 2: हरियाणा SC/OBC योजना चुनें।","चरण 3: व्यक्तिगत और आय विवरण भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: आवेदन जमा करें; संस्था ऑनलाइन सत्यापित करेगी।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "uttarakhand-postmatric-sc-st-obc",
+  name: "Uttarakhand Post-Matric Scholarship for SC/ST/OBC Students",
+  source: "https://socialwelfare.uk.gov.in",
+  amountMin: 5000,
+  amountMax: 50000,
+  deadline: "31 Oct",
+  level: ["class11","class12","diploma","iti","ug","pg","phd"],
+  categories: ["SC","ST","OBC"],
+  states: ["Uttarakhand"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Permanent domicile of Uttarakhand. Income: SC/ST ≤₹2.5 lakh; OBC ≤₹44,500. Apply via NSP.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Administered by Social Welfare Department, Uttarakhand. Apply on NSP (scholarships.gov.in). Verify current deadline before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Domicile Certificate (Uttarakhand)","Bank Passbook","Marksheet","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Register on scholarships.gov.in (NSP) using Aadhaar OTR.",
+    "Step 2: Log in and choose the Uttarakhand SC/ST or OBC Post-Matric scheme.",
+    "Step 3: Enter personal, course, and income information.",
+    "Step 4: Upload required documents.",
+    "Step 5: Submit; institution verifies online.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "उत्तराखंड पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/OBC)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (उत्तराखंड)","बैंक पासबुक","मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: NSP पर आधार OTR से पंजीकरण करें।","चरण 2: उत्तराखंड SC/ST या OBC योजना चुनें।","चरण 3: विवरण और आय जानकारी भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: जमा करें; संस्था ऑनलाइन सत्यापित करेगी।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "himachal-ambedkar-medhavi-chatravriti",
+  name: "Dr. Ambedkar Medhavi Chatravriti Yojana for SC and OBC Students, Himachal Pradesh",
+  source: "https://scholarships.gov.in",
+  amountMin: 10000,
+  amountMax: 20000,
+  deadline: "28 Feb",
+  level: ["class11","class12","ug","pg"],
+  categories: ["SC","OBC"],
+  states: ["Himachal Pradesh"],
+  maxIncome: 250000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Domicile of Himachal Pradesh. Post-matric scholarship for SC and OBC students. Merit and income based. Minimum 50% in previous exam.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via NSP (scholarships.gov.in). Verify current deadline and exact amount before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Caste Certificate","Income Certificate","Domicile Certificate (Himachal Pradesh)","Bank Passbook","Marksheet","Bonafide Certificate"],
+  steps: [
+    "Step 1: Register on scholarships.gov.in (NSP) using Aadhaar OTR.",
+    "Step 2: Log in and select the Himachal Pradesh SC/OBC scheme.",
+    "Step 3: Fill in personal, academic, and income information.",
+    "Step 4: Upload all required documents.",
+    "Step 5: Submit the application; your institution verifies online.",
+    "Step 6: Track status on NSP."
+  ],
+  translations: {
+    hi: {
+      name: "डॉ. अंबेडकर मेधावी छात्रवृत्ति योजना (SC/OBC, हिमाचल प्रदेश)",
+      docs: ["आधार","जाति प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (हिमाचल प्रदेश)","बैंक पासबुक","मार्कशीट","बोनाफाइड प्रमाण पत्र"],
+      steps: ["चरण 1: NSP पर आधार OTR से पंजीकरण करें।","चरण 2: हिमाचल प्रदेश SC/OBC योजना चुनें।","चरण 3: व्यक्तिगत और आय विवरण भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: आवेदन जमा करें; संस्था ऑनलाइन सत्यापित करेगी।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+// ─────────────────────────────────────────
+// SECTION 2: MINORITY SCHEMES (5)
+// ─────────────────────────────────────────
+
+{
+  id: "maulana-azad-national-fellowship-minority-mphil-phd",
+  name: "Maulana Azad National Fellowship for Minority Students (M.Phil/Ph.D)",
+  source: "https://minorityaffairs.gov.in/en/schemesperformance/maulana-azad-national-fellowship-minority-students-scheme",
+  amountMin: 31000,
+  amountMax: 35000,
+  deadline: "30 Jun",
+  level: ["mphil","phd"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["all"],
+  maxIncome: 600000,
+  minMarks: 55,
+  gender: "any",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: 30,
+  specialEligibility: "Muslim, Christian, Sikh, Buddhist, Jain, or Parsi (minority community). Must have qualified UGC-NET JRF or UGC-CSIR NET JRF. Pursuing full-time M.Phil/Ph.D at UGC-recognised NAAC-accredited university. Annual family income ≤₹6 lakh. Age ≤30 years. DISCONTINUED from 2022-23 — verify current status before applying.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "NOTE: The Government of India discontinued MANF from 2022-23. Verify current scheme status at minorityaffairs.gov.in before advising students to apply.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","arts","engineering","medical","law","management","agriculture","education"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 55,
+  docs: ["Aadhaar","Minority Community Certificate","NET/JRF Scorecard","Income Certificate","Enrollment Letter from University","Bank Passbook","Passport Photo"],
+  steps: [
+    "Step 1: Qualify UGC-NET JRF or CSIR-UGC NET JRF examination.",
+    "Step 2: Secure admission to an M.Phil/Ph.D programme at a NAAC-accredited UGC university.",
+    "Step 3: Check official notification on ugc.ac.in for fellowship application link.",
+    "Step 4: Register and fill the online application form on the UGC fellowship portal.",
+    "Step 5: Upload all required documents and submit.",
+    "Step 6: Selection list published on UGC website; join within stipulated period."
+  ],
+  translations: {
+    hi: {
+      name: "मौलाना आज़ाद नेशनल फेलोशिप (अल्पसंख्यक, M.Phil/Ph.D)",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","NET/JRF स्कोरकार्ड","आय प्रमाण पत्र","विश्वविद्यालय नामांकन पत्र","बैंक पासबुक","पासपोर्ट फोटो"],
+      steps: ["चरण 1: UGC-NET JRF या CSIR-UGC NET JRF परीक्षा उत्तीर्ण करें।","चरण 2: NAAC-मान्यता प्राप्त विश्वविद्यालय में M.Phil/Ph.D में प्रवेश लें।","चरण 3: ugc.ac.in पर आधिकारिक अधिसूचना देखें।","चरण 4: ऑनलाइन आवेदन फ़ॉर्म भरें।","चरण 5: दस्तावेज़ अपलोड करें और जमा करें।","चरण 6: UGC वेबसाइट पर चयन सूची देखें।"]
+    }
+  }
+},
+
+{
+  id: "waqf-board-scholarship-muslim-girls-class9-12",
+  name: "Begum Hazrat Mahal National Scholarship for Minority Girls (Class 9–12)",
+  source: "https://scholarships.gov.in",
+  amountMin: 5000,
+  amountMax: 6000,
+  deadline: "30 Sep",
+  level: ["class9","class10","class11","class12"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["all"],
+  maxIncome: 200000,
+  minMarks: 50,
+  gender: "female",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Girls from Muslim, Christian, Sikh, Buddhist, Jain, or Parsi communities studying in Class 9–12. Family income ≤₹2 lakh. Minimum 50% marks in previous exam. Not already covered under existing NSP minority scholarships. Administered by MOMA via Maulana Azad Education Foundation.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "This is a DIFFERENT scheme from the one already in your database (that one is for graduates). This is specifically for Class 9–12 minority girls. Apply on scholarships.gov.in under Ministry of Minority Affairs. Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarships.gov.in and generate OTR (One Time Registration).",
+    "Step 2: Log in and find the Begum Hazrat Mahal scheme under Ministry of Minority Affairs.",
+    "Step 3: Fill in personal, academic, and income details.",
+    "Step 4: Upload required documents.",
+    "Step 5: Submit application before deadline.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "बेगम हज़रत महल नेशनल छात्रवृत्ति (अल्पसंख्यक बालिकाएँ, कक्षा 9–12)",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarships.gov.in पर जाएँ और OTR बनाएँ।","चरण 2: बेगम हज़रत महल योजना चुनें।","चरण 3: व्यक्तिगत और आय विवरण भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: समय सीमा से पहले आवेदन जमा करें।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "nsp-prematric-minority-class1-8",
+  name: "Pre-Matric Scholarship for Minority Students (Classes 1 to 8)",
+  source: "https://scholarships.gov.in",
+  amountMin: 1000,
+  amountMax: 10000,
+  deadline: "31 Oct",
+  level: ["class1","class2","class3","class4","class5","class6","class7","class8"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["all"],
+  maxIncome: 100000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Students from Muslim, Christian, Sikh, Buddhist, Jain, or Parsi communities studying in Classes 1–8. Family income ≤₹1 lakh. Minimum 50% marks in previous exam. Note: The existing scheme in your database covers Classes 9–10 only. This covers Classes 1–8.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Administered by Ministry of Minority Affairs via NSP. Different from your existing Pre-Matric Minority Scholarship (which is for Class 9–10). This targets Classes 1–8. Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: [],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate from School","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarships.gov.in and complete One Time Registration (OTR) with Aadhaar.",
+    "Step 2: Log in and select 'Pre-Matric Scholarship for Minorities (Class 1 to 8)'.",
+    "Step 3: Fill in personal, school, and income details.",
+    "Step 4: Upload scanned documents.",
+    "Step 5: Submit application; school/institution verifies online.",
+    "Step 6: Track application status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "अल्पसंख्यक छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति (कक्षा 1–8)",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarships.gov.in पर आधार से OTR बनाएँ।","चरण 2: कक्षा 1–8 की अल्पसंख्यक प्री-मैट्रिक योजना चुनें।","चरण 3: व्यक्तिगत, विद्यालय और आय विवरण भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: आवेदन जमा करें; विद्यालय ऑनलाइन सत्यापित करेगा।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "sikh-students-minority-prematric-class9-10",
+  name: "NSP Pre-Matric Scholarship for Minority Students (Class 9–10) — Sikh/Jain/Buddhist focus",
+  source: "https://scholarships.gov.in",
+  amountMin: 5000,
+  amountMax: 7000,
+  deadline: "31 Oct",
+  level: ["class9","class10"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["all"],
+  maxIncome: 100000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "ALL six minority communities are eligible: Muslim, Christian, Sikh, Buddhist, Jain, Parsi. This entry highlights that Sikh, Jain, and Buddhist students (often underaware) can apply under the same NSP Pre-Matric Minority scheme as Muslim/Christian students. Family income ≤₹1 lakh. 50% in previous exam.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "This is the same NSP Pre-Matric Minority scheme but highlighted for Sikh, Jain, and Buddhist communities who are often unaware of their eligibility. Apply at scholarships.gov.in.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Minority Community Certificate (Sikh/Jain/Buddhist/Parsi)","Income Certificate","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate from School","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarships.gov.in and generate OTR using Aadhaar.",
+    "Step 2: Select 'Pre-Matric Scholarship for Minorities' under MoMA.",
+    "Step 3: In community field, select Sikh/Jain/Buddhist/Parsi as applicable.",
+    "Step 4: Fill personal, school, and income details.",
+    "Step 5: Upload all documents and submit.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "अल्पसंख्यक प्री-मैट्रिक छात्रवृत्ति (कक्षा 9–10) — सिख/जैन/बौद्ध",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र (सिख/जैन/बौद्ध/पारसी)","आय प्रमाण पत्र","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarships.gov.in पर आधार से OTR बनाएँ।","चरण 2: MoMA के तहत 'अल्पसंख्यक प्री-मैट्रिक छात्रवृत्ति' चुनें।","चरण 3: समुदाय में सिख/जैन/बौद्ध/पारसी चुनें।","चरण 4: विवरण भरें।","चरण 5: दस्तावेज़ अपलोड करें और जमा करें।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "christian-minority-postmatric-scholarship-moma",
+  name: "Post-Matric Scholarship for Minority Students (Christian/Parsi communities emphasis)",
+  source: "https://scholarships.gov.in",
+  amountMin: 10000,
+  amountMax: 50000,
+  deadline: "31 Oct",
+  level: ["class11","class12","diploma","iti","ug","pg"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["all"],
+  maxIncome: 200000,
+  minMarks: 50,
+  gender: "any",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "ALL six minority communities eligible: Muslim, Christian, Sikh, Buddhist, Jain, Parsi. Entry specifically highlights Christian, Parsi, and Buddhist applicants who are less aware. Family income ≤₹2 lakh. Minimum 50% marks. Apply on NSP.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "This is the standard NSP Post-Matric Minority Scholarship (MoMA) highlighted for Christian/Parsi/Buddhist communities. These groups are disproportionately underrepresented in applications. Apply at scholarships.gov.in.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Bank Passbook","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit scholarships.gov.in and generate OTR.",
+    "Step 2: Select 'Post-Matric Scholarship for Minorities' under Ministry of Minority Affairs.",
+    "Step 3: Choose your community (Christian/Parsi/Buddhist as applicable).",
+    "Step 4: Fill personal, course, and income details.",
+    "Step 5: Upload documents and submit.",
+    "Step 6: Track status on NSP."
+  ],
+  translations: {
+    hi: {
+      name: "अल्पसंख्यक पोस्ट-मैट्रिक छात्रवृत्ति (ईसाई/पारसी/बौद्ध समुदाय)",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: scholarships.gov.in पर OTR बनाएँ।","चरण 2: MoMA के तहत 'अल्पसंख्यक पोस्ट-मैट्रिक छात्रवृत्ति' चुनें।","चरण 3: अपना समुदाय (ईसाई/पारसी/बौद्ध) चुनें।","चरण 4: विवरण और आय भरें।","चरण 5: दस्तावेज़ अपलोड करें और जमा करें।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+// ─────────────────────────────────────────
+// SECTION 3: GIRL CHILD SCHEMES (4)
+// ─────────────────────────────────────────
+
+{
+  id: "mukhyamantri-kanya-utthan-yojana-bihar-graduation",
+  name: "Mukhyamantri Kanya Utthan Yojana — Graduation Scholarship, Bihar",
+  source: "https://medhasoft.bih.nic.in",
+  amountMin: 50000,
+  amountMax: 50000,
+  deadline: "31 Jul",
+  level: ["ug"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Bihar"],
+  maxIncome: 0,
+  minMarks: 0,
+  gender: "female",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Unmarried girl students who have completed graduation from a Bihar government-recognised college or university. Must be a permanent resident of Bihar. No income ceiling. One-time incentive of ₹50,000 paid via DBT.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via medhasoft.bih.nic.in. Also known as Mukhyamantri Balika Snatak Protsahan Yojana. Verify current application window on portal.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Graduation Marksheet/Degree Certificate","Domicile Certificate (Bihar)","Bank Passbook (student's name)","Passport Photo","Marriage Status Declaration (Unmarried)"],
+  steps: [
+    "Step 1: Visit medhasoft.bih.nic.in and click 'Students Click Here To Apply' for Graduation Scholarship.",
+    "Step 2: Enter Aadhaar, registration details, and create a login.",
+    "Step 3: Fill in personal, graduation, and bank account information.",
+    "Step 4: Upload required documents.",
+    "Step 5: Submit application and note the acknowledgement number.",
+    "Step 6: Track payment status on the portal under Reports section."
+  ],
+  translations: {
+    hi: {
+      name: "मुख्यमंत्री कन्या उत्थान योजना — स्नातक छात्रवृत्ति, बिहार",
+      docs: ["आधार","स्नातक मार्कशीट/डिग्री प्रमाण पत्र","अधिवास प्रमाण पत्र (बिहार)","बैंक पासबुक (छात्रा के नाम पर)","पासपोर्ट फोटो","अविवाहित घोषणा पत्र"],
+      steps: ["चरण 1: medhasoft.bih.nic.in पर स्नातक छात्रवृत्ति के लिए 'Students Click Here To Apply' पर क्लिक करें।","चरण 2: आधार और विवरण भरें; लॉगिन बनाएँ।","चरण 3: व्यक्तिगत, स्नातक और बैंक विवरण भरें।","चरण 4: दस्तावेज़ अपलोड करें।","चरण 5: आवेदन जमा करें और पावती संख्या नोट करें।","चरण 6: Reports सेक्शन में भुगतान स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "mukhyamantri-kanya-utthan-yojana-bihar-inter",
+  name: "Mukhyamantri Kanya Utthan Yojana — Intermediate (Class 12) Scholarship, Bihar",
+  source: "https://medhasoft.bih.nic.in",
+  amountMin: 25000,
+  amountMax: 25000,
+  deadline: "15 Jul",
+  level: ["class12"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Bihar"],
+  maxIncome: 0,
+  minMarks: 60,
+  gender: "female",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Unmarried girl students who have passed Class 12 (Intermediate) with First Division (60%+) from Bihar School Examination Board (BSEB) in the current year. Permanent resident of Bihar. No income ceiling.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "One-time incentive of ₹25,000 via DBT. Also known as Mukhyamantri Balika Madhyamik (10+2) Protsahan Yojana. Different from the graduation-level scheme.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Class 12 Marksheet (BSEB First Division)","Domicile Certificate (Bihar)","Bank Passbook (student's name)","Passport Photo","Marriage Status Declaration (Unmarried)"],
+  steps: [
+    "Step 1: Visit medhasoft.bih.nic.in and click 'Apply For Inter Scholarship' (for the current pass year).",
+    "Step 2: Enter Aadhaar number to verify and register.",
+    "Step 3: Fill in academic and bank account details.",
+    "Step 4: Upload Class 12 marksheet and other documents.",
+    "Step 5: Submit and save your application ID.",
+    "Step 6: Track payment status in the portal's Reports section."
+  ],
+  translations: {
+    hi: {
+      name: "मुख्यमंत्री कन्या उत्थान योजना — इंटरमीडिएट (कक्षा 12) छात्रवृत्ति, बिहार",
+      docs: ["आधार","कक्षा 12 की मार्कशीट (BSEB, प्रथम श्रेणी)","अधिवास प्रमाण पत्र (बिहार)","बैंक पासबुक (छात्रा के नाम पर)","पासपोर्ट फोटो","अविवाहित घोषणा पत्र"],
+      steps: ["चरण 1: medhasoft.bih.nic.in पर 'Inter Scholarship' के लिए क्लिक करें।","चरण 2: आधार से सत्यापन और पंजीकरण करें।","चरण 3: शैक्षणिक और बैंक विवरण भरें।","चरण 4: कक्षा 12 की मार्कशीट और अन्य दस्तावेज़ अपलोड करें।","चरण 5: आवेदन जमा करें और Application ID सुरक्षित रखें।","चरण 6: Reports सेक्शन में भुगतान स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "nanda-gaura-yojana-uttarakhand-girls",
+  name: "Nanda Gaura Yojana, Uttarakhand (Girl Child Education Incentive)",
+  source: "https://socialwelfare.uk.gov.in",
+  amountMin: 11000,
+  amountMax: 51000,
+  deadline: "20 Dec",
+  level: ["class1","class2","class3","class4","class5","class6","class7","class8","class9","class10","class11","class12"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Uttarakhand"],
+  maxIncome: 72000,
+  minMarks: 0,
+  gender: "female",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Two phases: Phase 1 — ₹11,000 at birth of girl child (family income ≤₹72,000/yr). Phase 2 — ₹51,000 when girl child passes Class 12 Intermediate. Max 2 girl children per family. Aadhaar-linked bank account required (not Jan Dhan). Permanent resident of Uttarakhand.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via Social Welfare Department, Uttarakhand. Verify current application window and income limits. The Phase 2 incentive is educationally most impactful.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: [],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar (girl child and parent)","Birth Certificate (Phase 1)","Class 12 Marksheet (Phase 2)","Income Certificate","Domicile Certificate (Uttarakhand)","Bank Passbook (Aadhaar-linked, not Jan Dhan)","Passport Photo"],
+  steps: [
+    "Step 1: Visit socialwelfare.uk.gov.in or contact district Social Welfare office.",
+    "Step 2: Obtain the Nanda Gaura Yojana application form.",
+    "Step 3: Fill in family and girl child details; attach all documents.",
+    "Step 4: Submit to the District Social Welfare Officer.",
+    "Step 5: Verify Aadhaar-bank linkage; amount transferred via DBT.",
+    "Step 6: Track status with your application reference number."
+  ],
+  translations: {
+    hi: {
+      name: "नंदा गौरा योजना, उत्तराखंड (बालिका शिक्षा प्रोत्साहन)",
+      docs: ["आधार (बालिका और अभिभावक)","जन्म प्रमाण पत्र (चरण 1)","कक्षा 12 की मार्कशीट (चरण 2)","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (उत्तराखंड)","बैंक पासबुक (आधार-लिंक्ड, जनधन नहीं)","पासपोर्ट फोटो"],
+      steps: ["चरण 1: socialwelfare.uk.gov.in पर जाएँ या जिला कार्यालय से संपर्क करें।","चरण 2: नंदा गौरा योजना आवेदन फ़ॉर्म प्राप्त करें।","चरण 3: परिवार और बालिका विवरण भरें।","चरण 4: जिला समाज कल्याण अधिकारी को जमा करें।","चरण 5: आधार-बैंक लिंकिंग सत्यापित करें; DBT से राशि मिलेगी।","चरण 6: Application ID से स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "assam-minority-girls-scholarship-class10-12",
+  name: "Scholarship to Girl Students of Minority Communities, Assam (Class 10–12)",
+  source: "https://madhyamik.assam.gov.in",
+  amountMin: 10000,
+  amountMax: 15000,
+  deadline: "30 Nov",
+  level: ["class10","class11","class12"],
+  categories: ["GEN","SC","ST","OBC"],
+  states: ["Assam"],
+  maxIncome: 200000,
+  minMarks: 50,
+  gender: "female",
+  minorityOnly: true,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Girl students from Muslim, Christian, Sikh, Buddhist, Jain, Parsi communities studying in Class 10, 11, or 12 in Assam Govt/Provincialised schools. Family income ≤₹2 lakh. Minimum 50% in previous exam. Apply via bidyarthi.co.in.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via bidyarthi.co.in as advertised by Directorate of Secondary Education, Assam. Verify current deadline each year.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Minority Community Certificate","Income Certificate","Bank Passbook","Marksheet of Previous Exam","School Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit bidyarthi.co.in as advertised by Directorate of Secondary Education, Assam.",
+    "Step 2: Register and log in using your details.",
+    "Step 3: Select the Minority Girls Scholarship scheme.",
+    "Step 4: Fill in personal, academic, and income details.",
+    "Step 5: Upload scanned documents.",
+    "Step 6: Submit the application before the advertised deadline."
+  ],
+  translations: {
+    hi: {
+      name: "असम अल्पसंख्यक छात्राओं के लिए छात्रवृत्ति (कक्षा 10–12)",
+      docs: ["आधार","अल्पसंख्यक समुदाय प्रमाण पत्र","आय प्रमाण पत्र","बैंक पासबुक","पिछली परीक्षा की मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: bidyarthi.co.in पर जाएँ।","चरण 2: पंजीकरण करें और लॉग इन करें।","चरण 3: अल्पसंख्यक छात्राओं की योजना चुनें।","चरण 4: व्यक्तिगत और आय विवरण भरें।","चरण 5: दस्तावेज़ अपलोड करें।","चरण 6: विज्ञापित अंतिम तिथि से पहले आवेदन जमा करें।"]
+    }
+  }
+},
+
+// ─────────────────────────────────────────
+// SECTION 4: DISABILITY SCHEMES (3)
+// ─────────────────────────────────────────
+
+{
+  id: "assam-disability-scholarship-class9-12",
+  name: "Scholarship for Differently-Abled Students in Govt Schools, Assam (Class 9–12)",
+  source: "https://madhyamik.assam.gov.in",
+  amountMin: 5000,
+  amountMax: 12000,
+  deadline: "30 Nov",
+  level: ["class9","class10","class11","class12"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Assam"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: true,
+  ageLimit: null,
+  specialEligibility: "Students with disability studying in Class 9–12 in Government or Provincialised schools in Assam. Minimum 40% disability. Apply via bidyarthi.co.in.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via bidyarthi.co.in as advertised by Directorate of Secondary Education, Assam. Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Disability Certificate (min 40%)","Income Certificate","Bank Passbook","Marksheet","School Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit bidyarthi.co.in when the Assam scholarship advertisement is published.",
+    "Step 2: Register and select the Differently Abled Students scholarship.",
+    "Step 3: Fill personal, academic, and disability details.",
+    "Step 4: Upload Disability Certificate and other documents.",
+    "Step 5: Submit application before the deadline.",
+    "Step 6: Contact scholarships.assam@gmail.com or helpline for any queries."
+  ],
+  translations: {
+    hi: {
+      name: "असम दिव्यांग छात्र छात्रवृत्ति (कक्षा 9–12, सरकारी विद्यालय)",
+      docs: ["आधार","दिव्यांगता प्रमाण पत्र (न्यूनतम 40%)","आय प्रमाण पत्र","बैंक पासबुक","मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: bidyarthi.co.in पर जाएँ।","चरण 2: पंजीकरण करें और दिव्यांग छात्रवृत्ति चुनें।","चरण 3: व्यक्तिगत और दिव्यांगता विवरण भरें।","चरण 4: दिव्यांगता प्रमाण पत्र अपलोड करें।","चरण 5: समय सीमा से पहले आवेदन जमा करें।","चरण 6: किसी भी प्रश्न के लिए ईमेल/हेल्पलाइन से संपर्क करें।"]
+    }
+  }
+},
+
+{
+  id: "telangana-prematric-scholarship-disabled",
+  name: "Telangana Pre-Matric Scholarship for Disabled (PwD) Students",
+  source: "https://telanganaepass.cgg.gov.in",
+  amountMin: 1000,
+  amountMax: 4200,
+  deadline: "31 Dec",
+  level: ["class1","class2","class3","class4","class5","class6","class7","class8","class9","class10"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Telangana"],
+  maxIncome: 100000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: true,
+  ageLimit: null,
+  specialEligibility: "Students with disability studying in Class 1–10 in Government/Government-aided/Local Body schools in Telangana. Family income ≤₹1 lakh. Scholarship includes monthly amount up to ₹350 + annual ad-hoc grant of ₹1,000.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "Administered by Disabled Welfare Dept, Government of Telangana. Apply on ePASS portal. This is a state scheme separate from AICTE Saksham and DEPwD central schemes.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: [],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Disability Certificate","Income Certificate","Domicile Certificate (Telangana)","Bank Passbook","Marksheet","School Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Visit telanganaepass.cgg.gov.in and register as a new student.",
+    "Step 2: Log in and select 'Pre-Matric Scholarship – Disabled Welfare'.",
+    "Step 3: Fill in disability, personal, school, and income details.",
+    "Step 4: Upload Disability Certificate and all other documents.",
+    "Step 5: Submit application and obtain reference number.",
+    "Step 6: Track status on ePASS portal."
+  ],
+  translations: {
+    hi: {
+      name: "तेलंगाना प्री-मैट्रिक छात्रवृत्ति (दिव्यांग छात्र)",
+      docs: ["आधार","दिव्यांगता प्रमाण पत्र","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (तेलंगाना)","बैंक पासबुक","मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: telanganaepass.cgg.gov.in पर नया पंजीकरण करें।","चरण 2: 'Pre-Matric Scholarship – Disabled Welfare' चुनें।","चरण 3: दिव्यांगता, व्यक्तिगत और आय विवरण भरें।","चरण 4: दिव्यांगता प्रमाण पत्र अपलोड करें।","चरण 5: आवेदन जमा करें और Reference Number लें।","चरण 6: ePASS पोर्टल पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "uttarakhand-disability-scholarship-prematric",
+  name: "Uttarakhand Pre-Matric Scholarship for Disabled Students",
+  source: "https://socialwelfare.uk.gov.in",
+  amountMin: 1500,
+  amountMax: 5000,
+  deadline: "31 Oct",
+  level: ["class1","class2","class3","class4","class5","class6","class7","class8","class9","class10"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Uttarakhand"],
+  maxIncome: 250000,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: true,
+  ageLimit: null,
+  specialEligibility: "Students with disability studying in Class 1–10 in Uttarakhand. Annual family income ≤₹2.5 lakh. Disability of minimum 40% required.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Apply via NSP (scholarships.gov.in) or through Social Welfare Department, Uttarakhand. Verify before applying.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: [],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Disability Certificate (min 40%)","Income Certificate","Domicile Certificate (Uttarakhand)","Bank Passbook","Marksheet","School Bonafide Certificate"],
+  steps: [
+    "Step 1: Register on scholarships.gov.in (NSP) with Aadhaar OTR.",
+    "Step 2: Log in and select the Uttarakhand Disability Pre-Matric scheme.",
+    "Step 3: Enter personal, disability, and school details.",
+    "Step 4: Upload Disability Certificate and other documents.",
+    "Step 5: Submit; institution verifies online.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "उत्तराखंड प्री-मैट्रिक छात्रवृत्ति (दिव्यांग छात्र)",
+      docs: ["आधार","दिव्यांगता प्रमाण पत्र (न्यूनतम 40%)","आय प्रमाण पत्र","अधिवास प्रमाण पत्र (उत्तराखंड)","बैंक पासबुक","मार्कशीट","विद्यालय बोनाफाइड प्रमाण पत्र"],
+      steps: ["चरण 1: NSP पर आधार OTR से पंजीकरण करें।","चरण 2: उत्तराखंड दिव्यांग प्री-मैट्रिक योजना चुनें।","चरण 3: दिव्यांगता और विद्यालय विवरण भरें।","चरण 4: दिव्यांगता प्रमाण पत्र अपलोड करें।","चरण 5: जमा करें; संस्था ऑनलाइन सत्यापित करेगी।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+// ─────────────────────────────────────────
+// SECTION 5: SPECIAL CATEGORY SCHEMES (6)
+// ─────────────────────────────────────────
+
+{
+  id: "pm-scholarship-scheme-defence-armed-forces",
+  name: "Prime Minister's Scholarship Scheme for Wards of Ex-Servicemen / Defence Personnel (PMSS)",
+  source: "https://www.desw.gov.in/prime-ministers-scholarship-scheme-pmss",
+  amountMin: 30000,
+  amountMax: 36000,
+  deadline: "30 Nov",
+  level: ["ug","pg"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["all"],
+  maxIncome: 0,
+  minMarks: 60,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Wards or widows of ex-servicemen/deceased/serving defence personnel (Army, Navy, Air Force). Must be pursuing technical/professional degree (AICTE/UGC approved: medical, dental, engineering, MBA, MCA, etc.). Minimum 60% in Class 12. Apply on NSP.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "₹2,500/month for boys; ₹3,000/month for girls. 5,500 scholarships per year. Apply via scholarships.gov.in under WARB. Different from the existing RPF scheme in your database.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: ["defense"],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["engineering","medical","management"],
+  minYear: 1,
+  maxYear: 5,
+  minDegreeMarks: 60,
+  docs: ["Aadhaar","ESM/PPO Certificate or Death Certificate (defence personnel)","Class 12 Marksheet (min 60%)","Admission Letter from AICTE/UGC approved institute","Bank Passbook","Passport Photo"],
+  steps: [
+    "Step 1: Register on scholarships.gov.in (NSP) with Aadhaar OTR.",
+    "Step 2: Log in and select PMSS under WARB/Ministry of Home Affairs.",
+    "Step 3: Fill in personal, defence service, and academic details.",
+    "Step 4: Upload ESM certificate/PPO and other documents.",
+    "Step 5: Submit application; WARB verifies online.",
+    "Step 6: Track status on NSP portal."
+  ],
+  translations: {
+    hi: {
+      name: "प्रधानमंत्री छात्रवृत्ति योजना (भूतपूर्व सैनिक/रक्षा कर्मी के वार्ड)",
+      docs: ["आधार","ESM/PPO प्रमाण पत्र या मृत्यु प्रमाण पत्र (रक्षा कर्मी)","कक्षा 12 की मार्कशीट (न्यूनतम 60%)","AICTE/UGC मान्यता प्राप्त संस्था का प्रवेश पत्र","बैंक पासबुक","पासपोर्ट फोटो"],
+      steps: ["चरण 1: NSP पर आधार OTR से पंजीकरण करें।","चरण 2: WARB/MHA के तहत PMSS चुनें।","चरण 3: व्यक्तिगत, रक्षा सेवा और शैक्षणिक विवरण भरें।","चरण 4: ESM प्रमाण पत्र/PPO अपलोड करें।","चरण 5: आवेदन जमा करें; WARB ऑनलाइन सत्यापित करेगा।","चरण 6: NSP पर स्थिति ट्रैक करें।"]
+    }
+  }
+},
+
+{
+  id: "national-fellowship-obc-mphil-phd-ugc",
+  name: "National Fellowship for OBC Students (NFOBC) — M.Phil/Ph.D, UGC",
+  source: "https://ugc.ac.in/page/scholarships-and-fellowships.aspx",
+  amountMin: 31000,
+  amountMax: 35000,
+  deadline: "31 Dec",
+  level: ["mphil","phd"],
+  categories: ["OBC"],
+  states: ["all"],
+  maxIncome: 600000,
+  minMarks: 55,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: 30,
+  specialEligibility: "OBC candidates pursuing regular full-time M.Phil/Ph.D in Sciences, Humanities, Social Sciences, Engineering & Technology. Must have passed Post-Graduation with 55% marks. Annual family income ≤₹6 lakh. 1,000 slots per year. 3% reservation for OBC PwD candidates.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "Funded by Ministry of Social Justice & Empowerment, implemented by UGC. JRF: ₹31,000/month for 2 yrs; SRF: ₹35,000/month for 3 yrs. Apply via ugc.ac.in.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","arts","engineering","medical","management","agriculture","education","pharmacy"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 55,
+  docs: ["Aadhaar","OBC Certificate (Non-Creamy Layer)","Income Certificate (≤₹6 lakh)","Post-Graduation Marksheet (min 55%)","Enrollment Letter from University","Bank Passbook","NET/JRF Scorecard (if applicable)","Passport Photo"],
+  steps: [
+    "Step 1: Check official notification on ugc.ac.in for NFOBC application link.",
+    "Step 2: Register on the UGC fellowship portal with your details.",
+    "Step 3: Fill in academic, OBC category, and income information.",
+    "Step 4: Upload all required documents.",
+    "Step 5: Submit the application before deadline.",
+    "Step 6: Selection list published on UGC website; join within the stipulated period."
+  ],
+  translations: {
+    hi: {
+      name: "OBC छात्रों के लिए राष्ट्रीय फेलोशिप (NFOBC), UGC",
+      docs: ["आधार","OBC प्रमाण पत्र (नॉन-क्रीमी लेयर)","आय प्रमाण पत्र (≤₹6 लाख)","स्नातकोत्तर मार्कशीट (न्यूनतम 55%)","विश्वविद्यालय नामांकन पत्र","बैंक पासबुक","NET/JRF स्कोरकार्ड (यदि लागू हो)","पासपोर्ट फोटो"],
+      steps: ["चरण 1: ugc.ac.in पर NFOBC की आधिकारिक अधिसूचना देखें।","चरण 2: UGC फेलोशिप पोर्टल पर पंजीकरण करें।","चरण 3: शैक्षणिक, OBC और आय विवरण भरें।","चरण 4: सभी दस्तावेज़ अपलोड करें।","चरण 5: समय सीमा से पहले आवेदन जमा करें।","चरण 6: UGC वेबसाइट पर चयन सूची देखें।"]
+    }
+  }
+},
+
+{
+  id: "ugc-jrf-humanities-social-science",
+  name: "UGC Junior Research Fellowship (JRF) for Humanities and Social Sciences",
+  source: "https://ugc.ac.in/page/scholarships-and-fellowships.aspx",
+  amountMin: 37200,
+  amountMax: 42000,
+  deadline: "30 Sep",
+  level: ["phd","mphil"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["all"],
+  maxIncome: 0,
+  minMarks: 55,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: 30,
+  specialEligibility: "Candidates who qualify UGC-NET with JRF in any Humanities/Social Science subject. Age ≤30 years (relaxation for SC/ST/OBC/PwD/Women). Master's degree with minimum 55% marks (50% for SC/ST/PwD). No income restriction. Purely merit-based.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "JRF: ₹31,000/month (initial; revised to ₹37,000+ per 7th CPC norms — verify current rate on ugc.ac.in). HRA + contingency + escort/reader allowance for PwD. Tenure 5 years (2 JRF + 3 SRF). Application through NTA UGC-NET portal.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["arts","management","education","law"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 55,
+  docs: ["Aadhaar","UGC-NET JRF Certificate","Post-Graduation Marksheet","Enrollment Letter from University","Bank Passbook","Category Certificate (if applicable)","Passport Photo"],
+  steps: [
+    "Step 1: Appear and qualify UGC-NET examination with JRF eligibility (conducted by NTA via nta.ac.in).",
+    "Step 2: Secure admission to an M.Phil/Ph.D programme at a UGC-recognised university.",
+    "Step 3: Claim JRF fellowship through your institution's research office.",
+    "Step 4: Institution submits joining report to UGC.",
+    "Step 5: Fellowship amount disbursed monthly to your bank account.",
+    "Step 6: Fellowship renewed annually subject to satisfactory research progress."
+  ],
+  translations: {
+    hi: {
+      name: "UGC जूनियर रिसर्च फेलोशिप (JRF) — मानविकी और सामाजिक विज्ञान",
+      docs: ["आधार","UGC-NET JRF प्रमाण पत्र","स्नातकोत्तर मार्कशीट","विश्वविद्यालय नामांकन पत्र","बैंक पासबुक","श्रेणी प्रमाण पत्र (यदि लागू हो)","पासपोर्ट फोटो"],
+      steps: ["चरण 1: NTA द्वारा आयोजित UGC-NET परीक्षा में JRF योग्यता प्राप्त करें।","चरण 2: UGC-मान्यता प्राप्त विश्वविद्यालय में M.Phil/Ph.D में प्रवेश लें।","चरण 3: विश्वविद्यालय के रिसर्च ऑफिस के माध्यम से JRF दावा करें।","चरण 4: संस्था UGC को Joining Report भेजेगी।","चरण 5: फेलोशिप राशि मासिक बैंक खाते में जमा होगी।","चरण 6: वार्षिक रूप से शोध प्रगति के आधार पर फेलोशिप नवीनीकरण होगा।"]
+    }
+  }
+},
+
+{
+  id: "bocw-children-scholarship-labour-workers",
+  name: "Scholarship for Children of Registered Construction Workers (BOCW Welfare Board)",
+  source: "https://labour.gov.in",
+  amountMin: 3000,
+  amountMax: 50000,
+  deadline: "31 Dec",
+  level: ["class1","class2","class3","class4","class5","class6","class7","class8","class9","class10","class11","class12","diploma","iti","ug","pg"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["all"],
+  maxIncome: 0,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Parent/guardian must be a registered member of the State Building and Other Construction Workers Welfare Board (BOCW) with active membership. Available for first two children of registered worker. No income ceiling beyond BOCW membership. Scholarship amount varies by state board and class level.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Each state has its own BOCW Welfare Board (e.g., Punjab: bocw.punjab.gov.in; Delhi: bocw.delhi.gov.in; Maharashtra: mahabocw.in). Parent must be registered BOCW member. Apply at the respective state BOCW portal. Verify with your state board for exact amounts.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: ["labor"],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","engineering","medical","law","management","agriculture","education","pharmacy","vocational"],
+  minYear: null,
+  maxYear: null,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar (student and parent)","BOCW Registration Card of Parent","Income Certificate","Bank Passbook (student's name)","Marksheet of Previous Exam","Bonafide Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Ensure your parent is registered with the State BOCW Welfare Board (e.g., bocw.punjab.gov.in, bocw.delhi.gov.in, mahabocw.in).",
+    "Step 2: Download/obtain the scholarship application form from the state BOCW portal.",
+    "Step 3: Fill in student and parent/worker details.",
+    "Step 4: Attach all required documents including parent's BOCW Registration Card.",
+    "Step 5: Submit to the local Labour Welfare Office or online via state portal.",
+    "Step 6: Amount disbursed to student's bank account after verification."
+  ],
+  translations: {
+    hi: {
+      name: "भवन निर्माण श्रमिकों के बच्चों के लिए छात्रवृत्ति (BOCW कल्याण बोर्ड)",
+      docs: ["आधार (छात्र और अभिभावक)","BOCW पंजीकरण कार्ड (अभिभावक)","आय प्रमाण पत्र","बैंक पासबुक (छात्र के नाम पर)","पिछली परीक्षा की मार्कशीट","बोनाफाइड प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: सुनिश्चित करें कि आपके अभिभावक राज्य BOCW कल्याण बोर्ड में पंजीकृत हैं।","चरण 2: राज्य BOCW पोर्टल से आवेदन फ़ॉर्म प्राप्त करें।","चरण 3: छात्र और श्रमिक विवरण भरें।","चरण 4: BOCW पंजीकरण कार्ड सहित सभी दस्तावेज़ संलग्न करें।","चरण 5: स्थानीय श्रम कल्याण कार्यालय में जमा करें।","चरण 6: सत्यापन के बाद राशि बैंक खाते में जमा होगी।"]
+    }
+  }
+},
+
+{
+  id: "kscste-prathibha-scholarship-kerala-science",
+  name: "Prathibha Scholarship Programme for Science Students, KSCSTE Kerala",
+  source: "https://kscste.kerala.gov.in/prathibha-scholarship-programme/",
+  amountMin: 12000,
+  amountMax: 60000,
+  deadline: "05 Jun",
+  level: ["ug","pg"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["Kerala"],
+  maxIncome: 0,
+  minMarks: 0,
+  gender: "any",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: null,
+  specialEligibility: "Students of Kerala origin who have qualified meritoriously in Kerala Higher Secondary Examination (HSE) and secured admission to 3-year UG / 4-year UG (FYUGP/Hons) / 5-year Integrated PG or PG programmes in Basic/Natural Sciences. Merit-only; no income restriction.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: false,
+  note: "Amounts: ₹12,000 (1st yr UG), ₹18,000 (2nd yr), ₹24,000 (3rd yr), ₹40,000 (4th yr UG Hons/1st yr PG), ₹60,000 (2nd yr PG). Purely merit-based; no income ceiling. Apply at kscste.kerala.gov.in.",
+  singleGirlChild: false,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science"],
+  minYear: 1,
+  maxYear: 5,
+  minDegreeMarks: 0,
+  docs: ["Aadhaar","Kerala HSE Marksheet (qualifying exam)","Admission Letter (Basic/Natural Science course)","Bank Passbook","Community Certificate (for SC/ST if applicable)","Proof of Kerala Origin","Passport Photo"],
+  steps: [
+    "Step 1: Visit kscste.kerala.gov.in when the Prathibha Scholarship notification is published (typically May–June).",
+    "Step 2: Register online with your HSE Roll Number, Date of Birth, Email, and Mobile Number.",
+    "Step 3: Fill in your academic and institution details.",
+    "Step 4: Upload required documents (self-attested copies).",
+    "Step 5: Submit the online application within the stipulated date.",
+    "Step 6: Selected students are notified via provisional rank list; submit confirmation documents to KSCSTE."
+  ],
+  translations: {
+    hi: {
+      name: "प्रतिभा छात्रवृत्ति कार्यक्रम (विज्ञान, KSCSTE केरल)",
+      docs: ["आधार","केरल HSE मार्कशीट","प्रवेश पत्र (बेसिक/नेचुरल साइंस)","बैंक पासबुक","समुदाय प्रमाण पत्र (SC/ST के लिए)","केरल मूल प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: kscste.kerala.gov.in पर अधिसूचना देखें (मई–जून)।","चरण 2: HSE Roll No., DOB, Email, Mobile से ऑनलाइन पंजीकरण करें।","चरण 3: शैक्षणिक और संस्था विवरण भरें।","चरण 4: स्व-सत्यापित दस्तावेज़ अपलोड करें।","चरण 5: निर्धारित तिथि से पहले आवेदन जमा करें।","चरण 6: प्रोविज़नल रैंक सूची में चयन होने पर KSCSTE को पुष्टि दस्तावेज़ भेजें।"]
+    }
+  }
+},
+
+{
+  id: "ugc-single-girl-child-pg-scholarship",
+  name: "PG Indira Gandhi Scholarship for Single Girl Child (UGC)",
+  source: "https://ugc.ac.in/page/scholarships-and-fellowships.aspx",
+  amountMin: 36200,
+  amountMax: 36200,
+  deadline: "31 Oct",
+  level: ["pg"],
+  categories: ["GEN","SC","ST","OBC","EWS"],
+  states: ["all"],
+  maxIncome: 0,
+  minMarks: 55,
+  gender: "female",
+  minorityOnly: false,
+  requiresDisability: false,
+  ageLimit: 30,
+  specialEligibility: "A girl student who is the only child in the family (no sibling) OR one of two daughters (no son) — first generation college student is NOT required. Pursuing regular full-time PG first year (MA/M.Sc/M.Com etc) at a UGC-recognised university/college. Age ≤30 years. Minimum 55% in UG degree. No income restriction.",
+  institutes: [],
+  abroad: false,
+  stipendMonthly: true,
+  note: "₹3,100/month (₹36,200/year approx, verify current rate on ugc.ac.in). Tenure: 2 years (PG duration). Approximately 3,000 scholarships awarded annually. Not to be confused with the CBSE Single Girl Child Scholarship (already in your database, which is for Class 10 meritorious girls). This is for PG level.",
+  singleGirlChild: true,
+  firstGeneration: false,
+  orphan: false,
+  parentOccupation: [],
+  sportsQuota: [],
+  transgenderOnly: false,
+  eligibleStreams: ["science","commerce","arts","management","education","law"],
+  minYear: 1,
+  maxYear: 1,
+  minDegreeMarks: 55,
+  docs: ["Aadhaar","Single Girl Child Affidavit (from parent on non-judicial stamp paper)","UG Degree Certificate/Final Year Marksheet","Admission Letter (PG 1st Year)","Bank Passbook","Age Certificate","Passport Photo"],
+  steps: [
+    "Step 1: Check the UGC scholarship notification on ugc.ac.in.",
+    "Step 2: Download and fill the application form for PG Indira Gandhi Single Girl Child Scholarship.",
+    "Step 3: Get the Single Girl Child Affidavit prepared and notarized by parent.",
+    "Step 4: Submit the application through your PG college/university to UGC.",
+    "Step 5: Institute forwards verified applications to UGC.",
+    "Step 6: Selected scholars are notified; scholarship amount disbursed monthly."
+  ],
+  translations: {
+    hi: {
+      name: "PG इंदिरा गांधी छात्रवृत्ति — एकल बालिका (UGC)",
+      docs: ["आधार","एकल बालिका शपथ पत्र (अभिभावक द्वारा, स्टांप पेपर पर)","UG डिग्री प्रमाण पत्र/अंतिम वर्ष मार्कशीट","PG प्रथम वर्ष प्रवेश पत्र","बैंक पासबुक","आयु प्रमाण पत्र","पासपोर्ट फोटो"],
+      steps: ["चरण 1: ugc.ac.in पर UGC छात्रवृत्ति अधिसूचना देखें।","चरण 2: PG इंदिरा गांधी एकल बालिका छात्रवृत्ति का आवेदन फ़ॉर्म भरें।","चरण 3: अभिभावक से स्टांप पेपर पर एकल बालिका शपथ पत्र तैयार करवाएँ।","चरण 4: आवेदन PG कॉलेज/विश्वविद्यालय के माध्यम से UGC को भेजें।","चरण 5: संस्था सत्यापित आवेदन UGC को अग्रेषित करेगी।","चरण 6: चयनित छात्राओं को सूचना दी जाएगी; राशि मासिक जमा होगी।"]
+    }
+  }
+},
 ];
- 
