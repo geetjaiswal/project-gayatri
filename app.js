@@ -62,8 +62,6 @@ const LEVEL_OPTIONS = [
 
 ];
 
-];
-
 // Which scheme.level values each UI level maps to
 const LEVEL_SCHEME_MAP = {
   class1:   "school", class2: "school", class3: "school",
