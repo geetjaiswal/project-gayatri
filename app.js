@@ -1393,6 +1393,12 @@ let currentStep = 1;
 let totalVisibleSteps = 22;
 
 function updateWizard() {
+  var allSteps = document.querySelectorAll('.wizard-step');
+var visibleCount = 0;
+for (var i = 0; i < allSteps.length; i++) {
+  if (allSteps[i].style.display !== 'none') visibleCount++;
+}
+totalVisibleSteps = visibleCount;
   document.querySelectorAll('.wizard-step').forEach(function(s) { s.classList.remove('active'); });
   var active = document.querySelector('.wizard-step[data-step="' + currentStep + '"]');
   if (active) active.classList.add('active');
@@ -1418,19 +1424,25 @@ function updateWizard() {
  
 
 function nextStep() {
-  if (currentStep < totalVisibleSteps) {
+  currentStep++;
+  while (currentStep <= totalVisibleSteps) {
+    var stepEl = document.querySelector('.wizard-step[data-step="' + currentStep + '"]');
+    if (stepEl && stepEl.style.display !== 'none') break;
     currentStep++;
-    updateWizard();
-    document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth' });
   }
+  if (currentStep > totalVisibleSteps) currentStep = totalVisibleSteps;
+  updateWizard();
 }
 
 function prevStep() {
-  if (currentStep > 1) {
+  currentStep--;
+  while (currentStep >= 1) {
+    var stepEl = document.querySelector('.wizard-step[data-step="' + currentStep + '"]');
+    if (stepEl && stepEl.style.display !== 'none') break;
     currentStep--;
-    updateWizard();
-    document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth' });
   }
+  if (currentStep < 1) currentStep = 1;
+  updateWizard();
 }
 
 function updateConditionalSteps() {
