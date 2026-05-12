@@ -307,8 +307,7 @@ const sports = document.getElementById('field-sports')?.value || "none";
 const course = document.getElementById('field-course')?.value || '';
 const year = document.getElementById('field-year')?.value || '';
 const degreemarks = parseFloat(document.getElementById('field-degreemarks')?.value) || 0;
-const transgender= (document.querySelector('input[name="gender"]:checked')?.value === "transgender"),
-
+const transgender = (document.querySelector('input[name="gender"]:checked')?.value === "transgender");
   return {
 
 
