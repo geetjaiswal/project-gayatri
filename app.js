@@ -1384,3 +1384,77 @@ window.selectCollegeType = selectCollegeType;
 window.openEstimator = function() {
   openEstimator();
 };
+// ══ WIZARD NAVIGATION ══
+let currentStep = 1;
+let totalVisibleSteps = 22;
+
+function updateWizard() {
+  document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+  const active = document.querySelector(`.wizard-step[data-step="${currentStep}"]`);
+  if (active) active.classList.add('active');
+  
+  // Progress bar
+  const pct = Math.round((currentStep / totalVisibleSteps) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('stepIndicator').innerHTML = `Step ${currentStep} of <span id="totalSteps">${totalVisibleSteps}</span>`;
+  
+  // Buttons
+  document.getElementById('wizardBack').style.display = currentStep === 1 ? 'none' : 'block';
+  document.getElementById('wizardNext').style.display = currentStep === totalVisibleSteps ? 'none' : 'block';
+  document.getElementById('wizardSubmit').style.display = currentStep === totalVisibleSteps ? 'block' : 'none';
+  
+  // Conditional steps
+  updateConditionalSteps();
+}
+
+function nextStep() {
+  if (currentStep < totalVisibleSteps) {
+    currentStep++;
+    updateWizard();
+    document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function prevStep() {
+  if (currentStep > 1) {
+    currentStep--;
+    updateWizard();
+    document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function updateConditionalSteps() {
+  const level = document.getElementById('field-level')?.value;
+  const gender = document.querySelector('input[name="gender"]:checked')?.value;
+  
+  // Board - only for school levels
+  const showBoard = ['class1','class2','class3','class4','class5','class6','class7','class8','class9','class10','class11','class12'].includes(level);
+  document.getElementById('step-board').style.display = showBoard ? '' : 'none';
+  
+  // Class 11-12 Stream
+  const showStream11 = ['class11','class12'].includes(level);
+  document.getElementById('step-stream11').style.display = showStream11 ? '' : 'none';
+  
+  // College Course
+  const showCourse = ['diploma','iti','vocational','ug','pg','mphil','phd'].includes(level);
+  document.getElementById('step-course').style.display = showCourse ? '' : 'none';
+  
+  // Year of Study
+  document.getElementById('step-year').style.display = showCourse ? '' : 'none';
+  
+  // Class 12 Marks
+  const showMarks12 = ['class11','class12','diploma','iti','vocational','ug','pg','mphil','phd','postdoc'].includes(level);
+  document.getElementById('step-marks12').style.display = showMarks12 ? '' : 'none';
+  
+  // Degree Marks
+  const showDegreeMarks = ['pg','mphil','phd','postdoc'].includes(level);
+  document.getElementById('step-degreemarks').style.display = showDegreeMarks ? '' : 'none';
+  
+  // Single Girl Child
+  document.getElementById('step-singlegirl').style.display = gender === 'female' ? '' : 'none';
+}
+
+// Initialize
+document.getElementById('field-level')?.addEventListener('change', updateWizard);
+document.querySelectorAll('input[name="gender"]').forEach(r => r.addEventListener('change', updateWizard));
+updateWizard();
