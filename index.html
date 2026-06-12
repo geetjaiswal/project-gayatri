@@ -56,7 +56,7 @@
       <div class="hero">
         <div class="hero-badge">🇮🇳 Free · Trusted · Multilingual</div>
         <h1 id="heroHeading" class="hero-heading">Find scholarships <em>you</em> actually qualify for</h1>
-        <p id="heroSub" class="hero-sub">Answer 8 quick questions. We match you with central & state schemes instantly.</p>
+        <p id="heroSub" class="hero-sub">Answer a few quick questions. We match you with central & state schemes instantly.</p>
         <div class="hero-stats">
           <span class="stat"><strong>25+</strong> Schemes</span>
           <span class="stat-sep">·</span>
@@ -129,12 +129,14 @@
     <label for="field-category" id="label-category">Social Category
       <span class="tooltip-wrap" tabindex="0" aria-label="Social category explanation">
         <span class="tooltip-icon">?</span>
-        <span class="tooltip-box">OBC (Other Backward Class), SC (Scheduled Caste), ST (Scheduled Tribe), EWS (Economically Weaker Section). Choose based on your government-issued certificate.</span>
+        <span class="tooltip-box">OBC (Other Backward Class), SC (Scheduled Caste), ST (Scheduled Tribe), EWS (Economically Weaker Section), EBC (Extremely Backward Class), and DNT (Denotified/Nomadic/Tribal communities). Choose based on your government-issued certificate.</span>
       </span>
     </label>
     <select id="field-category">
       <option value="GEN">General</option>
       <option value="OBC">OBC</option>
+      <option value="EBC">EBC</option>
+      <option value="DNT">DNT</option>
       <option value="SC">SC</option>
       <option value="ST">ST</option>
       <option value="EWS">EWS</option>
@@ -278,6 +280,50 @@
       <input id="field-income" type="number" min="0" max="10000000" placeholder="e.g. 180000" inputmode="numeric" />
     </div>
     <p class="field-hint">Enter total yearly family income</p>
+  </div>
+</div>
+
+<!-- Row: Stream + Higher-ed marks -->
+<div class="form-row">
+  <div class="field" id="field-wrap-stream">
+    <label for="field-stream" id="label-stream">Study Stream</label>
+    <select id="field-stream">
+      <option value="">Select your stream?</option>
+      <option value="science">Science</option>
+      <option value="commerce">Commerce</option>
+      <option value="arts">Arts</option>
+      <option value="engineering">Engineering</option>
+      <option value="medical">Medical</option>
+      <option value="law">Law</option>
+      <option value="management">Management</option>
+      <option value="education">Education</option>
+      <option value="pharmacy">Pharmacy</option>
+      <option value="agriculture">Agriculture</option>
+      <option value="vocational">Vocational</option>
+      <option value="statistics">Statistics</option>
+    </select>
+  </div>
+  <div class="field" id="field-wrap-degreeMarks">
+    <label for="field-degreeMarks" id="label-degreeMarks">Latest qualifying exam / degree percentage</label>
+    <div class="input-unit-wrap">
+      <input id="field-degreeMarks" type="number" min="0" max="100" placeholder="e.g. 78" inputmode="decimal" />
+      <span class="input-unit">%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Row: Technical institute -->
+<div class="form-row form-row-single">
+  <div class="field" id="field-wrap-technical">
+    <label for="field-technical" id="label-technical">Are you studying in an AICTE-approved technical institute?</label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="technical" value="no" checked /> No
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="technical" value="yes" /> Yes
+      </label>
+    </div>
   </div>
 </div>
 

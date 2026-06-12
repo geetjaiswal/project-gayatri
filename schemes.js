@@ -1,9 +1,12 @@
+import { extraSchemes } from "./schemes-extra.js";
+
 export const schemesMetadata = {
   reviewedOn: "11 June 2026",
   sourcePolicy: "Official government, ministry, or institutional portals only",
 };
 
-export const schemes = [
+
+const baseSchemes = [
 
   // ─── CENTRAL / NATIONAL SCHEMES ─────────────────────────────────────────
 
@@ -2298,3 +2301,5 @@ export const schemes = [
   }
 },
 ];
+
+export const schemes = [...baseSchemes, ...extraSchemes];

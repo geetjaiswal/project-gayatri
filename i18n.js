@@ -13,7 +13,7 @@ function base(lh, ll, t = {}) {
     findBtn:            t.findBtn            || "Find My Scholarships →",
     loading:            t.loading            || "Checking eligibility...",
  heroHeading: t.heroHeading || "Find scholarships <em>you</em> actually qualify for",
-heroSub: t.heroSub || "Answer 8 quick questions. We match you with central & state schemes instantly.",
+heroSub: t.heroSub || "Answer a few quick questions. We match you with central & state schemes instantly.",
     heroStats:          t.heroStats          || "35+ Schemes · 36 States & UTs · 12 Languages",
     quizTrust:          t.quizTrust          || "🔒 Your data stays on your device. Nothing is stored.",
     socialProof:        t.socialProof        || "🎓 2.4 lakh students applied. You've got this.",

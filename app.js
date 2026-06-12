@@ -39,13 +39,13 @@ const STATE_CODE_MAP = {
   "Uttar Pradesh": "UP", "Maharashtra": "MH", "Delhi": "DL",
   "Tamil Nadu": "TN", "Karnataka": "KA", "Gujarat": "GJ",
   "West Bengal": "WB",
+  "Jammu & Kashmir": "JK", "Ladakh": "LA",
   // North Eastern states (used by Ishan Uday)
   "Arunachal Pradesh": "AR", "Assam": "AS", "Manipur": "MN",
   "Meghalaya": "ML", "Mizoram": "MZ", "Nagaland": "NL",
   "Sikkim": "SK", "Tripura": "TR",
   // Everything else maps to "Other" for state-specific schemes
 };
-
 const LEVEL_OPTIONS = [
   { value: "class1",   label: "Class 1" },
   { value: "class2",   label: "Class 2" },
@@ -59,30 +59,36 @@ const LEVEL_OPTIONS = [
   { value: "class10",  label: "Class 10" },
   { value: "class11",  label: "Class 11" },
   { value: "class12",  label: "Class 12" },
-  { value: "12thpass", label: "12th Pass (applying for college)" },
+  { value: "12thpass", label: "Completed Class 12 / College" },
+  { value: "diploma",  label: "Diploma" },
+  { value: "iti",      label: "ITI" },
+  { value: "ug",       label: "Undergraduate" },
+  { value: "pg",       label: "Postgraduate" },
+  { value: "mphil",    label: "MPhil" },
+  { value: "phd",      label: "PhD" },
 ];
-
-// Which scheme.level values each UI level maps to
 const LEVEL_SCHEME_MAP = {
   class1:   "school", class2: "school", class3: "school",
   class4:   "school", class5: "school", class6: "school",
   class7:   "school", class8: "school", class9: "school",
   class10:  "school", class11: "school", class12: "school",
-  "12thpass": "ug"
+  "12thpass": "ug",
+  diploma: "diploma",
+  iti: "iti",
+  ug: "ug",
+  pg: "pg",
+  mphil: "mphil",
+  phd: "phd",
 };
-
-// Which marks field is primary for scoring
 function getPrimaryMarks(user) {
   const lvl = user.level;
-  if (lvl === "12thpass")  return user.marks12 || user.marks10 || 0;
-  if (["class11","class12"].includes(lvl)) return user.marks10 || 0;
-  if (lvl === "class10")   return user.marks10 || 0;
-  return user.marks10 || 0; // class1–9: marks not strictly required
+  if (["ug", "pg", "mphil", "phd", "diploma", "iti", "12thpass"].includes(lvl)) {
+    return user.degreeMarks || user.marks12 || user.marks10 || 0;
+  }
+  if (["class11", "class12"].includes(lvl)) return user.marks12 || user.marks10 || 0;
+  if (lvl === "class10") return user.marks10 || 0;
+  return user.marks10 || 0;
 }
-
-// ═══════════════════════════════════════════════════
-//  BOOTSTRAP
-// ═══════════════════════════════════════════════════
 document.addEventListener("DOMContentLoaded", () => {
   populateLanguageSelect();
   populateStateSelect();
@@ -202,8 +208,9 @@ function setupIncomePrefix() {
 //  MARKS VALIDATION (0–100 only)
 // ═══════════════════════════════════════════════════
 function setupMarksValidation() {
-  ["field-marks10", "field-marks12"].forEach(id => {
+  ["field-marks10", "field-marks12", "field-degreeMarks"].forEach(id => {
     const inp = document.getElementById(id);
+    if (!inp) return;
     inp.addEventListener("input", () => {
       let v = parseFloat(inp.value);
       if (inp.value !== "" && (isNaN(v) || v < 0 || v > 100)) {
@@ -214,14 +221,11 @@ function setupMarksValidation() {
     });
   });
 }
-
-// ═══════════════════════════════════════════════════
-//  PROGRESS BAR (counts filled fields)
-// ═══════════════════════════════════════════════════
 function setupProgressTracker() {
-  const tracked = ["field-name","field-state","field-level","field-board",
-                   "field-marks10","field-marks12","field-category",
-                   "field-gender","field-minority","field-income"];
+  const tracked = ["field-name", "field-state", "field-level", "field-board",
+                   "field-marks10", "field-marks12", "field-degreeMarks",
+                   "field-age", "field-stream", "field-category",
+                   "field-gender", "field-minority", "field-income"];
   const update = () => {
     const filled = tracked.filter(id => {
       const el = document.getElementById(id);
@@ -236,10 +240,6 @@ function setupProgressTracker() {
     if (el) el.addEventListener("change", update);
   });
 }
-
-// ═══════════════════════════════════════════════════
-//  FORM SUBMIT
-// ═══════════════════════════════════════════════════
 function setupFormSubmit() {
   document.getElementById("quizForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -304,11 +304,17 @@ function collectUser() {
   const disability = document.querySelector('input[name="disability"]:checked')?.value === "yes";
   const age = parseInt(document.getElementById('field-age')?.value) || 0;
   const abroad = document.querySelector('input[name="abroad"]:checked')?.value === "yes";
+  const technicalInstitute = document.querySelector('input[name="technical"]:checked')?.value === "yes";
+  const firstGeneration = document.querySelector('input[name="firstgen"]:checked')?.value === "yes";
+  const singleGirlChild = document.querySelector('input[name="singlegirl"]:checked')?.value === "yes";
+  const orphan = document.querySelector('input[name="orphan"]:checked')?.value === "yes";
   const minority = g("field-minority");
+  const parentOccupation = g("field-parentocc");
+  const sportsQuota = g("field-sports");
+  const stream = g("field-stream");
+  const degreeMarks = parseFloat(g("field-degreeMarks")) || 0;
 
   return {
-
-
     name:       g("field-name").trim() || "Student",
     state:      g("field-state"),
     stateCode:  STATE_CODE_MAP[g("field-state")] || "Other",
@@ -317,21 +323,27 @@ function collectUser() {
     board:      g("field-board"),
     marks10:    parseFloat(g("field-marks10")) || 0,
     marks12:    parseFloat(g("field-marks12")) || 0,
+    degreeMarks,
+    age,
+    stream,
     category:   g("field-category"),
     gender:     g("field-gender"),
     minority:   minority !== "none",
     minorityCommunity: minority,
     income:     parseInt(g("field-income")) || 0,
-    disability
+    disability,
+    abroad,
+    firstGeneration,
+    singleGirlChild,
+    orphan,
+    parentOccupation,
+    sportsQuota,
+    technicalInstitute,
   };
 }
-
-// ═══════════════════════════════════════════════════
-// ═══════════════════════════════════════════════════
-//  SCORING ENGINE
-// ═══════════════════════════════════════════════════
 function rankSchemes(user) {
   const primaryMarks = getPrimaryMarks(user);
+  const higherEdMarks = user.degreeMarks || user.marks12 || user.marks10 || 0;
 
   return schemes.map(scheme => {
     let score = 0;
@@ -342,7 +354,7 @@ function rankSchemes(user) {
 
     const tR = getText();
 
-    // ── State match (20pts)
+    // State match (20pts)
     const stateOk = scheme.states.includes("all") ||
                     scheme.states.includes(user.stateCode);
     if (stateOk) {
@@ -356,43 +368,72 @@ function rankSchemes(user) {
       blocks.push(tR.blockStateOnly || "Only for specific states");
     }
 
-    // ── Education level (25pts)
+    // Education level (25pts)
     const levelOk = scheme.level.includes(user.schemeLevel);
     if (levelOk) { score += 25; reasons.push(tR.reasonLevelMatch || "Matches your education level"); }
     else { eligible = false; blocks.push(tR.blockLevelMismatch || "Education level doesn't match"); }
 
-    // ── Income (20pts)
-    const limitL = (scheme.maxIncome/100000).toFixed(0);
-    if (user.income > 0 && user.income <= scheme.maxIncome) {
-      score += 20;
-      reasons.push(`${tR.reasonIncomeOk || "Income within"} ₹${limitL}L ${tR.reasonIncomeLimit || "limit"}`);
-    } else if (user.income === 0) {
-      score += 10; // partial — income not entered
+    // Income (20pts)
+    const hasIncomeCap = Number.isFinite(scheme.maxIncome) && scheme.maxIncome > 0;
+    if (hasIncomeCap) {
+      const limitL = (scheme.maxIncome / 100000).toFixed(0);
+      if (user.income > 0 && user.income <= scheme.maxIncome) {
+        score += 20;
+        reasons.push(`${tR.reasonIncomeOk || "Income within"} ?${limitL}L ${tR.reasonIncomeLimit || "limit"}`);
+      } else if (user.income === 0) {
+        score += 10;
+        warnings.push(tR.reasonIncomeNeed || "Enter income for better accuracy");
+      } else {
+        eligible = false;
+        blocks.push(`${tR.blockIncomeExceeds || "Income exceeds"} ?${limitL}L ${tR.blockIncomeLimit || "limit"}`);
+      }
     } else {
-      eligible = false;
-      blocks.push(`${tR.blockIncomeExceeds || "Income exceeds"} ₹${limitL}L ${tR.blockIncomeLimit || "limit"}`);
+      score += 10;
+      reasons.push(tR.reasonIncomeNoCap || "No income cap stated");
     }
 
-    // ── Category (15pts)
+    // Category (15pts)
     if (scheme.categories.includes(user.category)) {
       score += 15;
       reasons.push(`${tR.reasonCategoryOk || "Your category"} (${user.category}) ${tR.reasonCategoryEligible || "is eligible"}`);
     }
 
-    // ── Marks (10pts)
+    // Stream (subject fit)
+    if (scheme.eligibleStreams && scheme.eligibleStreams.length) {
+      if (user.stream && scheme.eligibleStreams.includes(user.stream)) {
+        score += 8;
+        reasons.push(`${tR.reasonStreamOk || "Stream matches"} ${user.stream}`);
+      } else {
+        eligible = false;
+        blocks.push(tR.blockStreamMismatch || "Your stream does not match this scheme");
+      }
+    }
+
+    // Marks (10pts)
     if (primaryMarks >= scheme.minMarks) {
       score += 10;
       reasons.push(`${tR.reasonMarksOk || "Marks above"} ${scheme.minMarks}% ${tR.reasonMarksMin || "minimum"}`);
     } else if (primaryMarks === 0 &&
-      ["class1","class2","class3","class4","class5","class6","class7","class8"]
-        .includes(user.level)) {
-      score += 8; // young students, marks not required
-    } else {
+      ["class1", "class2", "class3", "class4", "class5", "class6", "class7", "class8"].includes(user.level)) {
+      score += 8;
+    } else if (scheme.minMarks > 0) {
       eligible = false;
       blocks.push(`${tR.blockMarksBelow || "Marks below"} ${scheme.minMarks}% ${tR.blockMarksReq || "requirement"}`);
     }
 
-    // ── Gender (5pts)
+    if (scheme.minDegreeMarks > 0) {
+      if (higherEdMarks >= scheme.minDegreeMarks) {
+        score += 10;
+        reasons.push(`${tR.reasonDegreeOk || "Latest marks above"} ${scheme.minDegreeMarks}%`);
+      } else if (higherEdMarks === 0) {
+        warnings.push(tR.reasonDegreeNeed || "Enter your latest degree percentage for better matching");
+      } else {
+        eligible = false;
+        blocks.push(`${tR.blockDegreeBelow || "Latest marks below"} ${scheme.minDegreeMarks}% requirement`);
+      }
+    }
+
+    // Gender (5pts)
     if (scheme.gender === "any" || scheme.gender === user.gender) {
       score += 5;
       if (scheme.gender !== "any") reasons.push(tR.reasonGenderOk || "Gender criteria met");
@@ -401,40 +442,84 @@ function rankSchemes(user) {
       blocks.push(`${tR.blockGenderOnly || "This scheme is for"} ${scheme.gender} ${tR.blockGenderStudents || "students only"}`);
     }
 
-    // ── Minority (5pts)
+    // Minority (5pts)
     if (scheme.minorityOnly) {
       if (user.minority) { score += 5; reasons.push(tR.reasonMinorityOk || "Minority community criteria met"); }
       else { eligible = false; blocks.push(tR.blockMinorityOnly || "For minority community students only"); }
     }
 
-    // ── Disability
+    // Disability
     if (scheme.requiresDisability) {
       if (user.disability) { score += 5; reasons.push(tR.reasonDisabilityOk || "Disability certificate criteria met"); }
       else { eligible = false; blocks.push(tR.blockDisabilityReq || "Requires disability certificate"); }
     }
 
-    // ── NEW: Special Eligibility (blocks if present and user doesn't have it)
-    if (scheme.specialEligibility) {
-      warnings.push(scheme.specialEligibility);
+    if (scheme.firstGeneration) {
+      if (user.firstGeneration) { score += 5; reasons.push(tR.reasonFirstGenOk || "First-generation criterion met"); }
+      else { eligible = false; blocks.push(tR.blockFirstGenOnly || "For first-generation college students only"); }
     }
 
-    // ── NEW: Age Limit (blocks if user exceeds)
+    if (scheme.singleGirlChild) {
+      if (user.singleGirlChild) { score += 5; reasons.push(tR.reasonSingleGirlOk || "Single girl child criterion met"); }
+      else { eligible = false; blocks.push(tR.blockSingleGirlOnly || "For single girl child students only"); }
+    }
+
+    if (scheme.orphan) {
+      if (user.orphan) { score += 5; reasons.push(tR.reasonOrphanOk || "Orphan / single-parent criterion met"); }
+      else { eligible = false; blocks.push(tR.blockOrphanOnly || "For orphan / eligible single-parent students only"); }
+    }
+
+    if (scheme.parentOccupation && scheme.parentOccupation.length) {
+      if (scheme.parentOccupation.includes(user.parentOccupation)) {
+        score += 5;
+        reasons.push(tR.reasonParentOccOk || "Family background criterion met");
+      } else {
+        eligible = false;
+        blocks.push(tR.blockParentOccOnly || "Family occupation does not match");
+      }
+    }
+
+    if (scheme.sportsQuota && scheme.sportsQuota.length) {
+      if (scheme.sportsQuota.includes(user.sportsQuota)) {
+        score += 5;
+        reasons.push(tR.reasonSportsOk || "Sports / NCC / Scouts criterion met");
+      } else {
+        eligible = false;
+        blocks.push(tR.blockSportsOnly || "Sports / NCC / Scouts criterion does not match");
+      }
+    }
+
+    if (scheme.requiresTechnicalInstitute) {
+      if (user.technicalInstitute) {
+        score += 5;
+        reasons.push(tR.reasonTechOk || "Technical institute criterion met");
+      } else {
+        eligible = false;
+        blocks.push(tR.blockTechOnly || "Requires an AICTE-approved technical institute");
+      }
+    }
+
+    if (scheme.abroad) {
+      if (user.abroad) {
+        score += 5;
+        reasons.push(tR.reasonAbroadOk || "Overseas study criterion met");
+      } else {
+        eligible = false;
+        blocks.push(tR.blockAbroadOnly || "For overseas study only");
+      }
+    }
+
+    if (scheme.specialEligibility) warnings.push(scheme.specialEligibility);
     if (scheme.ageLimit && user.age && user.age > scheme.ageLimit) {
       eligible = false;
       blocks.push(`Age limit: ${scheme.ageLimit} years`);
     } else if (scheme.ageLimit) {
       warnings.push(`Age limit: ${scheme.ageLimit} years`);
     }
-
-    // ── NEW: Institutes (warning, not block — user must self-verify)
     if (scheme.institutes && scheme.institutes.length > 0) {
       warnings.push(`Only at select institutes (e.g., ${scheme.institutes.slice(0, 3).join(', ')}${scheme.institutes.length > 3 ? '...' : ''})`);
     }
-
-    // ── NEW: Note (always shown as warning)
-    if (scheme.note) {
-      warnings.push(scheme.note);
-    }
+    if (scheme.note) warnings.push(scheme.note);
 
     const pct = Math.round(Math.min(score, 100));
     const tier = eligible && pct >= 80 ? "high"
@@ -532,9 +617,12 @@ function renderProfileSummary(user, lvlLabel) {
     { k: tP.profileLevel    || "Level",    v: lvlLabel },
     { k: tP.profileCategory || "Category", v: user.category },
     { k: tP.profileGender   || "Gender",   v: capitalise(user.gender) },
-    { k: tP.profileIncome   || "Income",   v: user.income > 0 ? `₹${user.income.toLocaleString("en-IN")}` : (tP.profileNotEntered || "Not entered") },
-    { k: tP.profileMarks10  || "Class 10", v: user.marks10 > 0 ? user.marks10 + "%" : "—" },
-    { k: tP.profileMarks12  || "Class 12", v: user.marks12 > 0 ? user.marks12 + "%" : "—" },
+    { k: tP.profileAge      || "Age",      v: user.age ? String(user.age) : (tP.profileNotEntered || "Not entered") },
+    { k: tP.profileStream   || "Stream",   v: user.stream || (tP.profileNotEntered || "Not entered") },
+    { k: tP.profileIncome   || "Income",   v: user.income > 0 ? `?${user.income.toLocaleString("en-IN")}` : (tP.profileNotEntered || "Not entered") },
+    { k: tP.profileMarks10  || "Class 10", v: user.marks10 > 0 ? user.marks10 + "%" : "?" },
+    { k: tP.profileMarks12  || "Class 12", v: user.marks12 > 0 ? user.marks12 + "%" : "?" },
+    { k: tP.profileDegree   || "Latest marks", v: user.degreeMarks > 0 ? user.degreeMarks + "%" : "?" },
   ];
   document.getElementById("profileSummary").innerHTML =
     rows.map(r => `
@@ -544,6 +632,16 @@ function renderProfileSummary(user, lvlLabel) {
       </div>`).join("");
 }
 
+function renderCompleteness(user) {
+  const fields = ["name", "state", "level", "marks10", "marks12", "degreeMarks", "category", "gender", "age", "stream", "income"];
+  const filled = fields.filter(k => {
+    const v = user[k];
+    return v !== null && v !== undefined && v !== "" && v !== 0;
+  }).length;
+  const pct = Math.round((filled / fields.length) * 100);
+  document.getElementById("completenessFill").style.width = pct + "%";
+  document.getElementById("completenessValue").textContent = pct + "%";
+}
 function renderCompleteness(user) {
   const fields = ["name","state","level","marks10","marks12","category","gender","income"];
   const filled = fields.filter(k => {
@@ -758,6 +856,12 @@ function buildCard(result, index) {
   if (scheme.gender !== "any") tags.push(`<span class="tag tag-blue">${capitalise(scheme.gender)} only</span>`);
   if (scheme.abroad) tags.push(`<span class="tag tag-purple">🌍 Overseas</span>`);
   if (scheme.stipendMonthly) tags.push(`<span class="tag tag-blue">Monthly stipend</span>`);
+  if (scheme.singleGirlChild) tags.push(`<span class="tag tag-amber">Single girl child</span>`);
+  if (scheme.firstGeneration) tags.push(`<span class="tag tag-amber">First-gen</span>`);
+  if (scheme.orphan) tags.push(`<span class="tag tag-amber">Orphan</span>`);
+  if (scheme.requiresTechnicalInstitute) tags.push(`<span class="tag tag-blue">Technical institute</span>`);
+  if (scheme.parentOccupation && scheme.parentOccupation.length) tags.push(`<span class="tag tag-green">Family background</span>`);
+  if (scheme.eligibleStreams && scheme.eligibleStreams.length) tags.push(`<span class="tag tag-purple">${esc(scheme.eligibleStreams[0])} stream</span>`);
   if (scheme.specialEligibility) tags.push(`<span class="tag tag-amber">⚠️ Special criteria</span>`);
 
   return `
@@ -944,11 +1048,15 @@ const set = (id, val) => {
   set("label-gender",     f.gender     || "Gender");
   set("label-minority",   f.minority   || "Minority Community");
   set("label-income",     f.income     || "Annual Household Income");
+  set("label-age",        f.age        || "Your Age");
+  set("label-stream",     f.stream     || "Study Stream");
+  set("label-degreeMarks", f.degreeMarks || "Latest qualifying exam / degree percentage");
+  set("label-technical",  f.technical  || "Are you studying in an AICTE-approved technical institute?");
   set("label-disability", f.disability || "Do you have a disability certificate?");
 
   // ── Hero
   set("heroHeading", t.heroHeading || "Find scholarships you actually qualify for");
-  set("heroSub",     t.heroSub     || "Answer 8 quick questions. We match you with central & state schemes instantly.");
+  set("heroSub",     t.heroSub     || "Answer a few quick questions. We match you with central & state schemes instantly.");
   if (el("findBtnText")) el("findBtnText").textContent = t.findBtn || "Find My Scholarships →";
 
   // ── Dashboard sidebar
@@ -1026,13 +1134,22 @@ function saveToUrl() {
     lang: appState.lang,
     name: u.name, state: u.state, level: u.level,
     board: u.board, marks10: u.marks10, marks12: u.marks12,
+    degreeMarks: u.degreeMarks,
+    age: u.age,
+    stream: u.stream,
     category: u.category, gender: u.gender,
     minority: u.minorityCommunity, income: u.income,
-    disability: u.disability ? "yes" : "no"
+    disability: u.disability ? "yes" : "no",
+    abroad: u.abroad ? "yes" : "no",
+    technical: u.technicalInstitute ? "yes" : "no",
+    firstgen: u.firstGeneration ? "yes" : "no",
+    singlegirl: u.singleGirlChild ? "yes" : "no",
+    orphan: u.orphan ? "yes" : "no",
+    parentocc: u.parentOccupation,
+    sports: u.sportsQuota,
   });
   window.history.replaceState(null, "", `?${p.toString()}`);
 }
-
 function loadFromUrl() {
   const p = new URLSearchParams(window.location.search);
   if (!p.get("level")) return; // no saved state
@@ -1042,6 +1159,12 @@ function loadFromUrl() {
   const set = (id, val) => {
     const el = document.getElementById(id);
     if (el && val !== null && val !== "null") el.value = val;
+  };
+
+  const setRadio = (name, value) => {
+    if (value !== "yes" && value !== "no") return;
+    const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (el) el.checked = true;
   };
 
   if (p.get("lang") && uiText[p.get("lang")]) {
@@ -1055,19 +1178,25 @@ function loadFromUrl() {
   set("field-board",    p.get("board"));
   set("field-marks10",  p.get("marks10"));
   set("field-marks12",  p.get("marks12"));
+  set("field-degreeMarks", p.get("degreeMarks"));
+  set("field-age",      p.get("age"));
+  set("field-stream",   p.get("stream"));
   set("field-category", p.get("category"));
   set("field-gender",   p.get("gender"));
   set("field-minority", p.get("minority"));
   set("field-income",   p.get("income"));
+  set("field-parentocc", p.get("parentocc"));
+  set("field-sports",    p.get("sports"));
 
-  if (p.get("disability") === "yes") {
-    const yes = document.querySelector('input[name="disability"][value="yes"]');
-    if (yes) yes.checked = true;
-  }
+  setRadio("disability", p.get("disability"));
+  setRadio("abroad", p.get("abroad"));
+  setRadio("technical", p.get("technical"));
+  setRadio("firstgen", p.get("firstgen"));
+  setRadio("singlegirl", p.get("singlegirl"));
+  setRadio("orphan", p.get("orphan"));
 
   updateMarksHints();
 }
-
 function getUrlParam(key) {
   return new URLSearchParams(window.location.search).get(key);
 }
