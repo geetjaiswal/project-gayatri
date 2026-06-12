@@ -14,7 +14,7 @@
     <!-- ══ TOPBAR ══ -->
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#" onclick="showScreen('quiz'); return false;">
+        <a class="brand" href="#" onclick="showScreen('welcome'); return false;">
           <span class="brand-mark" aria-hidden="true">SA</span>
           <span class="brand-name">ScholarAid <span class="brand-india">India</span></span>
         </a>
@@ -27,8 +27,32 @@
       </div>
     </header>
 
+    <!-- ══ SCREEN: WELCOME ══ -->
+    <main id="screen-welcome" class="screen active" aria-label="Welcome to ScholarAid India">
+      <section class="welcome-shell">
+        <div class="welcome-card">
+          <div class="hero-badge">🇮🇳 Accessibility-first · Built for Indian students</div>
+          <h1 class="welcome-heading">Find scholarships without the confusion.</h1>
+          <p class="welcome-copy">Answer a few simple questions and we’ll show scholarships you’re more likely to qualify for, along with plain-language application help.</p>
+
+          <div class="welcome-points" aria-label="Key benefits">
+            <div class="welcome-point">Clear eligibility checks</div>
+            <div class="welcome-point">Mobile-first, low-bandwidth flow</div>
+            <div class="welcome-point">Trusted source links</div>
+          </div>
+
+          <div class="welcome-actions">
+            <button id="startQuizBtn" class="btn-find" type="button">Start the quiz →</button>
+            <button class="btn-edit-quiz" type="button" onclick="showScreen('offline')">Offline help</button>
+          </div>
+
+          <p class="welcome-trust">🔒 We keep your answers on your device. No signup required.</p>
+        </div>
+      </section>
+    </main>
+
     <!-- ══ SCREEN: QUIZ ══ -->
-    <main id="screen-quiz" class="screen active">
+    <main id="screen-quiz" class="screen">
       <div class="hero">
         <div class="hero-badge">🇮🇳 Free · Trusted · Multilingual</div>
         <h1 id="heroHeading" class="hero-heading">Find scholarships <em>you</em> actually qualify for</h1>
@@ -332,6 +356,9 @@
             <button class="btn-edit-quiz" id="myFolderBtn" onclick="showScreen('folder')" style="margin-top:8px;background:var(--saffron-lt);color:var(--amber);border-color:var(--saffron-mid)">
               📁 My Folder
             </button>
+            <button class="btn-edit-quiz" id="trackerBtn" onclick="showScreen('tracker')" style="margin-top:8px;background:var(--green-lt);color:var(--green);border-color:#c8dec1">
+              🗂️ Application Tracker
+            </button>
             <button class="btn-edit-quiz" id="faqBtn" onclick="showScreen('faq')" style="margin-top:8px;background:var(--saffron-lt);color:var(--amber);border-color:var(--saffron-mid)">
   ❓ Help & FAQ
 </button>
@@ -364,6 +391,18 @@
 
         <!-- RIGHT: result sections -->
         <div class="dash-results">
+
+          <section class="results-section empty-focus" id="dashboard-empty-state" hidden>
+            <div class="empty-state-card">
+              <div class="empty-state-emoji">🧭</div>
+              <h2 class="empty-state-title">No matches yet? Here’s what to do</h2>
+              <p class="empty-state-copy">Try adjusting your state, category, income, or marks. Small changes can unlock more scholarships.</p>
+              <div class="empty-state-actions">
+                <button class="btn-find" type="button" onclick="showScreen('quiz')">Edit answers</button>
+                <button class="btn-edit-quiz" type="button" onclick="showScreen('faq')">Get help</button>
+              </div>
+            </div>
+          </section>
 
           <div class="results-summary-bar" id="resultsSummaryBar"></div>
 
@@ -438,6 +477,43 @@
 
       <button id="backToTop" class="back-to-top" aria-label="Back to top">↑ Top</button>
     </main>
+<!-- ══ SCREEN: OFFLINE ══ -->
+<main id="screen-offline" class="screen" aria-label="Offline notice" hidden>
+  <section class="welcome-shell">
+    <div class="welcome-card offline-card">
+      <div class="hero-badge">📶 No internet right now</div>
+      <h1 class="welcome-heading">You can still browse saved schemes.</h1>
+      <p class="welcome-copy">The app still works offline for your saved profile, but some official links may need internet to open.</p>
+      <div class="welcome-points">
+        <div class="welcome-point">Saved schemes stay available</div>
+        <div class="welcome-point">Your quiz data stays on this device</div>
+        <div class="welcome-point">You can continue when you reconnect</div>
+      </div>
+      <div class="welcome-actions">
+        <button class="btn-find" type="button" onclick="showScreen('dashboard')">Open results</button>
+        <button class="btn-edit-quiz" type="button" onclick="showScreen('welcome')">Go to welcome</button>
+      </div>
+    </div>
+  </section>
+    </main>
+<!-- ══ SCREEN: TRACKER ══ -->
+<main id="screen-tracker" class="screen" aria-label="Application Tracker" hidden>
+  <div class="folder-container">
+    <button class="btn-back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+    <h2 class="folder-heading" id="trackerHeading">🗂️ Application Tracker</h2>
+    <p class="folder-sub" id="trackerSub">Keep track of where you applied and what happens next.</p>
+
+    <div class="tracker-legend">
+      <span class="tracker-pill">Not started</span>
+      <span class="tracker-pill">Applied</span>
+      <span class="tracker-pill">Verification pending</span>
+      <span class="tracker-pill">Approved</span>
+      <span class="tracker-pill">Rejected</span>
+    </div>
+
+    <div id="trackerList" class="tracker-list"></div>
+  </div>
+</main>
 <!-- ══ SCREEN: MY FOLDER ══ -->
 <main id="screen-folder" class="screen" aria-label="My Document Folder" hidden>
   <div class="folder-container">

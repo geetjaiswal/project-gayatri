@@ -1,4 +1,4 @@
-import { schemes } from "./schemes.js";
+import { schemes, schemesMetadata } from "./schemes.js";
 import { uiText, languageOptions } from "./i18n.js";
 
 // ═══════════════════════════════════════════════════
@@ -12,6 +12,12 @@ const appState = {
   filter: "all",
   sort: "score"
 };
+
+const DATA_REVIEW_DATE = schemesMetadata.reviewedOn || "11 June 2026";
+const SCHEME_AUDIT = validateSchemeData(schemes);
+if (SCHEME_AUDIT.issueCount) {
+  console.warn("Scheme data issues detected:", SCHEME_AUDIT.issues);
+}
 
 // ═══════════════════════════════════════════════════
 //  CONSTANTS
@@ -87,6 +93,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFormSubmit();
   setupDashboardEvents();
   setupModal();
+  document.getElementById("startQuizBtn")?.addEventListener("click", () => {
+    showScreen("quiz");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   loadFromUrl();
   applyLanguage();
   // Auto-run if URL has a saved profile (e.g. from a shared link)
@@ -94,6 +104,10 @@ document.addEventListener("DOMContentLoaded", () => {
     appState._autoRun = false;
     // Small delay so DOM is fully ready
     setTimeout(() => runEvaluation(), 50);
+  } else if (!navigator.onLine) {
+    showScreen("offline");
+  } else {
+    showScreen("welcome");
   }
 });
 
@@ -470,6 +484,10 @@ function renderDashboard(user, ranked) {
   const tSum = getText();
   const summaryBarEl = document.getElementById("resultsSummaryBar");
   if (summaryBarEl) summaryBarEl.innerHTML = `
+    <div class="summary-trust fade-up fade-up-0">
+      <strong>Reviewed ${esc(DATA_REVIEW_DATE)}</strong>
+      <span>${esc(`${SCHEME_AUDIT.total} schemes · ${SCHEME_AUDIT.officialCount} official source links · ${schemesMetadata.sourcePolicy}`)}</span>
+    </div>
     <div class="summary-stat fade-up fade-up-1">
       <strong>${eligibleCount}</strong>
       <span>${esc(tSum.summaryEligible || "Eligible schemes")}</span>
@@ -484,6 +502,10 @@ function renderDashboard(user, ranked) {
     </div>
     <button class="share-btn-dash" id="shareDashBtn">${esc(tSum.shareResultsBtn || "🔗 Share results")}</button>
   `;
+  const emptyState = document.getElementById("dashboard-empty-state");
+  if (emptyState) {
+    emptyState.hidden = eligibleCount > 0;
+  }
   document.getElementById("shareDashBtn")?.addEventListener("click", () => {
     const tS = getText();
     navigator.clipboard.writeText(window.location.href).then(() => {
@@ -500,7 +522,8 @@ function renderDashboard(user, ranked) {
   showEstimatorIfEligible();
   renderEstimator(user, ranked);
   renderGuide(ranked);
-
+  renderTracker(ranked);
+}
 
 function renderProfileSummary(user, lvlLabel) {
   const tP = getText();
@@ -565,6 +588,110 @@ function renderAllSections() {
     .map(r => `<option value="${r.scheme.id}">${esc(r.scheme.name)}</option>`).join("");
 }
 
+function getTrackerStore() {
+  try {
+    return JSON.parse(localStorage.getItem("applicationTracker") || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+
+function setTrackerStore(store) {
+  localStorage.setItem("applicationTracker", JSON.stringify(store));
+}
+
+function updateTrackerEntry(schemeId, patch) {
+  const store = getTrackerStore();
+  store[schemeId] = {
+    status: "not_started",
+    note: "",
+    updatedAt: new Date().toISOString(),
+    ...store[schemeId],
+    ...patch
+  };
+  setTrackerStore(store);
+}
+
+function removeTrackerEntry(schemeId) {
+  const store = getTrackerStore();
+  delete store[schemeId];
+  setTrackerStore(store);
+}
+
+function renderTracker(ranked = appState.ranked) {
+  const root = document.getElementById("trackerList");
+  if (!root) return;
+
+  const store = getTrackerStore();
+  const trackedIds = Object.keys(store);
+  const sourceItems = ranked.filter(r => trackedIds.includes(r.scheme.id));
+  const t = getText();
+
+  if (!sourceItems.length) {
+    root.innerHTML = `
+      <div class="tracker-empty">
+        <strong>${esc(t.trackerEmpty || "No applications tracked yet.")}</strong>
+      </div>`;
+    return;
+  }
+
+  root.innerHTML = sourceItems.map(r => {
+    const entry = store[r.scheme.id] || {};
+    const statusLabelMap = {
+      not_started: t.trackerStatusNotStarted || "Not started",
+      applied: t.trackerStatusApplied || "Applied",
+      pending: t.trackerStatusPending || "Verification pending",
+      approved: t.trackerStatusApproved || "Approved",
+      rejected: t.trackerStatusRejected || "Rejected",
+    };
+    const updatedLabel = entry.updatedAt ? new Date(entry.updatedAt).toLocaleDateString("en-IN") : "";
+    return `
+      <article class="tracker-card" data-scheme-id="${esc(r.scheme.id)}">
+        <div class="tracker-card-top">
+          <div>
+            <div class="tracker-title">${esc(r.scheme.name)}</div>
+            <div class="tracker-meta">${esc(r.scheme.source)}${updatedLabel ? ` · Updated ${esc(updatedLabel)}` : ""}</div>
+          </div>
+          <button class="tracker-remove" data-track-action="remove" data-id="${esc(r.scheme.id)}">Remove</button>
+        </div>
+        <div class="tracker-form">
+          <div class="tracker-row">
+            <label for="tracker-status-${esc(r.scheme.id)}">${esc(t.trackerStatus || "Status")}</label>
+            <select id="tracker-status-${esc(r.scheme.id)}" data-track-action="status" data-id="${esc(r.scheme.id)}">
+              ${Object.entries(statusLabelMap).map(([value, label]) => `<option value="${value}" ${entry.status === value ? "selected" : ""}>${esc(label)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="tracker-row">
+            <label for="tracker-note-${esc(r.scheme.id)}">${esc(t.trackerNote || "Note")}</label>
+            <textarea id="tracker-note-${esc(r.scheme.id)}" class="tracker-note" data-track-action="note" data-id="${esc(r.scheme.id)}" placeholder="Add a reminder, deadline, or document note...">${esc(entry.note || "")}</textarea>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  root.querySelectorAll("[data-track-action]").forEach(el => {
+    const action = el.dataset.trackAction;
+    const id = el.dataset.id;
+    if (action === "status") {
+      el.addEventListener("change", e => {
+        updateTrackerEntry(id, { status: e.target.value });
+      });
+    }
+    if (action === "note") {
+      el.addEventListener("input", e => {
+        updateTrackerEntry(id, { note: e.target.value });
+      });
+    }
+    if (action === "remove") {
+      el.addEventListener("click", () => {
+        removeTrackerEntry(id);
+        renderTracker(ranked);
+      });
+    }
+  });
+}
+
 function renderSection(key, items, emptyMsg) {
   const el = document.getElementById(`cards-${key}`);
   const section = document.getElementById(`section-${key}`);
@@ -584,6 +711,11 @@ function renderSection(key, items, emptyMsg) {
       const id     = btn.dataset.id;
       if (action === "save")  toggleSave(id);
       if (action === "apply") { launchConfetti(btn); openNspModal(id); }
+      if (action === "track") {
+        updateTrackerEntry(id, { status: "applied" });
+        showScreen("tracker");
+        renderTracker(appState.ranked);
+      }
       if (action === "guide") {
         document.getElementById("guideSchemeSelect").value = id;
         renderGuide(appState.ranked);
@@ -617,7 +749,8 @@ function buildCard(result, index) {
       ).join("")
     : "";
 
-   const tags = [];
+  const tags = [];
+  const sourceHost = getSourceHost(scheme.source);
   if (!scheme.states.includes("all")) tags.push(`<span class="tag tag-blue">${esc(scheme.states.join(", "))}</span>`);
   tags.push(`<span class="tag tag-green">${esc(scheme.categories.join(" / "))}</span>`);
   if (scheme.minorityOnly) tags.push(`<span class="tag tag-amber">Minority</span>`);
@@ -636,10 +769,11 @@ function buildCard(result, index) {
     <div class="match-ring ${tier}" title="${score}% match">${score}%</div>
     <div class="match-label">Match</div>
   </div>
-</div>
+    </div>
     ${scheme.specialEligibility ? `<p class="card-special">📋 ${esc(scheme.specialEligibility)}</p>` : ''}
     ${warnings && warnings.length ? `<div class="card-warnings">${warnings.map(w => `<span class="card-warning-item">⚠️ ${esc(w)}</span>`).join('')}</div>` : ''}
     ${scheme.note ? `<p class="card-note">📝 ${esc(scheme.note)}</p>` : ''}
+    ${sourceHost ? `<p class="card-source">Official source: <a href="${esc(scheme.source)}" target="_blank" rel="noreferrer">${esc(sourceHost)}</a></p>` : ''}
     <div class="card-tags">${tags.join("")}</div>
 
     <div class="card-amount">
@@ -661,6 +795,7 @@ function buildCard(result, index) {
       ${deadlineHtml}
      <button class="btn-card btn-card-outline" data-action="guide" data-id="${scheme.id}" onclick="openNSPGuide()">${esc(getText().howToApply || "How to apply")}</button>
    <button class="btn-card btn-card-primary" data-action="apply" data-id="${scheme.id}" onclick="openNSPGuide()">${esc(getText().applyNow || "Apply Now ↗")}</button>
+      <button class="btn-card btn-card-outline" data-action="track" data-id="${scheme.id}">${esc(getText().trackerAdd || "Track application")}</button>
       <button class="btn-card btn-card-save ${isSaved ? "saved" : ""}"
               data-action="save" data-id="${scheme.id}"
               aria-label="${isSaved ? "Unsave" : "Save"} ${esc(scheme.name)}">
@@ -750,7 +885,6 @@ function setupDashboardEvents() {
     showScreen("quiz");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}
   document.getElementById("filterSelect")?.addEventListener("change", e => {
     appState.filter = e.target.value;
     renderAllSections();
@@ -781,6 +915,7 @@ function showScreen(name) {
   const target = document.getElementById(`screen-${name}`);
   if (target) { target.classList.add("active"); target.hidden = false; }
   if (name === 'folder') loadDocs();  // ← THIS IS THE ONLY NEW LINE
+  if (name === 'tracker') renderTracker(appState.ranked);
 }
 window.showScreen = showScreen;
 // ═══════════════════════════════════════════════════
@@ -831,7 +966,10 @@ const set = (id, val) => {
   set("heading-saved",       t.headingSaved       || "🔖 Saved scholarships");
   set("heading-estimator",   t.headingEstimator   || "💰 Cost after aid");
   set("heading-guide",       t.headingGuide       || "📋 How to apply");
+  set("trackerHeading",      t.headingTracker     || "🗂️ Application Tracker");
+  set("trackerSub",          t.trackerSub         || "Keep track of where you applied and what happens next.");
   set("guideSchemeLabel",    t.guideSelectLabel   || "Select a scheme");
+  if (el("trackerBtn")) el("trackerBtn").textContent = t.trackerBtnLabel || "🗂️ Application Tracker";
 
   // ── NSP Modal static text
   set("nspModalTitle",    t.nspModalTitle    || "Follow these steps on the NSP Portal");
@@ -982,6 +1120,52 @@ function esc(str) {
 }
 function fmt(n) { return Math.round(n).toLocaleString("en-IN"); }
 function capitalise(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
+function getSourceHost(source) {
+  try {
+    return new URL(source).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function validateSchemeData(list) {
+  const seen = new Set();
+  const issues = [];
+  let officialCount = 0;
+
+  for (const scheme of list) {
+    const problems = [];
+    if (!scheme.id) problems.push("missing id");
+    if (!scheme.name) problems.push("missing name");
+    if (!scheme.source) problems.push("missing source");
+    if (typeof scheme.amountMin !== "number" || typeof scheme.amountMax !== "number") problems.push("missing amount range");
+    if (!Array.isArray(scheme.level) || !scheme.level.length) problems.push("missing level");
+    if (!Array.isArray(scheme.categories) || !scheme.categories.length) problems.push("missing categories");
+    if (!Array.isArray(scheme.states) || !scheme.states.length) problems.push("missing states");
+    if (!Array.isArray(scheme.docs) || !scheme.docs.length) problems.push("missing docs");
+    if (!Array.isArray(scheme.steps) || !scheme.steps.length) problems.push("missing steps");
+
+    if (scheme.id) {
+      if (seen.has(scheme.id)) problems.push("duplicate id");
+      seen.add(scheme.id);
+    }
+
+    const host = getSourceHost(scheme.source);
+    if (host) officialCount += 1;
+    else problems.push("invalid source url");
+
+    if (problems.length) {
+      issues.push({ id: scheme.id || "(unknown)", problems });
+    }
+  }
+
+  return {
+    total: list.length,
+    officialCount,
+    issueCount: issues.length,
+    issues
+  };
+}
 
 // ═══════════════════════════════════════════════════
 //  NSP APPLICATION GUIDE MODAL
@@ -1119,9 +1303,14 @@ function saveDoc(type, input) {
   const reader = new FileReader();
   reader.onload = function(e) {
     localStorage.setItem('doc_' + type, e.target.result);
-    document.getElementById('p' + type).src = e.target.result;
-    document.getElementById('p' + type).hidden = false;
-    document.getElementById('s' + type).textContent = '✓ Saved';
+    const preview = document.getElementById(`preview-${type}`);
+    const status = document.getElementById(`status-${type}`);
+    if (preview) {
+      preview.src = e.target.result;
+      preview.hidden = false;
+      preview.style.display = "block";
+    }
+    if (status) status.textContent = '✓ Saved';
   };
   reader.readAsDataURL(file);
 }
@@ -1131,9 +1320,14 @@ function loadDocs() {
   ['aadhaar','caste','income'].forEach(function(t) {
     const saved = localStorage.getItem('doc_' + t);
     if (saved) {
-      document.getElementById('p' + t).src = saved;
-      document.getElementById('p' + t).hidden = false;
-      document.getElementById('s' + t).textContent = '✓ Saved';
+      const preview = document.getElementById(`preview-${t}`);
+      const status = document.getElementById(`status-${t}`);
+      if (preview) {
+        preview.src = saved;
+        preview.hidden = false;
+        preview.style.display = "block";
+      }
+      if (status) status.textContent = '✓ Saved';
     }
   });
 }
@@ -1208,14 +1402,6 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof populateStateSelect === 'function') populateStateSelect();
   if (typeof populateLevelSelect === 'function') populateLevelSelect();
 });
-
-
-function setupDashboardEvents() {
-  document.getElementById("editQuizBtn")?.addEventListener("click", () => {
-    showScreen("quiz");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
 // ══ COST ESTIMATOR ══
 
 const COST_TABLE = {
